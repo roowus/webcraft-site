@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>webcraft — sign-in callback</title>
+<style>
+  body{background:#0f1115;color:#e8e8ea;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+  main{max-width:560px;padding:2rem;text-align:center}
+  p{color:#9aa0aa;line-height:1.5}
+  code{color:#7fd0a0;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sign-in callback</h1>
+  <p id="status">Reading response…</p>
+  <p><code id="detail"></code></p>
+  <p>This page is part of webcraft's sign-in flow. Nothing here is sent to any server by this page itself.</p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const el = document.getElementById('status'), det = document.getElementById('detail');
+  if (q.get('error')) {
+    el.textContent = 'Sign-in was not completed:';
+    det.textContent = q.get('error') + ' — ' + (q.get('error_description') || '');
+  } else if (q.get('code')) {
+    el.textContent = 'Sign-in code received.';
+    det.textContent = 'code: ' + q.get('code').slice(0, 8) + '… (kept in this browser)';
+  } else if (q.get('device_code')) {
+    el.textContent = 'Device-code flow callback received.';
+  } else {
+    el.textContent = 'No sign-in parameters found. Open webcraft and start sign-in from there.';
+  }
+</script>
+</body>
+</html>
