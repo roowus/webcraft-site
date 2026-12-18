@@ -1,0 +1,12 @@
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="webcraft logo">
+  <title>webcraft logo</title>
+  <!-- the placed block: a grass cube with a lime block just set on its roof -->
+  <!-- big grass cube: w2=80 h1=40 s=100, top vertex (128,34) -->
+  <path d="M128 34l80 40-80 40-80-40z" fill="#57d96b" stroke="#57d96b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M48 74l80 40v100l-80-40z" fill="#358f45" stroke="#358f45" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M208 74l-80 40v100l80-40z" fill="#2b7a37" stroke="#2b7a37" stroke-width="2" stroke-linejoin="round"/>
+  <!-- small lime cube on the roof: w2=32 h1=16 s=40, bottom vertex (160,90) -->
+  <path d="M160 18l32 16-32 16-32-16z" fill="#b8f04d" stroke="#b8f04d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M128 34l32 16v40l-32-16z" fill="#96c53b" stroke="#96c53b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M192 34l-32 16v40l32-16z" fill="#83b132" stroke="#83b132" stroke-width="2" stroke-linejoin="round"/>
+</svg>

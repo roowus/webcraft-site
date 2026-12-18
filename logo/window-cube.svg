@@ -1,0 +1,9 @@
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="webcraft logo">
+  <title>webcraft logo</title>
+  <!-- the world in a rounded window: interface rounds, cube stays square -->
+  <rect x="30" y="30" width="196" height="196" rx="46" fill="none" stroke="#4cd464" stroke-width="18"/>
+  <!-- cube w2=58 h1=29 s=72, top vertex (128,63); 24px clearance to the frame at every side -->
+  <path d="M128 63l58 29-58 29-58-29z" fill="#57d96b" stroke="#57d96b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M70 92l58 29v72l-58-29z" fill="#358f45" stroke="#358f45" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M186 92l-58 29v72l58-29z" fill="#2b7a37" stroke="#2b7a37" stroke-width="2" stroke-linejoin="round"/>
+</svg>
