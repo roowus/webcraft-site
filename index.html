@@ -2,43 +2,57 @@
 <!--
   Design rationale
   ================
-  The old page was a bare centered column: no hierarchy, no identity, no sense
-  that anything was being built. This redesign keeps every factual claim and
-  picks one point of view: a quiet, honest "engine room". webcraft is a
-  low-level browser client, so the page is near-black blue-slate with a single
-  amber accent — no Minecraft green, no gradients, no borrowed Mojang imagery —
-  and an original wireframe cube as the only mark (a generic geometric solid,
-  not a block or texture). Typography is system sans (the pinned no-CDN
-  constraint) used with intent: a heavy tight-tracked display for the name, a
-  calm secondary tinted from the same blue family for body, and monospace
-  reserved for what is actually technical (status badge, step indices) rather
-  than as costume. Layout is left-aligned editorial instead of centered, with
-  an ordered how-it-works list — numbered because the order is real
-  information: run, render, sign in. The single motion moment is a staggered
-  hero entrance, exponential ease-out, fully disabled under
-  prefers-reduced-motion. Accessibility is treated as craft, not compliance:
-  all text clears 4.5:1, focus rings are visible and accent-tinted, selection
-  and caret are themed, the disabled sign-in button is announced as
-  unavailable, and legal truth (unaffiliated, trademark, no game files
-  distributed) lives in the footer where it is findable, not buried.
+  Redesign direction from the owner: Minecraft themed, modern, greenish. The
+  committed world is a "voxel night garden": a near-black green field with a
+  faint block grid, one grass green accent, and a lime highlight held back for
+  single moments. The theme is carried only through original means: Silkscreen
+  (an open licence pixel face, self hosted) as the display voice, stepped
+  pixel corners and a hard pixel shadow on the button, square markers instead
+  of round ones, and a cluster of isometric cubes drawn as inline SVG in three
+  shades of the same green. No Mojang assets, fonts, textures or likenesses
+  anywhere; every mark on the page is drawn by hand. Body text stays a system
+  sans at a calm measure so the pixel voice reads as intent, not costume.
+  One authored motion moment: the cube cluster assembles on load and then
+  floats, both disabled under prefers-reduced-motion. Contrast is verified at
+  well over 4.5:1 for every text role, focus rings are visible and tinted,
+  and selection, caret and scrollbar are themed from the palette.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>webcraft — a Minecraft client for the browser</title>
+<title>webcraft, a Minecraft client for the browser</title>
 <meta name="description" content="webcraft is an independent, open-source Minecraft client that runs entirely in your browser. Work in progress.">
-<meta name="theme-color" content="#0b0d11">
-<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g fill="none" stroke="%23e8a33d" stroke-width="1.8" stroke-linejoin="round"><path d="M16 4 26 10 26 22 16 28 6 22 6 10Z"/><path d="M6 10 16 16 26 10M16 16V28"/></g></svg>'>
+<meta name="theme-color" content="#0a130e">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><polygon points="32,6 54,18 32,30 10,18" fill="%23b6f34d"/><polygon points="10,18 32,30 32,54 10,42" fill="%235ce087"/><polygon points="32,30 54,18 54,42 32,54" fill="%231f7a44"/></svg>'>
 <style>
+  @font-face {
+    font-family: "Silkscreen";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("assets/fonts/silkscreen-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+  }
+  @font-face {
+    font-family: "Silkscreen";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("assets/fonts/silkscreen-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+  }
+
   :root {
-    --bg: #0b0d11;
-    --surface: #12151b;
-    --text: #e8eaf0;
-    --text-2: #a8b0bf;
-    --accent: #e8a33d;
-    --accent-dim: #b57e2e;
-    --border: #232833;
+    --bg: #0a130e;
+    --surface: #122017;
+    --text: #e8f4ea;
+    --text-2: #a4c2ac;
+    --accent: #5ce087;
+    --lime: #b6f34d;
+    --accent-deep: #1f7a44;
+    --border: #244633;
+    --pixel: "Silkscreen", ui-monospace, monospace;
   }
 
   * { box-sizing: border-box; }
@@ -47,7 +61,12 @@
 
   body {
     margin: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(1100px 500px at 50% -10%, rgba(92, 224, 135, 0.07), transparent 70%),
+      linear-gradient(rgba(92, 224, 135, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(92, 224, 135, 0.045) 1px, transparent 1px),
+      var(--bg);
+    background-size: auto, 26px 26px, 26px 26px, auto;
     color: var(--text);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 1rem;
@@ -58,19 +77,20 @@
     flex-direction: column;
   }
 
-  ::selection { background: var(--accent); color: #0b0d11; }
+  ::selection { background: var(--accent); color: #0a130e; }
+  body { caret-color: var(--accent); }
 
   a { color: var(--accent); text-underline-offset: 3px; }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
 
   .wrap {
     width: 100%;
-    max-width: 40rem;
+    max-width: 42rem;
     margin: 0 auto;
     padding: 0 1.5rem;
   }
@@ -78,101 +98,152 @@
   /* Header */
   .site-header {
     border-bottom: 1px solid var(--border);
+    background: rgba(10, 19, 14, 0.85);
   }
   .site-header .wrap {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 1.1rem;
-    padding-bottom: 1.1rem;
+    padding-top: 1.05rem;
+    padding-bottom: 1.05rem;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
+    font-family: var(--pixel);
     font-weight: 700;
-    letter-spacing: -0.02em;
-    font-size: 1.05rem;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
   }
-  .brand svg { color: var(--accent); flex: none; }
+  .brand svg { flex: none; }
 
   .status {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.72rem;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--text-2);
     border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.3rem 0.75rem;
+    padding: 0.34rem 0.75rem;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
+    /* stepped pixel corners */
+    clip-path: polygon(
+      0 5px, 2px 5px, 2px 2px, 5px 2px, 5px 0,
+      calc(100% - 5px) 0, calc(100% - 5px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 5px, 100% 5px,
+      100% calc(100% - 5px), calc(100% - 2px) calc(100% - 5px), calc(100% - 2px) calc(100% - 2px), calc(100% - 5px) calc(100% - 2px), calc(100% - 5px) 100%,
+      5px 100%, 5px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 5px), 0 calc(100% - 5px)
+    );
   }
   .status::before {
     content: "";
     width: 7px;
     height: 7px;
-    border-radius: 50%;
     background: var(--accent);
   }
 
   /* Hero */
   .hero {
-    padding-block: clamp(4rem, 12vh, 7rem) 3.5rem;
+    padding-block: clamp(3.5rem, 10vh, 6.5rem) 3rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
+
+  /* Voxel cluster: hand drawn isometric cubes, original SVG */
+  .voxels {
+    width: clamp(120px, 22vw, 168px);
+    height: auto;
+    margin-bottom: 2.25rem;
+    overflow: visible;
+  }
+  .voxels .c1 { transform-origin: 32px 30px; }
+  .voxels .c2 { transform-origin: 16px 14px; }
+  .voxels .c3 { transform-origin: 54px 16px; }
+
   .hero h1 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(2.75rem, 9vw, 4.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    font-weight: 750;
+    margin: 0 0 0.9rem;
+    font-family: var(--pixel);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 8.5vw, 4.1rem);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
     text-wrap: balance;
   }
   .tagline {
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.1rem;
     font-size: clamp(1.2rem, 3vw, 1.4rem);
     line-height: 1.4;
-    font-weight: 500;
+    font-weight: 600;
+    color: var(--accent);
     text-wrap: pretty;
   }
   .lede {
     margin: 0 0 2.25rem;
-    max-width: 36rem;
+    max-width: 34rem;
     color: var(--text-2);
     text-wrap: pretty;
   }
 
+  /* Sign in: stepped pixel corners and a hard pixel shadow, on-theme */
+  .btn-row { position: relative; display: inline-block; }
+  .btn-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translate(5px, 5px);
+    background: #14522f;
+    z-index: 0;
+    clip-path: polygon(
+      0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+      calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+      100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+      6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px)
+    );
+  }
   .signin {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
     font: inherit;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 1rem;
-    color: #8a93a5;
-    background: var(--surface);
-    border: 1px dashed var(--border);
-    border-radius: 10px;
-    padding: 0.8rem 1.5rem;
+    letter-spacing: 0.01em;
+    color: #071209;
+    background: #35a463;
+    border: 0;
+    padding: 0.85rem 1.6rem;
     cursor: not-allowed;
+    clip-path: polygon(
+      0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+      calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+      100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+      6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px)
+    );
   }
+  .signin svg { flex: none; }
   .signin-hint {
     display: block;
-    margin-top: 0.7rem;
-    font-size: 0.85rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
     color: var(--text-2);
   }
 
   /* How it works */
   .how {
-    padding-block: 3.5rem;
+    padding-block: 3rem 4.5rem;
   }
   .how h2 {
-    margin: 0 0 1.75rem;
-    font-size: 1.3rem;
-    font-weight: 650;
-    letter-spacing: -0.01em;
+    margin: 0 0 1.9rem;
+    font-family: var(--pixel);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
   }
   .steps {
     margin: 0;
@@ -181,21 +252,29 @@
   }
   .steps li {
     display: grid;
-    grid-template-columns: 2.5rem 1fr;
+    grid-template-columns: 2.6rem 1fr;
     column-gap: 1.1rem;
-    padding: 1.1rem 0;
+    padding: 1.2rem 0;
   }
   .steps li + li { border-top: 1px solid var(--border); }
   .steps .n {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.8rem;
-    color: var(--accent);
-    padding-top: 0.25rem;
+    font-family: var(--pixel);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--lime);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    width: 2.2rem;
+    height: 2.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.1rem;
   }
   .steps h3 {
-    margin: 0 0 0.25rem;
-    font-size: 1rem;
-    font-weight: 600;
+    margin: 0 0 0.3rem;
+    font-size: 1.15rem;
+    font-weight: 700;
   }
   .steps p {
     margin: 0;
@@ -220,26 +299,31 @@
   .site-footer p { margin: 0 0 0.75rem; }
   .site-footer p:last-child { margin-bottom: 0; }
 
-  /* One authored moment: staggered hero entrance */
+  /* One authored moment: the cubes assemble, then float */
   @media (prefers-reduced-motion: no-preference) {
-    .hero > * {
-      animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    .voxels .c1, .voxels .c2, .voxels .c3 {
+      animation: assemble 0.8s cubic-bezier(0.16, 1, 0.3, 1) both,
+                 float 5.5s ease-in-out 0.8s infinite alternate;
     }
-    .hero > *:nth-child(2) { animation-delay: 0.07s; }
-    .hero > *:nth-child(3) { animation-delay: 0.14s; }
-    .hero > *:nth-child(4) { animation-delay: 0.21s; }
-    .hero > *:nth-child(5) { animation-delay: 0.28s; }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: none; }
+    .voxels .c2 { animation-delay: 0.12s, 0.92s; }
+    .voxels .c3 { animation-delay: 0.24s, 1.04s; }
+    @keyframes assemble {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-6px); }
     }
   }
 
   @media (max-width: 480px) {
     .site-header .wrap { padding-top: 0.9rem; padding-bottom: 0.9rem; }
-    .status { font-size: 0.7rem; padding: 0.28rem 0.6rem; }
-    .steps li { grid-template-columns: 2rem 1fr; column-gap: 0.85rem; }
+    .steps li { grid-template-columns: 2.2rem 1fr; column-gap: 0.85rem; }
   }
+
+  /* Themed scrollbar */
+  html { scrollbar-color: var(--accent-deep) var(--bg); }
 </style>
 </head>
 <body>
@@ -247,11 +331,10 @@
 <header class="site-header">
   <div class="wrap">
     <span class="brand">
-      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
-          <path d="M16 4 26 10 26 22 16 28 6 22 6 10Z"/>
-          <path d="M6 10 16 16 26 10M16 16V28"/>
-        </g>
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+        <polygon points="32,6 54,18 32,30 10,18" fill="var(--lime, #b6f34d)"/>
+        <polygon points="10,18 32,30 32,54 10,42" fill="var(--accent, #5ce087)"/>
+        <polygon points="32,30 54,18 54,42 32,54" fill="#1f7a44"/>
       </svg>
       webcraft
     </span>
@@ -261,12 +344,37 @@
 
 <main>
   <section class="hero wrap">
+    <!-- Voxel cluster: original isometric cubes in three greens -->
+    <svg class="voxels" viewBox="0 0 96 84" aria-hidden="true" focusable="false">
+      <g class="c2">
+        <polygon points="16,2 28,8 16,14 4,8" fill="#9edb5e"/>
+        <polygon points="4,8 16,14 16,26 4,20" fill="#4cba74"/>
+        <polygon points="16,14 28,8 28,20 16,26" fill="#196336"/>
+      </g>
+      <g class="c3">
+        <polygon points="66,4 78,10 66,16 54,10" fill="#8ccb53"/>
+        <polygon points="54,10 66,16 66,28 54,22" fill="#42a86a"/>
+        <polygon points="66,16 78,10 78,22 66,28" fill="#155530"/>
+      </g>
+      <g class="c1">
+        <polygon points="48,26 70,38 48,50 26,38" fill="#b6f34d"/>
+        <polygon points="26,38 48,50 48,82 26,70" fill="#5ce087"/>
+        <polygon points="48,50 70,38 70,70 48,82" fill="#1f7a44"/>
+      </g>
+    </svg>
+
     <h1>webcraft</h1>
     <p class="tagline">A Minecraft client for the browser.</p>
-    <p class="lede">An independent, open-source project that runs Minecraft entirely on the web &mdash; nothing to install, executed locally on your own machine.</p>
+    <p class="lede">An independent, open-source project that runs Minecraft in a browser tab. Your machine does the computing.</p>
     <div>
-      <button class="signin" type="button" disabled>Sign in <span aria-hidden="true">&rarr;</span></button>
-      <span class="signin-hint">Sign-in opens after public testing &mdash; coming soon.</span>
+      <span class="btn-row">
+        <button class="signin" type="button" disabled>Sign in
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 7h10M8 3l4 4-4 4"/>
+          </svg>
+        </button>
+      </span>
+      <span class="signin-hint">Not live yet. Sign-in opens after public testing.</span>
     </div>
   </section>
 
@@ -274,24 +382,24 @@
     <h2 id="how-heading">How it works</h2>
     <ol class="steps">
       <li>
-        <span class="n" aria-hidden="true">01</span>
+        <span class="n" aria-hidden="true">1</span>
         <div>
           <h3>Runs locally in your browser</h3>
-          <p>The whole client executes on your machine, drawn through WebGPU. There is nothing to install.</p>
+          <p>The whole client executes on your machine and draws through WebGPU. There is nothing to install.</p>
         </div>
       </li>
       <li>
-        <span class="n" aria-hidden="true">02</span>
+        <span class="n" aria-hidden="true">2</span>
         <div>
           <h3>Your hardware does the rendering</h3>
-          <p>Your machine renders the world; this site only serves the application files. No game files are distributed here.</p>
+          <p>Your machine renders the world. This site only serves the application files, and no game files are distributed here.</p>
         </div>
       </li>
       <li>
-        <span class="n" aria-hidden="true">03</span>
+        <span class="n" aria-hidden="true">3</span>
         <div>
-          <h3>Sign in with your real account</h3>
-          <p>Signing in requires a genuine Microsoft account that owns Minecraft.</p>
+          <h3>Sign in with a real account</h3>
+          <p>Sign-in requires a genuine Microsoft account that owns Minecraft.</p>
         </div>
       </li>
     </ol>
