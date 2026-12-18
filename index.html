@@ -12,8 +12,9 @@
   reads as world. Sections were cut to four: hero with an honest fact row,
   one "how it works" strip that explains rendering, sign-in and shared
   worlds in a single place, a status and closing panel that states where
-  the project stands and carries the second sign-in button, and the legal
-  footer. The sign-in button appears exactly twice: hero and close. The
+  the project stands and carries the second play button, and the legal
+  footer. The play button appears exactly twice: hero and close. Both go
+  to /play/, where sign-in happens. The
   voxel cube module (26/13 iso, integer coordinates, stroke-in-own-fill
   seams, painter's order) lives in the hero scene from tools/gen_scenes.py.
   One motion only: the assembly with the cursor glide as its last beat.
@@ -138,6 +139,7 @@
     padding: 0.55rem 0.9rem;
   }
   .top-link:hover { color: var(--ink); border-color: var(--accent); }
+  .top-link:active { color: var(--accent); }
   .badge {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-family: "Chakra Petch", sans-serif;
@@ -182,8 +184,9 @@
     transition: background 0.15s ease;
   }
   .btn:hover { background: #63e27b; }
+  .btn:active { background: #3fbf58; }
   .btn .dot { width: 0.55rem; height: 0.55rem; background: var(--accent-ink); flex: none; }
-  .cta-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 20rem; line-height: 1.45; }
+  .cta-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 23rem; line-height: 1.45; }
 
   /* the product frame: a browser tab with the world in it */
   .shot {
@@ -291,7 +294,7 @@
     grid-template-columns: repeat(3, 1fr);
     border-block: 1px solid var(--line);
   }
-  .how .col { padding: 2.4rem 2.2rem 2.6rem; }
+  .how .col { padding-top: 2.4rem; padding-left: 2.2rem; padding-right: 2.2rem; padding-bottom: 2.6rem; }
   .how .col + .col { border-left: 1px solid var(--line-soft); }
   .how .marker {
     display: block;
@@ -383,7 +386,7 @@
     .top { flex-wrap: wrap; }
     .badge { order: 3; }
     .how-row { grid-template-columns: 1fr; }
-    .how .col { padding: 1.6rem 0; }
+    .how .col { padding-top: 1.6rem; padding-bottom: 1.8rem; }
     .how .col + .col { border-left: 0; border-top: 1px solid var(--line-soft); }
     .how .marker { margin-bottom: 0.7rem; }
     footer { grid-template-columns: 1fr; gap: 1rem; }
@@ -401,15 +404,15 @@
   <header class="top frame">
     <div class="wordmark">webcraft</div>
     <span class="badge"><span class="dot"></span>playable in testing</span>
-    <a class="top-link" href="https://webcraft.roow.us/play/">Sign in</a>
+    <a class="top-link" href="https://webcraft.roow.us/play/">Play</a>
   </header>
 
   <section class="hero frame">
     <h1>A Minecraft client for the <em class="hl">browser</em>.</h1>
     <p class="lede">webcraft is an independent, open-source project that runs the game in your tab. Your machine does the computing. There is nothing to install.</p>
     <div class="cta-row">
-      <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Sign in</a>
-      <p class="cta-note">Uses your Microsoft account. Minecraft API approval is pending, so sign-in may show a waiting state.</p>
+      <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
+      <p class="cta-note">Opens /play/, where you sign in with your Microsoft account. Minecraft API approval is pending, so sign-in may show a waiting state.</p>
     </div>
     <div class="facts">
       <span><span class="num">0</span><span class="label">installs</span></span>
@@ -571,7 +574,7 @@
         <li>Minecraft API approval is pending, so sign-in may show a waiting state.</li>
         <li>The site serves the client only. No game files.</li>
       </ul>
-      <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Sign in</a>
+      <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
     </div>
   </section>
 

@@ -1,4 +1,4 @@
-# DESIGN.md — webcraft landing (committed world, revision six)
+# DESIGN.md: webcraft landing (committed world, revision six)
 
 ## World: "World in a tab"
 The page shows the product instead of describing it. The central image is a
@@ -12,13 +12,14 @@ grid lines mean the world. Green-on-dark palette carries over from the
 committed DNA. Persuade mode.
 
 ## The page, four sections plus footer
-1. Header: wordmark, status badge, one quiet Sign in link.
-2. Hero: the tagline at full display scale, one honest lede, the sign-in
-   CTA, then the honest fact row folded in from the old counter strip
-   (0 installs, 1 browser tab, 0 game files, 1 Microsoft account, number
-   plus caps label inline on a ruled top border), and below that the
-   product itself: a browser window whose viewport holds the voxel
-   terrain chunk, bottom-anchored and wide.
+1. Header: wordmark, status badge, one quiet Play link.
+2. Hero: the tagline at full display scale, one honest lede, the play
+   CTA (with the honest small print: it opens /play/, where sign-in
+   happens, and approval is pending), then the honest fact row folded in
+   from the old counter strip (0 installs, 1 browser tab, 0 game files,
+   1 Microsoft account, number plus caps label inline on a ruled top
+   border), and below that the product itself: a browser window whose
+   viewport holds the voxel terrain chunk, bottom-anchored and wide.
 3. How it works: the page's ONE explanation section (absorbed both the
    old how-to ribbon and the feature splits). Three ruled columns, marker
    squares, one short paragraph each: your machine renders the world,
@@ -26,8 +27,9 @@ committed DNA. Persuade mode.
 4. Status and closing, one panel: "Try it in your browser." statement,
    the three standing facts as lime-dot lines (playable in testing;
    approval pending so sign-in may show a waiting state; no game files),
-   and the sign-in button. The primary action appears exactly twice:
-   hero and this panel, nowhere else.
+   and the play button. The primary action says PLAY, not Sign in,
+   because sign-in happens on /play/ after the click. It appears exactly
+   twice: hero and this panel, nowhere else.
 5. Footer: three compact legal columns (unaffiliated; open source +
    no game files; trademark line).
 

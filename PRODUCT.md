@@ -1,7 +1,7 @@
 # Product: webcraft landing page
 
 ## What it is
-Single landing page for webcraft — an independent, open-source Minecraft client
+Single landing page for webcraft, an independent, open-source Minecraft client
 that runs entirely in the browser (TeaVM/WebGPU). Hosted at webcraft.roow.us
 (GitHub Pages, roowus/webcraft-site). The client is in development. Sign-in is
 live at webcraft.roow.us/play/ and shows a real Microsoft sign-in; until
@@ -28,7 +28,7 @@ and that approval is still pending.
 
 ## Constraints (pinned)
 - Dark theme; Persuade mode; single index.html + inline/small CSS; no JS frameworks
-- No external font CDNs — system fonts only
+- No external font CDNs , system fonts only
 - No Mojang assets, logos, or Minecraft-style textures; original / CSS-only decoration
 - Accessible: WCAG contrast, visible focus states, reduced-motion support
 
