@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — browser window, carved address bar, grass block breaking the frame</title>
+  <!-- Round seven, draft C: bar-treatment variation — carved. The whole title band is
+       solid, wall to wall (72..184, y 72..104), and the address bar is carved out of it
+       as a negative pill 80x16 (10u x 2u) at (88,80)-(168,96), r=8: 16 (2u) of band
+       either side, 8 (1u) above and below. No cursor — the slot is the bar.
+       Position variation: the cube is larger (half-width 44, face height 22, depth 44,
+       spans x 84..172, y 120..208) and rises over the edge — it breaks out through the
+       window's bottom frame, its lowest vertex 16 (2u) below the outer edge. Half in the
+       browser, half in the world, as round six's cube draft did over the top edge.
+       The window is shorter to make room: outer ring 160x144 at (48,48)-(208,192), r=40,
+       stroke 24, inner r=16. bbox stays 160x160 at (48,48): cube apex counted, margins
+       48 (6u) all round. -->
+  <path fill="#4cd464" fill-rule="evenodd" d="M88 48 H168 A40 40 0 0 1 208 88 V152 A40 40 0 0 1 168 192 H88 A40 40 0 0 1 48 152 V88 A40 40 0 0 1 88 48 Z M88 72 H168 A16 16 0 0 1 184 88 V152 A16 16 0 0 1 168 168 H88 A16 16 0 0 1 72 152 V88 A16 16 0 0 1 88 72 Z"/>
+  <path fill="#4cd464" fill-rule="evenodd" d="M72 72 H184 V104 H72 Z M96 80 H160 A8 8 0 0 1 168 88 A8 8 0 0 1 160 96 H96 A8 8 0 0 1 88 88 A8 8 0 0 1 96 80 Z"/>
+  <path fill="#57d96b" d="M128 120 L172 142 L128 164 L84 142 Z"/>
+  <path fill="#7d6647" d="M84 142 L128 164 L128 208 L84 186 Z"/>
+  <path fill="#745e42" d="M128 164 L172 142 L172 186 L128 208 Z"/>
+</svg>

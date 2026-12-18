@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — browser window, carved address bar, grass block breaking the frame (one colour)</title>
+  <!-- One-colour partner of bw3-block-carved.svg: identical geometry, every face the site ink. -->
+  <path fill="#ffffff" fill-rule="evenodd" d="M88 48 H168 A40 40 0 0 1 208 88 V152 A40 40 0 0 1 168 192 H88 A40 40 0 0 1 48 152 V88 A40 40 0 0 1 88 48 Z M88 72 H168 A16 16 0 0 1 184 88 V152 A16 16 0 0 1 168 168 H88 A16 16 0 0 1 72 152 V88 A16 16 0 0 1 88 72 Z"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M72 72 H184 V104 H72 Z M96 80 H160 A8 8 0 0 1 168 88 A8 8 0 0 1 160 96 H96 A8 8 0 0 1 88 88 A8 8 0 0 1 96 80 Z"/>
+  <path fill="#ffffff" d="M128 120 L172 142 L128 164 L84 142 Z"/>
+  <path fill="#ffffff" d="M84 142 L128 164 L128 208 L84 186 Z"/>
+  <path fill="#ffffff" d="M128 164 L172 142 L172 186 L128 208 Z"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — browser window, outlined address bar, grass block on the page (one colour)</title>
+  <!-- One-colour partner of bw3-block-outline.svg: identical geometry, every face the site ink. -->
+  <path fill="#ffffff" fill-rule="evenodd" d="M88 48 H168 A40 40 0 0 1 208 88 V168 A40 40 0 0 1 168 208 H88 A40 40 0 0 1 48 168 V88 A40 40 0 0 1 88 48 Z M88 72 H168 A16 16 0 0 1 184 88 V168 A16 16 0 0 1 168 184 H88 A16 16 0 0 1 72 168 V88 A16 16 0 0 1 88 72 Z"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M92 80 H164 A12 12 0 0 1 176 92 A12 12 0 0 1 164 104 H92 A12 12 0 0 1 80 92 A12 12 0 0 1 92 80 Z M92 88 H164 A4 4 0 0 1 168 92 A4 4 0 0 1 164 96 H92 A4 4 0 0 1 88 92 A4 4 0 0 1 92 88 Z"/>
+  <path fill="#ffffff" d="M128 112 L160 128 L128 144 L96 128 Z"/>
+  <path fill="#ffffff" d="M96 128 L128 144 L128 176 L96 160 Z"/>
+  <path fill="#ffffff" d="M128 144 L160 128 L160 160 L128 176 Z"/>
+</svg>

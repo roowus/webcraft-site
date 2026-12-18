@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — browser window, address bar, grass block on a 2x2 grid screen (one colour)</title>
+  <!-- One-colour partner of bw3-block-grid.svg: identical geometry, every face the site ink.
+       In mono the grid lines and frame merge into one ink; the block keeps its silhouette. -->
+  <path fill="#ffffff" fill-rule="evenodd" d="M88 48 H168 A40 40 0 0 1 208 88 V168 A40 40 0 0 1 168 208 H88 A40 40 0 0 1 48 168 V88 A40 40 0 0 1 88 48 Z M88 72 H168 A16 16 0 0 1 184 88 V168 A16 16 0 0 1 168 184 H88 A16 16 0 0 1 72 168 V88 A16 16 0 0 1 88 72 Z"/>
+  <path fill="#ffffff" d="M126 72 H130 V184 H126 Z"/>
+  <path fill="#ffffff" d="M72 150 H184 V154 H72 Z"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M88 80 H168 A8 8 0 0 1 176 88 V96 A8 8 0 0 1 168 104 H88 A8 8 0 0 1 80 96 V88 A8 8 0 0 1 88 80 Z M94 86 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 Z"/>
+  <path fill="#ffffff" d="M128 112 L160 128 L128 144 L96 128 Z"/>
+  <path fill="#ffffff" d="M96 128 L128 144 L128 176 L96 160 Z"/>
+  <path fill="#ffffff" d="M128 144 L160 128 L160 160 L128 176 Z"/>
+</svg>

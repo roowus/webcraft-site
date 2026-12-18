@@ -7,8 +7,8 @@ renderer (inkscape here), then measures the pixels:
   1. content bbox aspect ratio        must be 1.000 within 1%
   2. bbox centred in canvas           |left-right| and |top-bottom| within 1% of canvas
   3. minimum margin                   >= 8% of canvas on every side
-  4. traffic dots / dot holes         three, circle-like, pixel-measured diameters
-                                      consistent within 3%
+  4. traffic dots dropped             fewer than three circle-like discs (round seven
+                                      removed them; three or more = the dots crept back)
   5. edge clipping                    zero ink on the outermost row/column
 
 Usage:  measure_logo.py <svg> [<svg> ...]
@@ -28,7 +28,6 @@ SKILL_EXPORT = Path.home() / "orca/projects/webcraft/.claude/skills/logo-creatio
 RASTER_SIZE = 1024
 BBOX_TOL = 0.01        # 1% for aspect and centering
 MIN_MARGIN = 0.08      # 8% of canvas
-DOT_SPREAD_TOL = 0.03  # 3% spread across the three measured dot diameters
 DOT_FILL_LO, DOT_FILL_HI = 0.70, 0.86  # a disc fills ~pi/4 = 0.785 of its bbox
 DOT_SIZE_LO, DOT_SIZE_HI = 0.015, 0.25  # dot bbox side as fraction of canvas
 
@@ -157,18 +156,14 @@ def measure(svg: Path) -> tuple[bool, dict, str]:
     kind, dots = find_dots(ink)
     report["dots_kind"] = kind
     report["dot_diameters_px"] = dots
-    nominal = 16 / 256 * RASTER_SIZE
-    if len(dots) == 3:
-        spread = (max(dots) - min(dots)) / (sum(dots) / 3)
-        report["dot_spread"] = round(spread, 4)
-        check(
-            f"three {kind} dots, consistent diameters",
-            spread <= DOT_SPREAD_TOL,
-            f"{dots} px (nominal {nominal:.0f} px, spread {spread:.2%}, tol {DOT_SPREAD_TOL:.0%})",
-        )
+    if len(dots) >= 3:
+        check("traffic dots dropped", False,
+              f"found {len(dots)} {kind} dot-like disc(s) {dots} — the traffic "
+              f"dots were removed in round seven; three or more means they crept back")
     else:
-        check("three dots", False,
-              f"found {len(dots)} {kind} dot(s) {dots}, expected 3")
+        check("traffic dots dropped", True,
+              f"{len(dots)} dot-like {kind}(s) {dots} — traffic dots are gone"
+              if dots else "no dot-like discs found — traffic dots are gone")
 
     lines.insert(0, f"  {svg.name}")
     return ok, report, "\n".join(lines)
