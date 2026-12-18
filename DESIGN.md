@@ -95,6 +95,9 @@ hidden.
 - Integer SVG coordinates only; every face strokes in its own fill
   (0.5px overlap) so animation offsets can never open seams
 - Document order stays a valid painter's order in every scene
-- Badge, buttons and markers use the plain filled square dot, not a cube
+- Badge and how-markers keep the plain filled square dot, not a cube.
+  Buttons carry the one CTA signature instead: a filled play triangle
+  (accent-ink on the accent button, accent on the header link) that
+  nudges right on hover. Still not a cube.
 - Browser surfaces themed: selection, scrollbar, focus ring, caret
 - Copy carries no em or en dashes anywhere; plain sentences, periods

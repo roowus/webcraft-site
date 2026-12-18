@@ -129,6 +129,7 @@
     margin-right: 0.6rem;
   }
   .top-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
     font-family: "Chakra Petch", sans-serif;
     font-weight: 700; font-size: 0.78rem;
     letter-spacing: 0.08em; text-transform: uppercase;
@@ -140,6 +141,7 @@
   }
   .top-link:hover { color: var(--ink); border-color: var(--accent); }
   .top-link:active { color: var(--accent); }
+  .top-link .dot { width: 0.55rem; height: 0.5rem; background: var(--accent); flex: none; }
   .badge {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-family: "Chakra Petch", sans-serif;
@@ -185,7 +187,19 @@
   }
   .btn:hover { background: #63e27b; }
   .btn:active { background: #3fbf58; }
-  .btn .dot { width: 0.55rem; height: 0.55rem; background: var(--accent-ink); flex: none; }
+  .btn .dot { width: 0.6rem; height: 0.55rem; background: var(--accent-ink); flex: none; }
+
+  /* the one CTA signature: a filled play triangle; it nudges right on hover */
+  .btn .dot, .top-link .dot {
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transition: transform 0.18s ease-out;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:hover .dot, .btn:focus-visible .dot,
+    .top-link:hover .dot, .top-link:focus-visible .dot {
+      transform: translateX(2px);
+    }
+  }
   .cta-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 23rem; line-height: 1.45; }
 
   /* the product frame: a browser tab with the world in it */
@@ -404,7 +418,7 @@
   <header class="top frame">
     <div class="wordmark">webcraft</div>
     <span class="badge"><span class="dot"></span>playable in testing</span>
-    <a class="top-link" href="https://webcraft.roow.us/play/">Play</a>
+    <a class="top-link" href="https://webcraft.roow.us/play/"><span class="dot" aria-hidden="true"></span>Play</a>
   </header>
 
   <section class="hero frame">
