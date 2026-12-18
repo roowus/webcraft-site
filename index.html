@@ -2,11 +2,13 @@
 <!--
   Design rationale (world: "engine room at night")
   ================================================
-  Persuade mode. The page stands on a block grid that is also the layout
-  grid; one hero moment (a voxel diorama assembling itself) gives the
-  product presence without any Mojang asset. Copy is left-aligned across
-  a wide 12-column field; the diorama owns the right field. Chakra Petch
-  is the display voice at full hero scale; Space Grotesk carries the
+  Persuade mode. There is no page-wide background grid: the only floor is
+  the isometric ground patch drawn inside the diorama SVG, in the same
+  26/13 module as the cubes, fading with depth to a horizon glow. One hero
+  moment (a voxel diorama assembling itself bottom-up onto that floor)
+  gives the product presence without any Mojang asset. Copy is left-aligned
+  across a wide 12-column field; the diorama owns the right field. Chakra
+  Petch is the display voice at full hero scale; Space Grotesk carries the
   body. One accent (grass green) plus one lime point. Everything shares
   one token set: corners, borders, the square dot. The logo slot in the
   header is intentionally plain text awaiting the owner's own mark.
@@ -64,11 +66,8 @@
     font-size: 1.0625rem;
     line-height: 1.6;
     background:
-      radial-gradient(60rem 40rem at 78% 18%, rgba(76, 212, 100, 0.07), transparent 60%),
-      repeating-linear-gradient(to right, var(--line-soft) 0 1px, transparent 1px 24px),
-      repeating-linear-gradient(to bottom, var(--line-soft) 0 1px, transparent 1px 24px),
-      repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 120px),
-      repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 120px),
+      radial-gradient(130% 100% at 44% 32%, transparent 52%, rgba(3, 7, 5, 0.55) 100%),
+      radial-gradient(60rem 40rem at 76% 26%, rgba(76, 212, 100, 0.06), transparent 60%),
       var(--bg);
     -webkit-font-smoothing: antialiased;
   }
@@ -161,14 +160,16 @@
 
   /* diorama */
   .diorama { width: 100%; height: auto; }
-  .diorama .v { opacity: 0; transform: translateY(26px); animation: settle 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-  .diorama .v:nth-child(1) { animation-delay: 0.05s; } .diorama .v:nth-child(2) { animation-delay: 0.11s; }
-  .diorama .v:nth-child(3) { animation-delay: 0.17s; } .diorama .v:nth-child(4) { animation-delay: 0.23s; }
-  .diorama .v:nth-child(5) { animation-delay: 0.29s; } .diorama .v:nth-child(6) { animation-delay: 0.35s; }
-  .diorama .v:nth-child(7) { animation-delay: 0.41s; } .diorama .v:nth-child(8) { animation-delay: 0.47s; }
-  .diorama .v:nth-child(9) { animation-delay: 0.53s; } .diorama .v:nth-child(10) { animation-delay: 0.59s; }
-  .diorama .v:nth-child(11) { animation-delay: 0.65s; } .diorama .v:nth-child(12) { animation-delay: 0.71s; }
-  @keyframes settle { to { opacity: 1; transform: translateY(0); } }
+  .diorama .v {
+    opacity: 0;
+    transform: translateY(26px);
+    animation: settle 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) forwards;
+  }
+  @keyframes settle {
+    0% { opacity: 0; transform: translateY(26px); }
+    40% { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0); }
+  }
   @media (prefers-reduced-motion: reduce) {
     .diorama .v { animation: none; opacity: 1; transform: none; }
   }
@@ -238,19 +239,49 @@
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <svg class="diorama" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
-        <g class="v"><path d="M260.0 200.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#57d96b"/><path d="M234.0 213.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#358f45"/><path d="M260.0 226.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#2b7a37"/></g>
-<g class="v"><path d="M234.0 213.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#4cc95f"/><path d="M208.0 226.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#2e7d3c"/><path d="M234.0 239.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#256a32"/></g>
-<g class="v"><path d="M208.0 226.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#57d96b"/><path d="M182.0 239.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#358f45"/><path d="M208.0 252.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#2b7a37"/></g>
-<g class="v"><path d="M286.0 213.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#4cc95f"/><path d="M260.0 226.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#2e7d3c"/><path d="M286.0 239.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#256a32"/></g>
-<g class="v"><path d="M260.0 226.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#2f8a41"/><path d="M234.0 239.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#256a32"/><path d="M260.0 252.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#1e5c28"/></g>
-<g class="v"><path d="M260.0 192.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#b8f04d"/><path d="M234.0 205.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#7fbe5a"/><path d="M260.0 218.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#5aa349"/></g>
-<g class="v"><path d="M234.0 239.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#4cc95f"/><path d="M208.0 252.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#2e7d3c"/><path d="M234.0 265.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#256a32"/></g>
-<g class="v"><path d="M312.0 226.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#57d96b"/><path d="M286.0 239.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#358f45"/><path d="M312.0 252.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#2b7a37"/></g>
-<g class="v"><path d="M286.0 239.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#4cc95f"/><path d="M260.0 252.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#2e7d3c"/><path d="M286.0 265.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#256a32"/></g>
-<g class="v"><path d="M260.0 252.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#57d96b"/><path d="M234.0 265.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#358f45"/><path d="M260.0 278.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#2b7a37"/></g>
-<g class="v"><path d="M234.0 273.0 l26.0 13.0 l26.0 -13.0 z" fill="#1e3a26"/><path d="M234.0 273.0 l26.0 13.0 v0 z" fill="#16291d"/></g>
-      </svg>
+      <svg class="diorama" viewBox="0 150 520 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="gfade" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="460">
+      <stop offset="0.245" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.329" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.806" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gfadeh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.14" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.86" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hglow" gradientUnits="userSpaceOnUse" x1="0" y1="208" x2="0" y2="244">
+      <stop offset="0" stop-color="#4cd464" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#4cd464" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#4cd464" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="mfadev" maskUnits="userSpaceOnUse" x="0" y="150" width="520" height="310">
+      <rect x="0" y="150" width="520" height="310" fill="url(#gfade)"/>
+    </mask>
+    <mask id="mfadeh" maskUnits="userSpaceOnUse" x="0" y="150" width="520" height="310">
+      <rect x="0" y="150" width="520" height="310" fill="url(#gfadeh)"/>
+    </mask>
+  </defs>
+  <rect x="0" y="208" width="520" height="36" fill="url(#hglow)" mask="url(#mfadeh)"/>
+  <g mask="url(#mfadev)"><g mask="url(#mfadeh)">
+    <g stroke="#17291e" stroke-width="1"><line x1="-60" y1="-186" x2="580" y2="134"/><line x1="-60" y1="-160" x2="580" y2="160"/><line x1="-60" y1="-108" x2="580" y2="212"/><line x1="-60" y1="-82" x2="580" y2="238"/><line x1="-60" y1="-56" x2="580" y2="264"/><line x1="-60" y1="-4" x2="580" y2="316"/><line x1="-60" y1="22" x2="580" y2="342"/><line x1="-60" y1="48" x2="580" y2="368"/><line x1="-60" y1="100" x2="580" y2="420"/><line x1="-60" y1="126" x2="580" y2="446"/><line x1="-60" y1="152" x2="580" y2="472"/><line x1="-60" y1="204" x2="580" y2="524"/><line x1="-60" y1="230" x2="580" y2="550"/><line x1="-60" y1="256" x2="580" y2="576"/><line x1="-60" y1="308" x2="580" y2="628"/><line x1="-60" y1="334" x2="580" y2="654"/><line x1="-60" y1="360" x2="580" y2="680"/><line x1="-60" y1="412" x2="580" y2="732"/><line x1="-60" y1="438" x2="580" y2="758"/><line x1="-60" y1="134" x2="580" y2="-186"/><line x1="-60" y1="160" x2="580" y2="-160"/><line x1="-60" y1="212" x2="580" y2="-108"/><line x1="-60" y1="238" x2="580" y2="-82"/><line x1="-60" y1="264" x2="580" y2="-56"/><line x1="-60" y1="316" x2="580" y2="-4"/><line x1="-60" y1="342" x2="580" y2="22"/><line x1="-60" y1="368" x2="580" y2="48"/><line x1="-60" y1="420" x2="580" y2="100"/><line x1="-60" y1="446" x2="580" y2="126"/><line x1="-60" y1="472" x2="580" y2="152"/><line x1="-60" y1="524" x2="580" y2="204"/><line x1="-60" y1="550" x2="580" y2="230"/><line x1="-60" y1="576" x2="580" y2="256"/><line x1="-60" y1="628" x2="580" y2="308"/><line x1="-60" y1="654" x2="580" y2="334"/><line x1="-60" y1="680" x2="580" y2="360"/><line x1="-60" y1="732" x2="580" y2="412"/><line x1="-60" y1="758" x2="580" y2="438"/></g><g stroke="#22402e" stroke-width="1"><line x1="-60" y1="-134" x2="580" y2="186"/><line x1="-60" y1="-30" x2="580" y2="290"/><line x1="-60" y1="74" x2="580" y2="394"/><line x1="-60" y1="178" x2="580" y2="498"/><line x1="-60" y1="282" x2="580" y2="602"/><line x1="-60" y1="386" x2="580" y2="706"/><line x1="-60" y1="186" x2="580" y2="-134"/><line x1="-60" y1="290" x2="580" y2="-30"/><line x1="-60" y1="394" x2="580" y2="74"/><line x1="-60" y1="498" x2="580" y2="178"/><line x1="-60" y1="602" x2="580" y2="282"/><line x1="-60" y1="706" x2="580" y2="386"/></g>
+  </g></g>
+  <ellipse cx="262" cy="302" rx="150" ry="36" fill="#000" opacity="0.22" filter="url(#soften)"/>
+  <filter id="soften" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+  <g class="v" style="--d:0.61s"><path d="M260 200l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M234 213l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M260 226l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+<g class="v" style="--d:0.47s"><path d="M234 213l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M208 226l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M234 239l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
+<g class="v" style="--d:0.26s"><path d="M208 226l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M182 239l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M208 252l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+<g class="v" style="--d:0.54s"><path d="M286 213l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M260 226l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M286 239l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
+<g class="v" style="--d:0.33s"><path d="M260 226l26 13-26 13-26-13z" fill="#2f8a41" stroke="#2f8a41"/><path d="M234 239l26 13v34l-26-13z" fill="#256a32" stroke="#256a32"/><path d="M260 252l26-13v34l-26 13z" fill="#1e5c28" stroke="#1e5c28"/></g>
+<g class="v" style="--d:0.68s"><path d="M260 192l26 13-26 13-26-13z" fill="#b8f04d" stroke="#b8f04d"/><path d="M234 205l26 13v34l-26-13z" fill="#7fbe5a" stroke="#7fbe5a"/><path d="M260 218l26-13v34l-26 13z" fill="#5aa349" stroke="#5aa349"/></g>
+<g class="v" style="--d:0.12s"><path d="M234 239l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M208 252l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M234 265l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
+<g class="v" style="--d:0.40s"><path d="M312 226l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M286 239l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M312 252l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+<g class="v" style="--d:0.19s"><path d="M286 239l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M260 252l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M286 265l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
+<g class="v" style="--d:0.05s"><path d="M260 252l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M234 265l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M260 278l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+</svg>
     </div>
   </section>
 
