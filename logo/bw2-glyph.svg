@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the browser window</title>
+  <!-- Grid: 256 canvas, unit 8. Content envelope 160x160 (20u) at (48,48)-(208,208): a perfect
+       square, margins 48 (6u) all round = 18.75% of canvas. Window ring: outer 160x160, r=40 (5u);
+       stroke a uniform 24 (3u) — inner rect (72,72)-(184,184), r=16 (2u). Title band 72..104;
+       divider bar 24 thick at y 104..128, exactly wall to wall (72..184). Three traffic dots
+       d=16 (2u), centred y=88 at x 96/128/160, 32 (4u) apart, 16 (2u) clear of the inner walls,
+       8 (1u) clear of the band top and the divider.
+       One colour; every corner a true arc or exactly 90 degrees; no strokes. -->
+  <path fill="#4cd464" fill-rule="evenodd" d="M88 48 H168 A40 40 0 0 1 208 88 V168 A40 40 0 0 1 168 208 H88 A40 40 0 0 1 48 168 V88 A40 40 0 0 1 88 48 Z M88 72 H168 A16 16 0 0 1 184 88 V168 A16 16 0 0 1 168 184 H88 A16 16 0 0 1 72 168 V88 A16 16 0 0 1 88 72 Z"/>
+  <path fill="#4cd464" d="M72 104 H184 V128 H72 Z"/>
+  <path fill="#4cd464" d="M96 80 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M128 80 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M160 80 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z"/>
+</svg>

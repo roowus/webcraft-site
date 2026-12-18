@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the block meets the browser</title>
+  <!-- Grid: 256 canvas, unit 8. Content envelope 160x160 (20u) at (48,48)-(208,208): a perfect
+       square, margins 48 (6u) all round = 18.75% of canvas — the cube apex is counted inside it.
+       Window ring: outer 160x128 (20u x 16u) at (48,80)-(208,208), r=40 (5u); stroke a uniform
+       24 (3u) — inner rect (72,104)-(184,184), r=16 (2u). Three traffic dots d=16 (2u), centred
+       y=144 at x 96/128/160, 32 (4u) apart, vertically centred in the inner screen (32 clear
+       above, 32 below), 16 (2u) clear of the inner walls. One lime voxel cube 64x64 (8u x 8u,
+       a true square) at (96,48)-(160,112): it rises 32 (4u) above the ring's top edge and laps
+       32 (4u) over it — 24 over the stroke band, 8 into the interior — leaving 24 (3u) clear
+       above the dots. Two colours; every corner a true arc or exactly 90 degrees; no strokes. -->
+  <path fill="#e9f2ea" fill-rule="evenodd" d="M88 80 H168 A40 40 0 0 1 208 120 V168 A40 40 0 0 1 168 208 H88 A40 40 0 0 1 48 168 V120 A40 40 0 0 1 88 80 Z M88 104 H168 A16 16 0 0 1 184 120 V168 A16 16 0 0 1 168 184 H88 A16 16 0 0 1 72 168 V120 A16 16 0 0 1 88 104 Z"/>
+  <path fill="#e9f2ea" d="M96 136 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M128 136 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M160 136 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z"/>
+  <path fill="#b8f04d" d="M96 48 H160 V112 H96 Z"/>
+</svg>

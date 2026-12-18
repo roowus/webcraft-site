@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>webcraft logo — round four: the browser window</title>
+<title>webcraft logo — round five: the browser window, measured</title>
 <style>
   :root {
     --bg: #060a08; --panel: #0a120d; --line: #16241b;
@@ -22,6 +22,10 @@
   .idea { color: var(--ink-2); font-size: .9rem; margin-bottom: .4rem; max-width: 60ch; }
   .grid { color: var(--ink-2); font-size: .8rem; margin-bottom: .4rem; max-width: 60ch;
           font-family: ui-monospace, monospace; }
+  .measured { font-family: ui-monospace, monospace; font-size: .78rem; color: var(--ink);
+              background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+              padding: .6rem .9rem; margin: .8rem 0 .2rem; width: fit-content; line-height: 1.7; }
+  .measured b { color: var(--accent-2); font-weight: 600; }
   section { border-top: 1px solid var(--line); padding: 2.5rem 0; }
   .row { display: flex; align-items: flex-end; gap: 2.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
   .cell { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
@@ -48,101 +52,115 @@
 </style>
 </head>
 <body>
-<h1>webcraft logo — round four: the browser window</h1>
-<p class="note">The owner's concept, executed: a browser window — the simplest rounded window shape with the three
-traffic dots — in the brand greens, on a square 1:1 canvas the window fills cleanly. Three variants: the chrome
-glyph alone, the screen lit green, and one voxel cube rising over the top edge. Grid-constructed (256 canvas,
-unit 8; stroke 24 = 3u throughout; every corner a true arc or exactly 90°), svg_audit 100/100 with zero warnings,
-and viewed rendered at 512&nbsp;px and true 16&nbsp;px; all three survive 16&nbsp;px one-colour and reversed.
-Rounds one to three are retired below. Nothing is wired into the site header yet; the owner chooses.</p>
+<h1>webcraft logo — round five: the browser window, measured</h1>
+<p class="note">The owner's concept, executed again — this time measurement-gated. Every mark is rasterized at
+1024&nbsp;px and pixel-measured (<code>tools/measure_logo.py</code>): content bbox must be square within 1%,
+centred within 1%, minimum margin at least 8% of canvas, three pixel-measured dots equal within 3%,
+nothing clipped. Round four's marks carried a silent geometry bug — the inner window was drawn at
+x&nbsp;88..168 instead of the documented 72..184, so the side walls rendered 40&nbsp;units thick against
+24 on top and the left dot touched the wall. That is fixed: the stroke is now a uniform 24 on all six
+marks below, all 18 measurement gates pass, the svg validator is at zero errors, and all three survive
+16&nbsp;px, grayscale, blur and an independent first-read. Rounds one to four are retired below.
+Nothing is wired into the site header yet; the owner chooses.</p>
 
 <section>
-  <h2><code>logo/bw-window.svg</code> — the chrome glyph</h2>
-  <p class="idea">The window alone: a rounded frame, a divider bar under the title band, three traffic dots.
-  No content, no metaphor — pure browser chrome as a glyph. The lightest of the three.</p>
-  <p class="grid">grid: 256 canvas, unit 8 · ring outer 160×160 at (48,48)–(208,208) r=40, stroke 24,
-  inner r=16 · title band 72..104 · divider 24 thick at 104..128, wall to wall · dots d=16 centred y=88
-  at x 96/128/160, 32 apart, 16 clear of the walls · one colour</p>
+  <h2><code>logo/bw2-glyph.svg</code> — the chrome glyph</h2>
+  <p class="idea">The window alone: a rounded frame with a uniform stroke, a divider bar under the title
+  band, three traffic dots. No content, no metaphor — pure browser chrome as a glyph. The lightest of
+  the three.</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v (tol 10 px) ·
+    dots <b>64/64/64 px</b>, spread <b>0.00%</b> · edges <b>clean</b>
+  </div>
   <div class="row">
-    <div class="cell"><img class="s16" src="logo/bw-window.svg" alt=""><span>16</span></div>
-    <div class="cell"><img src="logo/bw-window.svg" width="32" height="32" alt=""><span>32</span></div>
-    <div class="cell"><img src="logo/bw-window.svg" width="64" height="64" alt=""><span>64</span></div>
-    <div class="cell"><img src="logo/bw-window.svg" width="128" height="128" alt=""><span>128</span></div>
-    <div class="cell"><img src="logo/bw-window.svg" width="256" height="256" alt=""><span>256</span></div>
-    <div class="cell onpanel"><img src="logo/bw-window.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
-    <div class="cell onmono"><img src="logo/bw-window.svg" width="64" height="64" alt=""><span>64 mono</span></div>
-    <div class="cell onrev"><img src="logo/bw-window-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+    <div class="cell"><img class="s16" src="logo/bw2-glyph.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/bw2-glyph.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/bw2-glyph.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/bw2-glyph.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell"><img src="logo/bw2-glyph.svg" width="256" height="256" alt=""><span>256</span></div>
+    <div class="cell onpanel"><img src="logo/bw2-glyph.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/bw2-glyph.svg" width="64" height="64" alt=""><span>64 mono</span></div>
+    <div class="cell onrev"><img src="logo/bw2-glyph-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
   </div>
   <div class="header-mock">
-    <img src="logo/bw-window.svg" alt="">
+    <img src="logo/bw2-glyph.svg" alt="">
     <span class="wordmark">webcraft</span>
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/bw-window.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/bw2-glyph.svg" alt="">webcraft — a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/bw-screen.svg</code> — the screen lit</h2>
+  <h2><code>logo/bw2-screen.svg</code> — the screen lit</h2>
   <p class="idea">The same window with the screen area filled solid green; the chrome reads through negative
   space — three dot holes in the title bar and a slot under it. The boldest at small sizes: one solid mass
   with the window carved out of it.</p>
-  <p class="grid">grid: 256 canvas, unit 8 · same outer 160×160 r=40 at (48,48)–(208,208), solid to the
-  inner walls · dot holes d=16 centred y=88 at x 96/128/160 · slot 24 thick at 104..128 ·
-  screen filled below · one colour, one evenodd contour family</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v (tol 10 px) ·
+    dot holes <b>64/64/64 px</b>, spread <b>0.00%</b> · edges <b>clean</b>
+  </div>
   <div class="row">
-    <div class="cell"><img class="s16" src="logo/bw-screen.svg" alt=""><span>16</span></div>
-    <div class="cell"><img src="logo/bw-screen.svg" width="32" height="32" alt=""><span>32</span></div>
-    <div class="cell"><img src="logo/bw-screen.svg" width="64" height="64" alt=""><span>64</span></div>
-    <div class="cell"><img src="logo/bw-screen.svg" width="128" height="128" alt=""><span>128</span></div>
-    <div class="cell"><img src="logo/bw-screen.svg" width="256" height="256" alt=""><span>256</span></div>
-    <div class="cell onpanel"><img src="logo/bw-screen.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
-    <div class="cell onmono"><img src="logo/bw-screen.svg" width="64" height="64" alt=""><span>64 mono</span></div>
-    <div class="cell onrev"><img src="logo/bw-screen-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+    <div class="cell"><img class="s16" src="logo/bw2-screen.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/bw2-screen.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/bw2-screen.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/bw2-screen.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell"><img src="logo/bw2-screen.svg" width="256" height="256" alt=""><span>256</span></div>
+    <div class="cell onpanel"><img src="logo/bw2-screen.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/bw2-screen.svg" width="64" height="64" alt=""><span>64 mono</span></div>
+    <div class="cell onrev"><img src="logo/bw2-screen-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
   </div>
   <div class="header-mock">
-    <img src="logo/bw-screen.svg" alt="">
+    <img src="logo/bw2-screen.svg" alt="">
     <span class="wordmark">webcraft</span>
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/bw-screen.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/bw2-screen.svg" alt="">webcraft — a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/bw-cube.svg</code> — the block meets the browser</h2>
-  <p class="idea">The window, shorter, with one lime voxel cube rising over its top edge — half in the tab,
-  half in the world. The only two-colour variant; the lime block is the Minecraft half of the name.</p>
-  <p class="grid">grid: 256 canvas, unit 8 · ring outer 160×112 at (48,96)–(208,208) r=40, stroke 24 ·
-  dots d=16 centred y=144 at x 96/128/160 · cube 64×64 at (96,48)–(160,112): 48 above the top edge,
-  16 lapping over the frame · margins 48 all round · two colours</p>
+  <h2><code>logo/bw2-cube.svg</code> — the block meets the browser</h2>
+  <p class="idea">A true 64×64 voxel cube in lime, rising over the top edge of a shorter window — half in
+  the tab, half in the world. Rebuilt this round so the whole silhouette stays inside one 160×160 square
+  envelope: the cube's apex is counted in it, the window is 160×128 beneath it, and nothing pokes outside
+  the measured bbox.</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px, cube apex included) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v (tol 10 px) ·
+    dots <b>64/64/64 px</b>, spread <b>0.00%</b> · edges <b>clean</b>
+  </div>
   <div class="row">
-    <div class="cell"><img class="s16" src="logo/bw-cube.svg" alt=""><span>16</span></div>
-    <div class="cell"><img src="logo/bw-cube.svg" width="32" height="32" alt=""><span>32</span></div>
-    <div class="cell"><img src="logo/bw-cube.svg" width="64" height="64" alt=""><span>64</span></div>
-    <div class="cell"><img src="logo/bw-cube.svg" width="128" height="128" alt=""><span>128</span></div>
-    <div class="cell"><img src="logo/bw-cube.svg" width="256" height="256" alt=""><span>256</span></div>
-    <div class="cell onpanel"><img src="logo/bw-cube.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
-    <div class="cell onmono"><img src="logo/bw-cube.svg" width="64" height="64" alt=""><span>64 mono</span></div>
-    <div class="cell onrev"><img src="logo/bw-cube-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+    <div class="cell"><img class="s16" src="logo/bw2-cube.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/bw2-cube.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/bw2-cube.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/bw2-cube.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell"><img src="logo/bw2-cube.svg" width="256" height="256" alt=""><span>256</span></div>
+    <div class="cell onpanel"><img src="logo/bw2-cube.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/bw2-cube.svg" width="64" height="64" alt=""><span>64 mono</span></div>
+    <div class="cell onrev"><img src="logo/bw2-cube-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
   </div>
   <div class="header-mock">
-    <img src="logo/bw-cube.svg" alt="">
+    <img src="logo/bw2-cube.svg" alt="">
     <span class="wordmark">webcraft</span>
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/bw-cube.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/bw2-cube.svg" alt="">webcraft — a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/retired/</code> — rounds one to three, retired</h2>
-  <p class="idea">Round one rejected as "pictures, not symbols" (browser chrome, vignettes, scenes).
-  Round two rejected as sloppy geometry despite right ideas. Round three rebuilt the geometry cleanly but
-  was passed over when the owner chose the browser-window concept. Kept here for comparison only.</p>
+  <h2><code>logo/retired/</code> — rounds one to four, retired</h2>
+  <p class="idea">Round one rejected as "pictures, not symbols". Round two rejected as sloppy geometry.
+  Round three rebuilt the geometry but was passed over when the owner chose the browser-window concept.
+  Round four had the right idea but a silent path bug — the inner window drawn at x 88..168 instead of
+  the documented 72..184, so the walls were unequal and the left dot touched the wall. All kept for
+  comparison only.</p>
   <div class="retired-grid">
     <figure><img src="logo/retired/cube-window.svg" alt=""><figcaption>r1 cube-window</figcaption></figure>
     <figure><img src="logo/retired/placed-block.svg" alt=""><figcaption>r1 placed-block</figcaption></figure>
@@ -156,6 +174,9 @@ Rounds one to three are retired below. Nothing is wired into the site header yet
     <figure><img src="logo/retired/notch-tile.svg" alt=""><figcaption>r3 notch-tile</figcaption></figure>
     <figure><img src="logo/retired/w-apex.svg" alt=""><figcaption>r3 w-apex</figcaption></figure>
     <figure><img src="logo/retired/flat-diamond.svg" alt=""><figcaption>r3 flat-diamond</figcaption></figure>
+    <figure><img src="logo/retired/bw-window.svg" alt=""><figcaption>r4 bw-window</figcaption></figure>
+    <figure><img src="logo/retired/bw-screen.svg" alt=""><figcaption>r4 bw-screen</figcaption></figure>
+    <figure><img src="logo/retired/bw-cube.svg" alt=""><figcaption>r4 bw-cube</figcaption></figure>
   </div>
 </section>
 </body>
