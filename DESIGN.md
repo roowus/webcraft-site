@@ -49,6 +49,10 @@ committed DNA. Persuade mode.
   sides; leaf #38a04f family; water #45b89c family; dirt #7d6647/#745e42;
   wood #9c7f4e. All flat original tones; no Mojang assets or textures.
 - Selection: accent at 30%. Focus ring: 2px accent. Caret: accent.
+- Page background: flat --bg with a darkening edge vignette only. No
+  ambient green radial wash behind the hero and no other page-level
+  glow (removed, owner call); the dark ground stays clean under the
+  frame.
 
 ## Type
 - Display: "Chakra Petch" 700, -0.01em, hero clamp 2.9rem to 4.7rem,
@@ -84,7 +88,7 @@ grid cells. Grid lines are straight and squares stay square.
 The hero chunk assembles bottom-up inside the tab on load: front rows
 first, higher pieces above their own tile, the lime glow block last.
 ~70ms stagger, 500ms each, exponential ease-out, fully opaque within the
-first 40% of each cube's move. The chrome, floor grid, horizon glow and
+first 40% of each cube's move. The chrome, floor grid and
 contact shadow are static from the first frame. As the last beat, a
 cursor arrow glides in from the right edge and presses once on the lime
 block, with a single lime ripple ring. The cursor is part of the same
