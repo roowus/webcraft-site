@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>webcraft logo — round two: symbols</title>
+<title>webcraft logo — round three: symbols, rebuilt</title>
 <style>
   :root {
     --bg: #060a08; --panel: #0a120d; --line: #16241b;
@@ -48,107 +48,107 @@
 </style>
 </head>
 <body>
-<h1>webcraft logo — round two: symbols</h1>
-<p class="note">Redo after the round-one rejection ("pictures, not symbols"): three abstract marks, each one
-shape-idea, grid-constructed on a 256 canvas and audited clean (svg_audit 100/100, no geometric warnings).
-Tested at 16/32/64/128/256&nbsp;px, one-colour and reversed; every silhouette survives 16&nbsp;px.
-The six round-one candidates are retired below for comparison. Nothing is wired into the site header yet;
-the owner chooses.</p>
+<h1>webcraft logo — round three: symbols, rebuilt</h1>
+<p class="note">Second redo. The round-two marks read as pictures or had sloppy geometry; round three rebuilds the
+same three shape-ideas with stricter construction: every diagonal on one exact slope, every corner either exactly
+90° or a true arc, no floating parts, one contour where possible. Audited clean (svg_audit 100/100, no warnings) and
+viewed rendered at 512&nbsp;px and true 16&nbsp;px; all three silhouettes survive 16&nbsp;px one-colour and reversed.
+Rounds one and two are retired below. Nothing is wired into the site header yet; the owner chooses.</p>
 
 <section>
-  <h2><code>logo/voxel-notch.svg</code> — the block meets the interface</h2>
-  <p class="idea">A rounded square (the site's rounded-UI containers) with one sharp 48-unit voxel notch cut
-  from the top edge, centred: the single square voxel meeting the rounded interface. Reads double as an
-  abstract tab. One contour, one colour.</p>
-  <p class="grid">grid: 256 canvas, unit 8 · square 176×176 at (40,40)–(216,216) · corner r=40 (5u) ·
-  notch 48×48 (6u) centred at x=128, depth 48 · margins exactly 40 all round</p>
+  <h2><code>logo/notch-tile.svg</code> — the block bites the interface</h2>
+  <p class="idea">A rounded square (the site's rounded-UI containers) with one sharp 48-unit square bite taken out
+  of the top-right corner: the single voxel corner meeting the interface. One contour, one colour, one idea.</p>
+  <p class="grid">grid: 256 canvas, unit 8 · tile 160×160 at (48,48)–(208,208) · three corners r=32 (4u) ·
+  corner bite 48×48 (6u) · every corner exactly 90° or a true arc · margins exactly 48 all round</p>
   <div class="row">
-    <div class="cell"><img class="s16" src="logo/voxel-notch.svg" alt=""><span>16</span></div>
-    <div class="cell"><img src="logo/voxel-notch.svg" width="32" height="32" alt=""><span>32</span></div>
-    <div class="cell"><img src="logo/voxel-notch.svg" width="64" height="64" alt=""><span>64</span></div>
-    <div class="cell"><img src="logo/voxel-notch.svg" width="128" height="128" alt=""><span>128</span></div>
-    <div class="cell"><img src="logo/voxel-notch.svg" width="256" height="256" alt=""><span>256</span></div>
-    <div class="cell onpanel"><img src="logo/voxel-notch.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
-    <div class="cell onmono"><img src="logo/voxel-notch.svg" width="64" height="64" alt=""><span>64 mono</span></div>
-    <div class="cell onrev"><img src="logo/voxel-notch-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+    <div class="cell"><img class="s16" src="logo/notch-tile.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/notch-tile.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/notch-tile.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/notch-tile.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell"><img src="logo/notch-tile.svg" width="256" height="256" alt=""><span>256</span></div>
+    <div class="cell onpanel"><img src="logo/notch-tile.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/notch-tile.svg" width="64" height="64" alt=""><span>64 mono</span></div>
+    <div class="cell onrev"><img src="logo/notch-tile-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
   </div>
   <div class="header-mock">
-    <img src="logo/voxel-notch.svg" alt="">
+    <img src="logo/notch-tile.svg" alt="">
     <span class="wordmark">webcraft</span>
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/voxel-notch.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/notch-tile.svg" alt="">webcraft — a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/w-pivot.svg</code> — the w with a voxel pivot</h2>
-  <p class="idea">A w of two joined angular strokes, mirror-symmetric, all four diagonals on one exact
-  slope; the middle apex is flat-cut and one lime voxel is seated on it — the block is the pivot the
-  strokes lean on.</p>
-  <p class="grid">grid: 256 canvas, unit 4 · centreline anchors (44,69) (100,205) (128,137) (156,205)
-  (212,69) · slope 17/7 on every segment · perpendicular half-width 15 · flat cut 44 wide (x 106..150) ·
-  lime voxel 44×44 seated flush on the cut · bottom vertices true miter spikes (interior 44.7°) ·
-  filled outline, no live strokes</p>
+  <h2><code>logo/w-apex.svg</code> — the w with a voxel apex</h2>
+  <p class="idea">A w of two chevron strokes, mirror-symmetric, every boundary line on one exact slope&nbsp;2, feet
+  cut flat (voxels have no spikes); the two strokes rise to a lime 48-unit voxel seated at the apex — the block is
+  the peak.</p>
+  <p class="grid">grid: 256 canvas, unit 4 · strokes (20,98) (44,98) (76,162) (108,98) (132,98) + exact mirror
+  · slope 2 on all eight boundary lines · flat feet at y=198, width 12 · voxel 48×48 at (104,58), tuck 8u ·
+  bbox margins 20/20 and 58/58</p>
   <div class="row">
-    <div class="cell"><img class="s16" src="logo/w-pivot.svg" alt=""><span>16</span></div>
-    <div class="cell"><img src="logo/w-pivot.svg" width="32" height="32" alt=""><span>32</span></div>
-    <div class="cell"><img src="logo/w-pivot.svg" width="64" height="64" alt=""><span>64</span></div>
-    <div class="cell"><img src="logo/w-pivot.svg" width="128" height="128" alt=""><span>128</span></div>
-    <div class="cell"><img src="logo/w-pivot.svg" width="256" height="256" alt=""><span>256</span></div>
-    <div class="cell onpanel"><img src="logo/w-pivot.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
-    <div class="cell onmono"><img src="logo/w-pivot-mono.svg" width="64" height="64" alt=""><span>64 mono</span></div>
-    <div class="cell onrev"><img src="logo/w-pivot-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+    <div class="cell"><img class="s16" src="logo/w-apex.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/w-apex.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/w-apex.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/w-apex.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell"><img src="logo/w-apex.svg" width="256" height="256" alt=""><span>256</span></div>
+    <div class="cell onpanel"><img src="logo/w-apex.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/w-apex.svg" width="64" height="64" alt=""><span>64 mono</span></div>
+    <div class="cell onrev"><img src="logo/w-apex-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
   </div>
   <div class="header-mock">
-    <img src="logo/w-pivot.svg" alt="">
+    <img src="logo/w-apex.svg" alt="">
     <span class="wordmark">webcraft</span>
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/w-pivot.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/w-apex.svg" alt="">webcraft — a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/iso-block.svg</code> — the block, flat</h2>
-  <p class="idea">One flat isometric-block glyph in the 2:1 voxel projection: lime top face, grass body,
-  no outlines, no seams. Collapses to a clean hexagonal block tile in one colour.</p>
-  <p class="grid">grid: 256 canvas, unit 8 · silhouette 176×176 at (40,40)–(216,216), centred ·
-  every diagonal runs dx = 2·dy exactly (2:1 voxel projection) · vertical sides 88 ·
-  two flat fields, twelve anchors total</p>
+  <h2><code>logo/flat-diamond.svg</code> — the block, flat</h2>
+  <p class="idea">One flat diamond glyph in the 2:1 voxel projection, split along its horizontal diagonal: lime top
+  face, grass side. The block reduced to four edges and two fields; collapses to a clean diamond in one colour.</p>
+  <p class="grid">grid: 256 canvas, unit 8 · rhombus 224×112 at (16,72)–(240,184), centred ·
+  every edge dx = 2·dy exactly (2:1 projection) · two triangles on one shared diagonal · 8 anchors</p>
   <div class="row">
-    <div class="cell"><img class="s16" src="logo/iso-block.svg" alt=""><span>16</span></div>
-    <div class="cell"><img src="logo/iso-block.svg" width="32" height="32" alt=""><span>32</span></div>
-    <div class="cell"><img src="logo/iso-block.svg" width="64" height="64" alt=""><span>64</span></div>
-    <div class="cell"><img src="logo/iso-block.svg" width="128" height="128" alt=""><span>128</span></div>
-    <div class="cell"><img src="logo/iso-block.svg" width="256" height="256" alt=""><span>256</span></div>
-    <div class="cell onpanel"><img src="logo/iso-block.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
-    <div class="cell onmono"><img src="logo/iso-block-mono.svg" width="64" height="64" alt=""><span>64 mono</span></div>
-    <div class="cell onrev"><img src="logo/iso-block-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+    <div class="cell"><img class="s16" src="logo/flat-diamond.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/flat-diamond.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/flat-diamond.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/flat-diamond.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell"><img src="logo/flat-diamond.svg" width="256" height="256" alt=""><span>256</span></div>
+    <div class="cell onpanel"><img src="logo/flat-diamond.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/flat-diamond.svg" width="64" height="64" alt=""><span>64 mono</span></div>
+    <div class="cell onrev"><img src="logo/flat-diamond-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
   </div>
   <div class="header-mock">
-    <img src="logo/iso-block.svg" alt="">
+    <img src="logo/flat-diamond.svg" alt="">
     <span class="wordmark">webcraft</span>
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/iso-block.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/flat-diamond.svg" alt="">webcraft — a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/retired/</code> — round one, retired</h2>
-  <p class="idea">Rejected by the owner as "pictures, not symbols": browser chrome, vignettes, scenes.
-  Kept here for comparison only.</p>
+  <h2><code>logo/retired/</code> — rounds one and two, retired</h2>
+  <p class="idea">Round one rejected as "pictures, not symbols" (browser chrome, vignettes, scenes).
+  Round two rejected as sloppy geometry despite right ideas. Kept here for comparison only.</p>
   <div class="retired-grid">
-    <figure><img src="logo/retired/cube-window.svg" alt=""><figcaption>cube-window</figcaption></figure>
-    <figure><img src="logo/retired/placed-block.svg" alt=""><figcaption>placed-block</figcaption></figure>
-    <figure><img src="logo/retired/tab-cube.svg" alt=""><figcaption>tab-cube</figcaption></figure>
-    <figure><img src="logo/retired/voxel-w.svg" alt=""><figcaption>voxel-w</figcaption></figure>
-    <figure><img src="logo/retired/w-block.svg" alt=""><figcaption>w-block</figcaption></figure>
-    <figure><img src="logo/retired/window-cube.svg" alt=""><figcaption>window-cube</figcaption></figure>
+    <figure><img src="logo/retired/cube-window.svg" alt=""><figcaption>r1 cube-window</figcaption></figure>
+    <figure><img src="logo/retired/placed-block.svg" alt=""><figcaption>r1 placed-block</figcaption></figure>
+    <figure><img src="logo/retired/tab-cube.svg" alt=""><figcaption>r1 tab-cube</figcaption></figure>
+    <figure><img src="logo/retired/voxel-w.svg" alt=""><figcaption>r1 voxel-w</figcaption></figure>
+    <figure><img src="logo/retired/w-block.svg" alt=""><figcaption>r1 w-block</figcaption></figure>
+    <figure><img src="logo/retired/window-cube.svg" alt=""><figcaption>r1 window-cube</figcaption></figure>
+    <figure><img src="logo/retired/round2-voxel-notch.svg" alt=""><figcaption>r2 voxel-notch</figcaption></figure>
+    <figure><img src="logo/retired/round2-w-pivot.svg" alt=""><figcaption>r2 w-pivot</figcaption></figure>
+    <figure><img src="logo/retired/round2-iso-block.svg" alt=""><figcaption>r2 iso-block</figcaption></figure>
   </div>
 </section>
 </body>

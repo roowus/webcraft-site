@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the block meets the interface</title>
+  <!-- Grid: 256 canvas, unit 8. Tile 160x160 (20u) at (48,48)-(208,208), centred, margins 48.
+       Three corners rounded r=32 (4u); the top-right corner is a sharp 48x48 (6u) square bite
+       removed from the silhouette: one square voxel taken out of the rounded interface square.
+       One contour, one colour, 11 anchors, every inner and outer corner exact 90 degrees. -->
+  <path fill="#4cd464" d="M48 80 A32 32 0 0 1 80 48 H160 V96 H208 V176 A32 32 0 0 1 176 208 H80 A32 32 0 0 1 48 176 Z"/>
+</svg>

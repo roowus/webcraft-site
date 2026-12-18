@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the block, flat</title>
+  <!-- Grid: 256 canvas, unit 8. One flat diamond glyph in the 2:1 voxel projection:
+       every edge runs dx = 2*dy exactly. Rhombus 224 wide (28u) x 112 tall (14u),
+       centred at (128,128), margins 72 top/bottom, 16 left/right.
+       Split along the horizontal diagonal: lime upper face (the lit top of the block),
+       grass lower face (the side). Two triangles, one shared edge, one glyph. -->
+  <path fill="#e9f2ea" d="M128 72 L240 128 L16 128 Z"/>
+  <path fill="#e9f2ea" d="M16 128 L240 128 L128 184 Z"/>
+</svg>

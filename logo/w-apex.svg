@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — w with a voxel apex</title>
+  <!-- Grid: 256 canvas, unit 4. A w of two chevron strokes, mirror-symmetric about x=128,
+       every boundary line at exactly slope 2 (dy/dx, no near-miss angles), horizontal
+       half-thickness 12 (perpendicular width ~= 21.5). Left stroke vertices (20,98) (44,98)
+       (76,162) (108,98) (132,98), outer side cut flat at y=198 between x 70..82 (voxels do
+       not have spikes); right stroke is the exact mirror (x' = 256 - x), cut x 174..186.
+       The strokes' inner tops tuck 8 units under the lime 48x48 voxel seated at the apex
+       (x 104..152, y 58..106): the block is the peak the two strokes rise to.
+       Bounding box 20..236 x 58..198: margins 20/20 and 58/58, optically centred.
+       Painter order: strokes first, voxel last. -->
+  <path fill="#4cd464" d="M20 98 L44 98 L76 162 L108 98 L132 98 L82 198 H70 Z"/>
+  <path fill="#4cd464" d="M236 98 L212 98 L180 162 L148 98 L124 98 L174 198 H186 Z"/>
+  <rect x="104" y="58" width="48" height="48" fill="#b8f04d"/>
+</svg>
