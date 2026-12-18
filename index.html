@@ -6,9 +6,9 @@
   hero's central image is a browser window with a voxel world already
   rendering inside it, and the frame reads as a real webpage: a tab strip
   with the page title and a URL pill around the voxel world as it assembles.
-  The frame leads: a slim title-and-play band sits above it, and the whole
-  frame clears the fold on a 1440x900 viewport (after a slim hero line on
-  mobile). UI chrome is rounded (10 to 12px,
+  The frame leads: a bold title-and-play band (display-scale heading,
+  hero-scale button) sits above it, and the whole frame clears the fold
+  on a 1440x900 viewport (after the band on mobile). UI chrome is rounded (10 to 12px,
   18px on the browser frame) while the block grid and every cube stay
   square, so the round containers read as interface and the square field
   reads as world. Sections were cut to four: hero with an honest fact row,
@@ -147,29 +147,31 @@
   .badge {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-family: "Chakra Petch", sans-serif;
-    font-size: 0.72rem; font-weight: 700;
+    font-size: 0.68rem; font-weight: 700;
     letter-spacing: 0.09em; text-transform: uppercase;
     color: var(--ink-2);
     border: 1px solid var(--line);
     border-radius: var(--radius-s);
-    padding: 0.55rem 0.9rem;
+    padding: 0.45rem 0.75rem;
     background: var(--panel);
+    margin-left: auto;
   }
   .badge .dot { width: 0.5rem; height: 0.5rem; background: var(--accent); flex: none; }
 
-  /* hero: slim title-and-play band, then the frame — the whole frame
-     lands above the fold on a 1440x900 viewport */
+  /* hero: a bold title-and-play band, then the frame — the whole frame
+     still lands above the fold on a 1440x900 viewport */
   .hero { padding-block: 1.1rem clamp(3rem, 6vh, 4rem); }
   .hero-band {
     display: flex;
     align-items: center;
-    gap: 1.3rem;
+    gap: clamp(1.3rem, 3vw, 2.5rem);
     flex-wrap: wrap;
   }
-  .hero-band .btn { flex: none; }
+  .hero-band .btn { flex: none; padding: 1.4rem 2.5rem; font-size: 0.95rem; }
   .hero h1 {
-    font-size: clamp(1.45rem, 2.4vw, 2rem);
-    line-height: 1.15;
+    font-size: clamp(2.5rem, 3.4vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
     flex: 1 1 auto;
     min-width: 0;
   }
@@ -216,8 +218,8 @@
   /* the product frame: a browser tab with the world in it.
      Capped width so the whole frame (tabs, URL, scene) clears the fold */
   .shot {
-    margin: 1.2rem auto 0;
-    max-width: 48rem;
+    margin: 1.1rem auto 0;
+    max-width: 50rem;
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
     background: var(--panel);
@@ -282,6 +284,8 @@
   .scene { display: block; width: 100%; height: auto; }
   @media (max-height: 860px) {
     .shot { max-width: 42rem; }
+    .hero h1 { font-size: clamp(1.9rem, 3vw, 2.4rem); }
+    .hero-band .btn { padding: 1rem 2rem; font-size: 0.85rem; }
   }
 
   /* honest fact row: the counter strip, folded into the hero */
@@ -413,7 +417,6 @@
   <header class="top frame">
     <div class="wordmark">webcraft</div>
     <span class="badge"><span class="dot"></span>playable in testing</span>
-    <a class="top-link" href="https://webcraft.roow.us/play/"><span class="dot" aria-hidden="true"></span>Play</a>
   </header>
 
   <section class="hero frame">
