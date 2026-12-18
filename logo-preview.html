@@ -52,16 +52,89 @@
 </style>
 </head>
 <body>
-<h1>webcraft logo — round five: the browser window, measured</h1>
-<p class="note">The owner's concept, executed again — this time measurement-gated. Every mark is rasterized at
-1024&nbsp;px and pixel-measured (<code>tools/measure_logo.py</code>): content bbox must be square within 1%,
-centred within 1%, minimum margin at least 8% of canvas, three pixel-measured dots equal within 3%,
-nothing clipped. Round four's marks carried a silent geometry bug — the inner window was drawn at
-x&nbsp;88..168 instead of the documented 72..184, so the side walls rendered 40&nbsp;units thick against
-24 on top and the left dot touched the wall. That is fixed: the stroke is now a uniform 24 on all six
-marks below, all 18 measurement gates pass, the svg validator is at zero errors, and all three survive
-16&nbsp;px, grayscale, blur and an independent first-read. Rounds one to four are retired below.
-Nothing is wired into the site header yet; the owner chooses.</p>
+<h1>webcraft logo — round six: iterations on the glyph, owner-picked base</h1>
+<p class="note">The owner picked <code>bw2-glyph</code> as the base and asked for one identifying element
+inside the screen — it read too much like an oven. Four iterations were built and measurement-gated
+(<code>tools/measure_logo.py</code>: 1:1 bbox within 1%, centred within 1%, margins ≥ 8%, dots equal within
+3%, edges clean — all pass on every mark). Two are featured: the voxel (a lime block on the page — the
+strongest at 16&nbsp;px) and the address bar (the purest "web page" read, divider removed so nothing merges).
+The 2×2 grid and the play triangle were built and set aside: the grid's blocks merge into mush at
+16&nbsp;px, and the play triangle reads as a video player. Independent first-reads ranked the voxel and
+the grid best for "browser for a block game", the URL bar best for pure "browser". Round five (the plain
+glyph) follows below; rounds one to four are retired.</p>
+
+<section>
+  <h2><code>logo/bw2-glyph-voxel.svg</code> — the block on the page</h2>
+  <p class="idea">The glyph with one lime voxel 32×32 centred in the screen: a block placed on the web page.
+  The two-colour accent carries the Minecraft half of the name, and it is the crispest of the set at
+  16&nbsp;px. Independent read: "says 'block game on the web' most directly".</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v · dots <b>64/64/64 px</b>, spread <b>0.00%</b> · edges <b>clean</b> ·
+    validator <b>0 errors</b> · 16&nbsp;px <b>pass</b> (lime block crisp)
+  </div>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/bw2-glyph-voxel.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/bw2-glyph-voxel.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/bw2-glyph-voxel.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/bw2-glyph-voxel.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/bw2-glyph-voxel.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/bw2-glyph-voxel.svg" width="64" height="64" alt=""><span>64 mono</span></div>
+    <div class="cell onrev"><img src="logo/bw2-glyph-voxel-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/bw2-glyph-voxel.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/bw2-glyph-voxel.svg" alt="">webcraft — a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/bw2-glyph-url.svg</code> — the address bar</h2>
+  <p class="idea">The glyph with the divider replaced by a URL bar — 96×24, r=8, cursor hole at its left
+  end. Nothing below the dots but the address: the purest "this is a web page" read. First version merged
+  with the divider at 16&nbsp;px; removing the divider fixed it.</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v · dots <b>64/64/64 px</b>, spread <b>0.00%</b> · edges <b>clean</b> ·
+    validator <b>0 errors</b> · 16&nbsp;px <b>pass</b> (bar and dots both read)
+  </div>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/bw2-glyph-url.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/bw2-glyph-url.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/bw2-glyph-url.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/bw2-glyph-url.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/bw2-glyph-url.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/bw2-glyph-url.svg" width="64" height="64" alt=""><span>64 mono</span></div>
+    <div class="cell onrev"><img src="logo/bw2-glyph-url-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/bw2-glyph-url.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/bw2-glyph-url.svg" alt="">webcraft — a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2>built and set aside — grid and play</h2>
+  <p class="idea">The 2×2 block-grid read best for "browser for a block game" at full size, but its four
+  16-unit blocks merge into mush at 16&nbsp;px — the added element breaks legibility, so it fails the round's
+  one hard constraint. The play triangle survives every test but reads as a video player — wrong category.
+  Kept here for the record.</p>
+  <div class="retired-grid">
+    <figure><img src="logo/bw2-glyph-grid.svg" alt=""><figcaption>grid — fails 16px</figcaption></figure>
+    <figure><img src="logo/bw2-glyph-play.svg" alt=""><figcaption>play — reads as video player</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/bw2-glyph.svg</code> — the chrome glyph (round five base, no page content)</h2>
 
 <section>
   <h2><code>logo/bw2-glyph.svg</code> — the chrome glyph</h2>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the browser window, play</title>
+  <!-- Glyph base as bw2-glyph (envelope 160x160 at (48,48), uniform stroke 24, dots d=16 at y=88).
+       Added: a play triangle 32x32 in the screen, points (114,140) (146,156) (114,172) — bbox
+       centred on the screen with a 2u optical shift right. One colour. -->
+  <path fill="#4cd464" fill-rule="evenodd" d="M88 48 H168 A40 40 0 0 1 208 88 V168 A40 40 0 0 1 168 208 H88 A40 40 0 0 1 48 168 V88 A40 40 0 0 1 88 48 Z M88 72 H168 A16 16 0 0 1 184 88 V168 A16 16 0 0 1 168 184 H88 A16 16 0 0 1 72 168 V88 A16 16 0 0 1 88 72 Z"/>
+  <path fill="#4cd464" d="M72 104 H184 V128 H72 Z"/>
+  <path fill="#4cd464" d="M96 80 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M128 80 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M160 80 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z"/>
+  <path fill="#4cd464" d="M114 140 L146 156 L114 172 Z"/>
+</svg>
