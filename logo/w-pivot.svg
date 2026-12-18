@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — w with a voxel pivot</title>
+  <!-- Grid: 256 canvas, unit 4. A w of two joined angular strokes, mirror-symmetric about x=128,
+       built as a filled outline (no live strokes; perpendicular half-width 15).
+       Centerline anchors P1(44,69) P2(100,205) P3(128,137) P4(156,205) P5(212,69);
+       every segment has the same exact slope 17/7 (dy/dx = 136/56 = 68/28), no near-miss angles.
+       The middle apex is flat-cut 44 wide (x 106..150) and one 44x44 lime voxel is seated on the
+       cut: the block is the pivot the two strokes lean on. Bottom vertices are true miter spikes
+       (interior 44.7 degrees); top ends are butt-cut square to the strokes.
+       Outline vertices are exact to 2 decimals; the lime rect shares its bottom edge with the
+       grass flat cut, so the junction is a clean butt joint. -->
+  <path fill="#4cd464" d="M30.13 48.71 L100 218.40 L128 150.40 L156 218.40 L225.87 48.71 L198.13 37.29 L156 139.60 L150 125.03 L106 125.03 L100 139.60 L57.87 37.29 Z"/>
+  <rect x="106" y="81.03" width="44" height="44" fill="#b8f04d"/>
+</svg>

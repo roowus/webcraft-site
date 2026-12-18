@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the block, flat</title>
+  <!-- Grid: 256 canvas, unit 8. One flat isometric-block glyph, 2:1 projection (the voxel look):
+       every diagonal runs dx=2*dy exactly. Silhouette 176x176 at (40,40)-(216,216), centred.
+       Top face lime, body grass: two flat fields, one glyph; no outlines, no seams.
+       One-colour collapse: the silhouette alone is the hexagonal block tile. -->
+  <path fill="#e9f2ea" d="M128 40 L216 84 L128 128 L40 84 Z"/>
+  <path fill="#e9f2ea" d="M40 84 L128 128 L216 84 L216 172 L128 216 L40 172 Z"/>
+</svg>
