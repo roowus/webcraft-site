@@ -6,9 +6,9 @@
   hero's central image is a browser window with a voxel world already
   rendering inside it, and the frame reads as a real webpage: a tab strip
   with the page title and a URL pill around the voxel world as it assembles.
-  The frame leads: a bold title-and-play band (display-scale heading,
-  hero-scale button) sits above it, and the whole frame clears the fold
-  on a 1440x900 viewport (after the band on mobile). UI chrome is rounded (10 to 12px,
+  The frame leads: a two-column split hero — heading and play button on
+  the left, the frame filling the right half, all landing in the fold on
+  a 1440x900 viewport (stacked on mobile). UI chrome is rounded (10 to 12px,
   18px on the browser frame) while the block grid and every cube stay
   square, so the round containers read as interface and the square field
   reads as world. Sections were cut to four: hero with an honest fact row,
@@ -158,24 +158,27 @@
   }
   .badge .dot { width: 0.5rem; height: 0.5rem; background: var(--accent); flex: none; }
 
-  /* hero: a bold title-and-play band, then the frame — the whole frame
-     still lands above the fold on a 1440x900 viewport */
+  /* hero: one bold split composition — display-scale heading and the
+     play button on the left, the frame filling the right half */
   .hero { padding-block: 1.1rem clamp(3rem, 6vh, 4rem); }
-  .hero-band {
-    display: flex;
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
-    gap: clamp(1.3rem, 3vw, 2.5rem);
-    flex-wrap: wrap;
+    gap: clamp(2rem, 4vw, 3.5rem);
   }
-  .hero-band .btn { flex: none; padding: 1.4rem 2.5rem; font-size: 0.95rem; }
+  .hero-copy {
+    display: grid;
+    justify-items: start;
+    gap: clamp(1.6rem, 3vh, 2.4rem);
+  }
   .hero h1 {
-    font-size: clamp(2.5rem, 3.4vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-    flex: 1 1 auto;
-    min-width: 0;
+    font-size: clamp(3.5rem, 5vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   .hero h1 .hl { color: var(--accent); font-style: normal; }
+  .hero-copy .btn { padding: 1.4rem 2.5rem; font-size: 0.95rem; }
   .lede {
     color: var(--ink-2);
     max-width: 36rem;
@@ -216,10 +219,9 @@
   .cta-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 23rem; line-height: 1.45; }
 
   /* the product frame: a browser tab with the world in it.
-     Capped width so the whole frame (tabs, URL, scene) clears the fold */
+     Fills the right half of the split hero */
   .shot {
-    margin: 1.1rem auto 0;
-    max-width: 50rem;
+    width: 100%;
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
     background: var(--panel);
@@ -282,11 +284,6 @@
     overflow: hidden;
   }
   .scene { display: block; width: 100%; height: auto; }
-  @media (max-height: 860px) {
-    .shot { max-width: 42rem; }
-    .hero h1 { font-size: clamp(1.9rem, 3vw, 2.4rem); }
-    .hero-band .btn { padding: 1rem 2rem; font-size: 0.85rem; }
-  }
 
   /* honest fact row: the counter strip, folded into the hero */
   .facts {
@@ -399,6 +396,7 @@
   @media (max-width: 60rem) {
     .top { flex-wrap: wrap; }
     .badge { order: 3; }
+    .split { grid-template-columns: 1fr; }
     .how-row { grid-template-columns: 1fr; }
     .how .col { padding-top: 1.6rem; padding-bottom: 1.8rem; }
     .how .col + .col { border-left: 0; border-top: 1px solid var(--line-soft); }
@@ -420,12 +418,13 @@
   </header>
 
   <section class="hero frame">
-    <div class="hero-band">
-      <h1>A Minecraft client for the <em class="hl">browser</em>.</h1>
-      <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
-    </div>
+    <div class="split">
+      <div class="hero-copy">
+        <h1>A Minecraft client for the <em class="hl">browser</em>.</h1>
+        <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
+      </div>
 
-    <div class="shot" aria-hidden="true">
+      <div class="shot" aria-hidden="true">
       <div class="tabs">
         <span class="tab"><i class="fav"></i>webcraft, a Minecraft client for the browser</span>
       </div>
@@ -544,6 +543,7 @@
 <g class="v" style="--d:1.0s"><path d="M320 356l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M294 369l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M320 382l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
 <g class="v" style="--d:1.35s"><path d="M320 322l26 13-26 13-26-13z" fill="#b8f04d" stroke="#b8f04d"/><path d="M294 335l26 13v34l-26-13z" fill="#8fbe3f" stroke="#8fbe3f"/><path d="M320 348l26-13v34l-26 13z" fill="#77a52f" stroke="#77a52f"/></g>
   </svg>
+      </div>
     </div>
 
     <p class="lede">webcraft is an independent, open-source project that runs the game in your tab. Your machine does the computing. There is nothing to install.</p>
