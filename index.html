@@ -1,24 +1,309 @@
 <!doctype html>
+<!--
+  Design rationale
+  ================
+  The old page was a bare centered column: no hierarchy, no identity, no sense
+  that anything was being built. This redesign keeps every factual claim and
+  picks one point of view: a quiet, honest "engine room". webcraft is a
+  low-level browser client, so the page is near-black blue-slate with a single
+  amber accent — no Minecraft green, no gradients, no borrowed Mojang imagery —
+  and an original wireframe cube as the only mark (a generic geometric solid,
+  not a block or texture). Typography is system sans (the pinned no-CDN
+  constraint) used with intent: a heavy tight-tracked display for the name, a
+  calm secondary tinted from the same blue family for body, and monospace
+  reserved for what is actually technical (status badge, step indices) rather
+  than as costume. Layout is left-aligned editorial instead of centered, with
+  an ordered how-it-works list — numbered because the order is real
+  information: run, render, sign in. The single motion moment is a staggered
+  hero entrance, exponential ease-out, fully disabled under
+  prefers-reduced-motion. Accessibility is treated as craft, not compliance:
+  all text clears 4.5:1, focus rings are visible and accent-tinted, selection
+  and caret are themed, the disabled sign-in button is announced as
+  unavailable, and legal truth (unaffiliated, trademark, no game files
+  distributed) lives in the footer where it is findable, not buried.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>webcraft — a Minecraft client for the browser</title>
+<meta name="description" content="webcraft is an independent, open-source Minecraft client that runs entirely in your browser. Work in progress.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g fill="none" stroke="%23e8a33d" stroke-width="1.8" stroke-linejoin="round"><path d="M16 4 26 10 26 22 16 28 6 22 6 10Z"/><path d="M6 10 16 16 26 10M16 16V28"/></g></svg>'>
 <style>
-  body{background:#0f1115;color:#e8e8ea;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
-  main{max-width:560px;padding:2rem;text-align:center}
-  h1{font-size:2rem;margin-bottom:.5rem}
-  p{color:#9aa0aa;line-height:1.5}
-  .badge{display:inline-block;margin-top:1.5rem;padding:.5rem 1rem;border:1px solid #2a2f3a;border-radius:8px;color:#9aa0aa;font-size:.85rem}
+  :root {
+    --bg: #0b0d11;
+    --surface: #12151b;
+    --text: #e8eaf0;
+    --text-2: #a8b0bf;
+    --accent: #e8a33d;
+    --accent-dim: #b57e2e;
+    --border: #232833;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { color-scheme: dark; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+
+  ::selection { background: var(--accent); color: #0b0d11; }
+
+  a { color: var(--accent); text-underline-offset: 3px; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Header */
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.05rem;
+  }
+  .brand svg { color: var(--accent); flex: none; }
+
+  .status {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Hero */
+  .hero {
+    padding-block: clamp(4rem, 12vh, 7rem) 3.5rem;
+  }
+  .hero h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.75rem, 9vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 750;
+    text-wrap: balance;
+  }
+  .tagline {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.2rem, 3vw, 1.4rem);
+    line-height: 1.4;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+  .lede {
+    margin: 0 0 2.25rem;
+    max-width: 36rem;
+    color: var(--text-2);
+    text-wrap: pretty;
+  }
+
+  .signin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #8a93a5;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1.5rem;
+    cursor: not-allowed;
+  }
+  .signin-hint {
+    display: block;
+    margin-top: 0.7rem;
+    font-size: 0.85rem;
+    color: var(--text-2);
+  }
+
+  /* How it works */
+  .how {
+    padding-block: 3.5rem;
+  }
+  .how h2 {
+    margin: 0 0 1.75rem;
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: 1.1rem;
+    padding: 1.1rem 0;
+  }
+  .steps li + li { border-top: 1px solid var(--border); }
+  .steps .n {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    padding-top: 0.25rem;
+  }
+  .steps h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .steps p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-2);
+    text-wrap: pretty;
+  }
+
+  /* Footer */
+  .site-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .site-footer .wrap {
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--text-2);
+    line-height: 1.65;
+  }
+  .site-footer p { margin: 0 0 0.75rem; }
+  .site-footer p:last-child { margin-bottom: 0; }
+
+  /* One authored moment: staggered hero entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > * {
+      animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .hero > *:nth-child(2) { animation-delay: 0.07s; }
+    .hero > *:nth-child(3) { animation-delay: 0.14s; }
+    .hero > *:nth-child(4) { animation-delay: 0.21s; }
+    .hero > *:nth-child(5) { animation-delay: 0.28s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: none; }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .site-header .wrap { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+    .status { font-size: 0.7rem; padding: 0.28rem 0.6rem; }
+    .steps li { grid-template-columns: 2rem 1fr; column-gap: 0.85rem; }
+  }
 </style>
 </head>
 <body>
+
+<header class="site-header">
+  <div class="wrap">
+    <span class="brand">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M16 4 26 10 26 22 16 28 6 22 6 10Z"/>
+          <path d="M6 10 16 16 26 10M16 16V28"/>
+        </g>
+      </svg>
+      webcraft
+    </span>
+    <span class="status">work in progress</span>
+  </div>
+</header>
+
 <main>
-  <h1>webcraft</h1>
-  <p>A Minecraft client for the browser.</p>
-  <p>webcraft is an independent, open-source project. It is not affiliated with, endorsed by, or connected to Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</p>
-  <p>Sign-in requires a genuine Microsoft account that owns Minecraft. No game files are distributed by this site.</p>
-  <div class="badge">work in progress — client testing is underway</div>
+  <section class="hero wrap">
+    <h1>webcraft</h1>
+    <p class="tagline">A Minecraft client for the browser.</p>
+    <p class="lede">An independent, open-source project that runs Minecraft entirely on the web &mdash; nothing to install, executed locally on your own machine.</p>
+    <div>
+      <button class="signin" type="button" disabled>Sign in <span aria-hidden="true">&rarr;</span></button>
+      <span class="signin-hint">Sign-in opens after public testing &mdash; coming soon.</span>
+    </div>
+  </section>
+
+  <section class="how wrap" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <ol class="steps">
+      <li>
+        <span class="n" aria-hidden="true">01</span>
+        <div>
+          <h3>Runs locally in your browser</h3>
+          <p>The whole client executes on your machine, drawn through WebGPU. There is nothing to install.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">02</span>
+        <div>
+          <h3>Your hardware does the rendering</h3>
+          <p>Your machine renders the world; this site only serves the application files. No game files are distributed here.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">03</span>
+        <div>
+          <h3>Sign in with your real account</h3>
+          <p>Signing in requires a genuine Microsoft account that owns Minecraft.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>webcraft is an independent, open-source project. It is not affiliated with, endorsed by, or connected to Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</p>
+    <p>No game files are distributed by this site.</p>
+  </div>
+</footer>
+
 </body>
 </html>
