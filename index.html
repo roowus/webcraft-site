@@ -1,35 +1,15 @@
 <!doctype html>
 <!--
-  Design rationale
-  ================
-  Revision two, from the owner's critique. The committed world is a "drafting
-  table": a near-black green field on graph paper. The block grid is the visual
-  language, not a backdrop. Content sits in one wide drawn column whose left
-  and right edges are grid rules; sections divide on horizontal grid rules;
-  the hero splits into a copy column and a steps column along an interior rule.
-  Layout is left aligned and full width, never centered.
-
-  The grid is also the single motif. Every marker on the page is a small filled
-  square cut from it: the status dot, the sign-in dot, the step numbers. There
-  are no cubes, no logomark, no decoration that is not a grid line or a square.
-  The header leaves an empty slot for the owner's own logo.
-
-  Type: Chakra Petch (OFL, self hosted) as the display voice. Its chamfered,
-  squared terminals echo block construction without pixel costume. Space
-  Grotesk (OFL, self hosted) carries body text: a characterful geometric sans
-  that stays calm at reading sizes. One face, one weight system, repeated
-  everywhere.
-
-  Consistency: the WORK IN PROGRESS badge and the Sign in button share one
-  control system. Same square corners, same 1px border, same Chakra Petch caps
-  at the same size and tracking, same padding, same 7px accent dot. The badge
-  is the sign-in button in its current state: disabled, so it wears the outline
-  treatment. When sign-in goes live it fills with the accent green.
-
-  No Mojang assets, fonts, textures or likenesses anywhere. Motion is one
-  entrance on the hero, disabled under prefers-reduced-motion. Every text role
-  clears 4.5:1, focus rings are visible, selection, caret and scrollbar are
-  themed from the palette.
+  Design rationale (world: "engine room at night")
+  ================================================
+  Persuade mode. The page stands on a block grid that is also the layout
+  grid; one hero moment (a voxel diorama assembling itself) gives the
+  product presence without any Mojang asset. Copy is left-aligned across
+  a wide 12-column field; the diorama owns the right field. Chakra Petch
+  is the display voice at full hero scale; Space Grotesk carries the
+  body. One accent (grass green) plus one lime point. Everything shares
+  one token set: corners, borders, the square dot. The logo slot in the
+  header is intentionally plain text awaiting the owner's own mark.
 -->
 <html lang="en">
 <head>
@@ -37,426 +17,267 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>webcraft, a Minecraft client for the browser</title>
 <meta name="description" content="webcraft is an independent, open-source Minecraft client that runs entirely in your browser. Work in progress.">
-<meta name="theme-color" content="#0a130e">
-<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="%230a130e"/><rect x="16" y="16" width="32" height="32" fill="%23b6f34d"/></svg>'>
+<meta name="theme-color" content="#060a08">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="%23060a08"/><rect x="16" y="16" width="32" height="32" fill="%234cd464"/></svg>'>
 <style>
   @font-face {
-    font-family: "Chakra Petch";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("assets/fonts/chakra-petch-400-latin-ext.woff2") format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-  }
-  @font-face {
-    font-family: "Chakra Petch";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("assets/fonts/chakra-petch-400-latin.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face {
-    font-family: "Chakra Petch";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("assets/fonts/chakra-petch-700-latin-ext.woff2") format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-  }
-  @font-face {
-    font-family: "Chakra Petch";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
+    font-family: "Chakra Petch"; font-style: normal; font-weight: 700; font-display: swap;
     src: url("assets/fonts/chakra-petch-700-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face {
-    font-family: "Space Grotesk";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("assets/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+    font-family: "Chakra Petch"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("assets/fonts/chakra-petch-700-latin-ext.woff2") format("woff2");
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
   }
   @font-face {
-    font-family: "Space Grotesk";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
+    font-family: "Space Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap;
     src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   @font-face {
-    font-family: "Space Grotesk";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
+    font-family: "Space Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap;
     src: url("assets/fonts/space-grotesk-latin-ext.woff2") format("woff2");
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-  }
-  @font-face {
-    font-family: "Space Grotesk";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
 
   :root {
-    --bg: #0a130e;
-    --surface: #122017;
-    --text: #e8f4ea;
-    --text-2: #a4c2ac;
-    --accent: #5ce087;
-    --accent-fill: #35a463;
-    --lime: #b6f34d;
-    --accent-deep: #1f7a44;
-    --border: #244633;
-    --grid-line: rgba(92, 224, 135, 0.14);
-    --grid-line-major: rgba(92, 224, 135, 0.07);
-    --display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
-    --body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-    /* One shared control system: badge and button use these tokens */
-    --control-font: 600 0.72rem/1 var(--display);
-    --control-track: 0.09em;
-    --control-pad: 0.55rem 0.95rem;
-    --control-gap: 0.55rem;
+    --bg: #060a08;
+    --panel: #0a120d;
+    --line: #182a1e;
+    --line-soft: #0f1c14;
+    --ink: #e9f2ea;
+    --ink-2: #9db6a1;
+    --accent: #4cd464;
+    --accent-ink: #04170b;
+    --accent-2: #b8f04d;
+    --cols: 12;
   }
 
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; }
 
-  html { color-scheme: dark; }
+  html { background: var(--bg); }
 
   body {
-    margin: 0;
-    background:
-      linear-gradient(var(--grid-line-major) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px),
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-      var(--bg);
-    background-size:
-      130px 130px,
-      130px 130px,
-      26px 26px,
-      26px 26px;
-    color: var(--text);
-    font-family: var(--body);
-    font-size: 1rem;
+    color: var(--ink);
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-size: 1.0625rem;
     line-height: 1.6;
+    background:
+      radial-gradient(60rem 40rem at 78% 18%, rgba(76, 212, 100, 0.07), transparent 60%),
+      repeating-linear-gradient(to right, var(--line-soft) 0 1px, transparent 1px 24px),
+      repeating-linear-gradient(to bottom, var(--line-soft) 0 1px, transparent 1px 24px),
+      repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 120px),
+      repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 120px),
+      var(--bg);
     -webkit-font-smoothing: antialiased;
   }
 
-  ::selection { background: var(--accent); color: #0a130e; }
-  body { caret-color: var(--accent); }
+  ::selection { background: rgba(76, 212, 100, 0.32); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  html { scrollbar-color: var(--line) var(--bg); }
 
-  a { color: var(--accent); text-underline-offset: 3px; }
-
-  :focus-visible {
-    outline: 2px solid var(--lime);
-    outline-offset: 3px;
+  .frame {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
   }
 
-  /* The drawn column: content sits between two vertical grid rules */
-  .page {
-    max-width: 78rem;
-    margin-inline: auto;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    border-inline: 1px solid var(--grid-line);
-    background: rgba(10, 19, 14, 0.6);
-  }
-
-  .inset { padding-inline: clamp(1.5rem, 5vw, 3.5rem); }
-
-  /* Header: the owner's logo slot stays empty on purpose */
-  .site-header {
-    border-bottom: 1px solid var(--border);
-  }
-  .site-header .inset {
-    display: flex;
+  /* header */
+  .top {
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: 1.1rem;
-    padding-bottom: 1.1rem;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--line);
   }
-  .brand {
-    font-family: var(--display);
+  .slot {
+    font-family: "Chakra Petch", sans-serif;
     font-weight: 700;
     font-size: 1.05rem;
     letter-spacing: 0.02em;
   }
-
-  /* Shared control system: square corners, 1px border, display caps, dot */
-  .control {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--control-gap);
-    font: var(--control-font);
-    letter-spacing: var(--control-track);
-    text-transform: uppercase;
-    border: 1px solid var(--border);
-    border-radius: 0;
-    padding: var(--control-pad);
-  }
-  .control::before {
+  .slot::before {
     content: "";
-    width: 7px;
-    height: 7px;
-    flex: none;
+    display: inline-block;
+    width: 0.55rem; height: 0.55rem;
     background: var(--accent);
+    margin-right: 0.6rem;
   }
-  .control--status { color: var(--text-2); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+    padding: 0.55rem 0.9rem;
+    background: var(--panel);
+  }
+  .badge .dot { width: 0.5rem; height: 0.5rem; background: var(--accent); flex: none; }
 
-  .signin {
-    font: var(--control-font);
-    letter-spacing: var(--control-track);
-    text-transform: uppercase;
-    color: var(--text-2);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 0;
-    padding: var(--control-pad);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--control-gap);
-    cursor: not-allowed;
-  }
-  .signin::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    flex: none;
-    background: var(--accent);
-  }
-  .signin.is-live {
-    color: #071209;
-    background: var(--accent-fill);
-    border-color: var(--accent-fill);
-    cursor: pointer;
-  }
-  .signin-hint {
-    display: block;
-    margin-top: 0.9rem;
-    font-size: 0.9rem;
-    color: var(--text-2);
-  }
-
-  /* Hero: copy left, steps right, split by an interior grid rule */
+  /* hero */
   .hero {
-    flex: 1;
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    padding-block: clamp(3.5rem, 9vh, 6rem) clamp(3rem, 8vh, 5rem);
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+    padding: clamp(4rem, 9vh, 7rem) 0 clamp(4rem, 8vh, 6.5rem);
+    align-items: center;
   }
-  .hero-copy {
-    padding-right: clamp(1.5rem, 4vw, 3.5rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .hero-aside {
-    border-left: 1px solid var(--border);
-    padding-left: clamp(1.5rem, 4vw, 3.5rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+  .hero-copy { grid-column: 1 / 7; }
+  .hero-art { grid-column: 8 / 13; line-height: 0; }
 
-  .hero h1 {
-    margin: 0 0 1rem;
-    font-family: var(--display);
+  h1 {
+    font-family: "Chakra Petch", sans-serif;
     font-weight: 700;
-    font-size: clamp(2.6rem, 6vw, 4.6rem);
-    line-height: 1.05;
-    letter-spacing: 0;
-    text-wrap: balance;
+    font-size: clamp(3.2rem, 7vw, 5.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.2rem;
   }
   .tagline {
-    margin: 0 0 1.1rem;
-    font-size: clamp(1.15rem, 2.4vw, 1.35rem);
-    line-height: 1.4;
-    font-weight: 700;
     color: var(--accent);
-    text-wrap: pretty;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 500;
+    margin-bottom: 1.1rem;
   }
-  .lede {
-    margin: 0 0 2.25rem;
-    max-width: 32rem;
-    font-size: 1.05rem;
-    color: var(--text-2);
-    text-wrap: pretty;
+  .lede { color: var(--ink-2); max-width: 34rem; margin-bottom: 2.2rem; font-size: 1.125rem; }
+
+  .cta-row { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 1rem 1.7rem;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    background: var(--panel);
+    cursor: not-allowed;
+  }
+  .btn .dot { width: 0.55rem; height: 0.55rem; background: var(--accent); }
+  .btn .live-dot { display: none; }
+  .cta-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 16rem; line-height: 1.45; }
+
+  /* diorama */
+  .diorama { width: 100%; height: auto; }
+  .diorama .v { opacity: 0; transform: translateY(26px); animation: settle 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .diorama .v:nth-child(1) { animation-delay: 0.05s; } .diorama .v:nth-child(2) { animation-delay: 0.11s; }
+  .diorama .v:nth-child(3) { animation-delay: 0.17s; } .diorama .v:nth-child(4) { animation-delay: 0.23s; }
+  .diorama .v:nth-child(5) { animation-delay: 0.29s; } .diorama .v:nth-child(6) { animation-delay: 0.35s; }
+  .diorama .v:nth-child(7) { animation-delay: 0.41s; } .diorama .v:nth-child(8) { animation-delay: 0.47s; }
+  .diorama .v:nth-child(9) { animation-delay: 0.53s; } .diorama .v:nth-child(10) { animation-delay: 0.59s; }
+  .diorama .v:nth-child(11) { animation-delay: 0.65s; } .diorama .v:nth-child(12) { animation-delay: 0.71s; }
+  @keyframes settle { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .diorama .v { animation: none; opacity: 1; transform: none; }
   }
 
-  /* Steps: square markers cut from the grid, horizontal rules between rows */
-  .steps { margin: 0; padding: 0; list-style: none; }
+  /* how it works */
+  .how { border-top: 1px solid var(--line); padding: 4.5rem 0 5.5rem; }
   .how h2 {
-    margin: 0 0 0.4rem;
-    font-family: var(--display);
+    font-family: "Chakra Petch", sans-serif;
     font-weight: 700;
-    font-size: 1.5rem;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 2.8rem;
   }
-  .steps-intro {
-    margin: 0 0 1rem;
-    font-size: 0.95rem;
-    color: var(--text-2);
-  }
-  .steps li {
+  .step {
     display: grid;
-    grid-template-columns: 1.9rem 1fr;
-    column-gap: 1rem;
-    padding: 1.1rem 0;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+    padding: 2.2rem 0;
+    border-bottom: 1px solid var(--line-soft);
   }
-  .steps li + li { border-top: 1px solid var(--grid-line); }
-  .steps .n {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 0.85rem;
-    color: var(--lime);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    width: 1.9rem;
-    height: 1.9rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .steps h3 {
-    margin: 0 0 0.3rem;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1rem;
-  }
-  .steps p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--text-2);
-    text-wrap: pretty;
-  }
+  .step:last-of-type { border-bottom: 0; }
+  .step .marker { grid-column: 1 / 2; width: 0.8rem; height: 0.8rem; background: var(--accent); margin-top: 0.45rem; }
+  
+  .step h3 { grid-column: 2 / 7; font-size: 1.25rem; font-weight: 700; align-self: center; }
+  .step p { grid-column: 7 / 13; color: var(--ink-2); align-self: center; }
 
-  /* Footer: full width, two columns split by a grid rule */
-  .site-footer { border-top: 1px solid var(--border); }
-  .site-footer .inset {
+  /* footer */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 1.6rem 0 2rem;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    column-gap: clamp(1.5rem, 4vw, 3.5rem);
-    padding-top: 2.2rem;
-    padding-bottom: 2.6rem;
-    font-size: 0.88rem;
-    color: var(--text-2);
-    line-height: 1.65;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
   }
-  .site-footer p { margin: 0; text-wrap: pretty; }
-  .site-footer .legal-trademark {
-    border-left: 1px solid var(--grid-line);
-    padding-left: clamp(1.5rem, 4vw, 3.5rem);
-  }
+  footer .tm { text-align: right; }
 
-  /* One authored moment: the two hero columns rise in, aside slightly later */
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-copy, .hero-aside {
-      animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    .hero-aside { animation-delay: 0.12s; }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+  @media (max-width: 60rem) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-copy, .hero-art { grid-column: 1; }
+    .hero-art { max-width: 26rem; }
+    .step { grid-template-columns: 1fr; gap: 0.4rem; }
+    .step .marker { margin-bottom: 0.3rem; }
+    .step h3, .step p { grid-column: 1; }
+    footer { grid-template-columns: 1fr; }
+    footer .tm { text-align: left; }
   }
-
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-block: 3rem 3.5rem; }
-    .hero-copy { padding-right: 0; padding-bottom: 2.5rem; }
-    .hero-aside {
-      border-left: 0;
-      border-top: 1px solid var(--border);
-      padding-left: 0;
-      padding-top: 2rem;
-    }
-    .site-footer .inset { grid-template-columns: 1fr; row-gap: 1.25rem; }
-    .site-footer .legal-trademark {
-      border-left: 0;
-      border-top: 1px solid var(--grid-line);
-      padding-left: 0;
-      padding-top: 1.25rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .site-header .inset { padding-top: 0.9rem; padding-bottom: 0.9rem; }
-    .control { padding: 0.45rem 0.7rem; }
-  }
-
-  html { scrollbar-color: var(--accent-deep) var(--bg); }
 </style>
 </head>
 <body>
+<div class="frame">
 
-<div class="page">
-
-  <header class="site-header">
-    <div class="inset">
-      <!-- owner logo goes here -->
-      <span class="brand">webcraft</span>
-      <span class="control control--status">work in progress</span>
-    </div>
+  <header class="top">
+    <!-- owner logo goes here (replace .slot) -->
+    <div class="slot">webcraft</div>
+    <span class="badge"><span class="dot"></span>work in progress</span>
   </header>
 
-  <main>
-    <section class="hero inset" aria-labelledby="hero-heading">
-      <div class="hero-copy">
-        <h1 id="hero-heading">webcraft</h1>
-        <p class="tagline">A Minecraft client for the browser.</p>
-        <p class="lede">An independent, open-source project that runs Minecraft in a browser tab. Your machine does the computing.</p>
-        <div>
-          <button class="signin" type="button" disabled>Sign in</button>
-          <span class="signin-hint">Not live yet. Sign-in opens after public testing.</span>
-        </div>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>webcraft</h1>
+      <p class="tagline">A Minecraft client for the browser.</p>
+      <p class="lede">An independent, open-source project that runs the game entirely in your browser tab. Your machine does the computing. There is nothing to install.</p>
+      <div class="cta-row">
+        <button class="btn" disabled><span class="dot"></span>Sign in</button>
+        <p class="cta-note">Sign-in opens after public testing. It will require a genuine Microsoft account that owns Minecraft.</p>
       </div>
-
-      <div class="hero-aside">
-        <h2>How it works</h2>
-        <p class="steps-intro">Three facts about how the client runs.</p>
-        <ol class="steps">
-          <li>
-            <span class="n" aria-hidden="true">1</span>
-            <div>
-              <h3>Runs locally in your browser</h3>
-              <p>The whole client executes on your machine and draws through WebGPU. There is nothing to install.</p>
-            </div>
-          </li>
-          <li>
-            <span class="n" aria-hidden="true">2</span>
-            <div>
-              <h3>Your hardware does the rendering</h3>
-              <p>Your machine renders the world. This site only serves the application files, and no game files are distributed here.</p>
-            </div>
-          </li>
-          <li>
-            <span class="n" aria-hidden="true">3</span>
-            <div>
-              <h3>Sign in with a real account</h3>
-              <p>Sign-in requires a genuine Microsoft account that owns Minecraft.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="inset">
-      <p class="legal-project">webcraft is an independent, open-source project. It is not affiliated with, endorsed by, or connected to Mojang Studios or Microsoft.</p>
-      <p class="legal-trademark">Minecraft is a trademark of Mojang Synergies AB. No game files are distributed by this site.</p>
     </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="diorama" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+        <g class="v"><path d="M260.0 200.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#57d96b"/><path d="M234.0 213.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#358f45"/><path d="M260.0 226.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#2b7a37"/></g>
+<g class="v"><path d="M234.0 213.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#4cc95f"/><path d="M208.0 226.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#2e7d3c"/><path d="M234.0 239.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#256a32"/></g>
+<g class="v"><path d="M208.0 226.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#57d96b"/><path d="M182.0 239.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#358f45"/><path d="M208.0 252.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#2b7a37"/></g>
+<g class="v"><path d="M286.0 213.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#4cc95f"/><path d="M260.0 226.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#2e7d3c"/><path d="M286.0 239.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#256a32"/></g>
+<g class="v"><path d="M260.0 226.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#2f8a41"/><path d="M234.0 239.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#256a32"/><path d="M260.0 252.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#1e5c28"/></g>
+<g class="v"><path d="M260.0 192.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#b8f04d"/><path d="M234.0 205.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#7fbe5a"/><path d="M260.0 218.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#5aa349"/></g>
+<g class="v"><path d="M234.0 239.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#4cc95f"/><path d="M208.0 252.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#2e7d3c"/><path d="M234.0 265.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#256a32"/></g>
+<g class="v"><path d="M312.0 226.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#57d96b"/><path d="M286.0 239.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#358f45"/><path d="M312.0 252.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#2b7a37"/></g>
+<g class="v"><path d="M286.0 239.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#4cc95f"/><path d="M260.0 252.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#2e7d3c"/><path d="M286.0 265.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#256a32"/></g>
+<g class="v"><path d="M260.0 252.0 l26.0 13.0 l-26.0 13.0 l-26.0 -13.0 z" fill="#57d96b"/><path d="M234.0 265.0 l26.0 13.0 v34 l-26.0 -13.0 z" fill="#358f45"/><path d="M260.0 278.0 l26.0 -13.0 v34 l-26.0 13.0 z" fill="#2b7a37"/></g>
+<g class="v"><path d="M234.0 273.0 l26.0 13.0 l26.0 -13.0 z" fill="#1e3a26"/><path d="M234.0 273.0 l26.0 13.0 v0 z" fill="#16291d"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <div class="step">
+      <span class="marker" aria-hidden="true"></span>
+      <h3>Runs locally in your browser</h3>
+      <p>The whole client executes on your machine and draws through WebGPU. There is nothing to install.</p>
+    </div>
+    <div class="step">
+      <span class="marker" aria-hidden="true"></span>
+      <h3>Your hardware does the rendering</h3>
+      <p>Your machine renders the world. This site only serves the application files, and no game files are distributed here.</p>
+    </div>
+    <div class="step">
+      <span class="marker" aria-hidden="true"></span>
+      <h3>Sign in with a real account</h3>
+      <p>Sign-in requires a genuine Microsoft account that owns Minecraft.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>webcraft is an independent, open-source project. It is not affiliated with, endorsed by, or connected to Mojang Studios or Microsoft.</span>
+    <span class="tm">Minecraft is a trademark of Mojang Synergies AB. No game files are distributed by this site.</span>
   </footer>
 
 </div>
-
 </body>
 </html>
