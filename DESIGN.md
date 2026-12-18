@@ -1,42 +1,42 @@
-# DESIGN.md — webcraft landing (committed world, revision five)
+# DESIGN.md — webcraft landing (committed world, revision six)
 
 ## World: "World in a tab"
 The page shows the product instead of describing it. The central image is a
 browser tab with a voxel world already rendering inside it: the product is
-the picture. The green-on-dark palette and the block grid (ruled 12-column
-field, square corners, square dot) carry over from the committed DNA; the
-hero-plus-cards layout of earlier revisions is gone. Persuade mode.
+the picture. The frame reads as a real webpage (tab strip with the page
+title, URL pill, a cursor that glides in and clicks the lime block while
+the chunk assembles), so the art tells the "running in a browser" story by
+itself. UI chrome is rounded; the voxel world is square. That contrast is
+the point: rounded containers mean interface, square cubes and straight
+grid lines mean the world. Green-on-dark palette carries over from the
+committed DNA. Persuade mode.
 
-## The one idea each section serves
+## The page, four sections plus footer
 1. Header: wordmark, status badge, one quiet Sign in link.
-2. Hero: the tagline stated at full display scale, one honest lede, the
-   sign-in CTA, and below it the product itself: a browser window whose
-   viewport holds the voxel terrain chunk, bottom-anchored and wide
-   (GitHub Desktop's bottom-anchored product shot, in webcraft's cubes).
-3. Count strip: CurseForge's oversized-number rhythm made honest. Four
-   counters with tiny caps labels: 0 installs, 1 browser tab, 0 game
-   files, 1 Microsoft account. Numbers are webcraft's real ones.
-4. Feature showcase, three compositions, no repeated card row:
-   a. Full-bleed band (edge-to-edge panel): "Your hardware does the
-      rendering." Copy above a wide voxel skyline strip that runs the
-      band's base, full-bleed.
-   b. 5/7 split: "Sign in with your real account." Copy left; a drawn
-      sign-in dialog mock right (plain fields, square corners, no
-      Microsoft marks).
-   c. 7/5 split, mirrored: "Play the same world together." Copy right;
-      small voxel art left: two chunk islands joined by a bridge.
-5. How-to ribbon: three steps in one ruled horizontal strip, marker
-   squares, one line each: open the play page, sign in, play in the tab.
-6. Status band (panel background): "Where the project stands." Three
-   plain lines: client testing underway; Minecraft API approval pending
-   so sign-in may show a waiting state; no game files from this site.
-   The band's marker dots are the lime accent, the page's one lime
-   moment below the hero.
-7. Closing band: one statement, the sign-in button again, second and
-   last appearance (Lunar's rule: the primary action appears at top and
-   bottom, nowhere else).
-8. Footer: three compact legal columns (unaffiliated; open source +
+2. Hero: the tagline at full display scale, one honest lede, the sign-in
+   CTA, then the honest fact row folded in from the old counter strip
+   (0 installs, 1 browser tab, 0 game files, 1 Microsoft account, number
+   plus caps label inline on a ruled top border), and below that the
+   product itself: a browser window whose viewport holds the voxel
+   terrain chunk, bottom-anchored and wide.
+3. How it works: the page's ONE explanation section (absorbed both the
+   old how-to ribbon and the feature splits). Three ruled columns, marker
+   squares, one short paragraph each: your machine renders the world,
+   you sign in with your real account, you play the same world together.
+4. Status and closing, one panel: "Try it in your browser." statement,
+   the three standing facts as lime-dot lines (playable in testing;
+   approval pending so sign-in may show a waiting state; no game files),
+   and the sign-in button. The primary action appears exactly twice:
+   hero and this panel, nowhere else.
+5. Footer: three compact legal columns (unaffiliated; open source +
    no game files; trademark line).
+
+## Radius tokens (revision six change)
+- --radius-s: 10px (badges, top link, URL pill)
+- --radius: 12px (buttons, panels: the status and closing panel)
+- --radius-l: 18px (the browser frame)
+- Tab: 9px top corners only. Every cube, marker and grid line stays
+  square; only UI containers round.
 
 ## Palette (tokens, unchanged DNA)
 - --bg: #060a08, --panel: #0a120d, --line: #16241b, --line-soft: #0f1c14
@@ -49,51 +49,50 @@ hero-plus-cards layout of earlier revisions is gone. Persuade mode.
 - Selection: accent at 30%. Focus ring: 2px accent. Caret: accent.
 
 ## Type
-- Display: "Chakra Petch" 700, -0.01em, hero clamp 3.2rem to 5.2rem,
+- Display: "Chakra Petch" 700, -0.01em, hero clamp 2.9rem to 4.7rem,
   section heads clamp 1.9rem to 2.7rem
-- Body: "Space Grotesk" 400/500, measure 60-70ch
-- Micro (badge, button, counter labels): Chakra Petch 600/700, 0.72rem,
+- Body: "Space Grotesk" 400/500, measure 60 to 70ch
+- Micro (badge, button, fact labels): Chakra Petch 600/700, 0.72rem,
   +0.08em, all caps. Chakra Petch 400 carries the browser chrome URL.
 - No new faces: the four self-hosted woff2 files cover every role.
 
 ## Layout system
 - 12-col grid on an 80rem frame; structure from ruled section borders,
-  generous separation (7-9rem between sections, more above a heading
+  generous separation (7 to 9rem between sections, more above a heading
   than below)
-- The hero browser frame spans cols 1-12 (max 72rem) below the copy;
-  the frame is 1px --line, radius 4px, with a chrome bar: three square
-  dots in --line tones and a URL pill reading webcraft.roow.us/play/
-- Full-bleed bands (feature a, status) break the frame edge to edge
-  with panel background and ruled top/bottom borders
-- Counters strip: four columns on a ruled top border; number 2.75rem
-  Chakra Petch, label 0.9375rem caps + supporting line
-- Mobile (under 60rem): hero copy full width, frame full width, counters
-  2x2, splits stack, ribbon stacks vertical with left rule
+- The hero browser frame spans the full content width below the copy:
+  1px --line, radius 18px, a soft depth shadow, a tab strip (darker
+  ground, active tab with accent favicon square and the page title as
+  its label), then a chrome bar with three square dots and a URL pill
+  reading https://webcraft.roow.us/play/
+- The how strip: three equal columns on ruled top and bottom borders,
+  thin vertical rules between
+- Mobile (under 60rem): hero copy full width, frame full width, how
+  columns stack with a left-adjacent top rule each, footer one column
 
-## The voxel system (section art)
+## The voxel system (hero scene)
 The cube module (26/13 iso, integer coordinates, stroke-in-own-fill
-seams, painter's order back to front) extends from the hero into two
-more scenes, all generated by tools/gen_scenes.py:
-- Hero scene: a 6x6 terrain chunk (grass over dirt, sunken pond, one
-  tree, one lime glow block, a two-cube rise) inside the browser frame
-- Skyline strip: a two-row cube wall with varied heights, muted darker
-  tones, static, running full-bleed under the hardware band's copy
-- Islands scene: two 3x3 chunk islands joined by a wood bridge, static
-- Static scenes carry no animation; the page has exactly one motion.
+seams, painter's order back to front) is generated by tools/gen_scenes.py:
+a 6x6 terrain chunk (grass over dirt, sunken pond, one tree, one lime
+glow block, a two-cube rise) inside the browser frame, plus the floor
+grid generated from the cube-base lattice so cube bottoms sit exactly on
+grid cells. Grid lines are straight and squares stay square.
 
 ## The one motion
 The hero chunk assembles bottom-up inside the tab on load: front rows
 first, higher pieces above their own tile, the lime glow block last.
-~70ms stagger, 500ms each, exponential ease-out, fully opaque within
-the first 40% of each cube's move. The chrome, floor grid, horizon glow
-and contact shadow are static from the first frame. Reduced motion:
-fully static.
+~70ms stagger, 500ms each, exponential ease-out, fully opaque within the
+first 40% of each cube's move. The chrome, floor grid, horizon glow and
+contact shadow are static from the first frame. As the last beat, a
+cursor arrow glides in from the right edge and presses once on the lime
+block, with a single lime ripple ring. The cursor is part of the same
+one moment, not a second effect. Reduced motion: fully static, cursor
+hidden.
 
 ## Craft rules that carry over
 - Integer SVG coordinates only; every face strokes in its own fill
   (0.5px overlap) so animation offsets can never open seams
 - Document order stays a valid painter's order in every scene
-- Floor grid is generated from the cube-base lattice, so cube bottoms
-  sit exactly on grid cells
 - Badge, buttons and markers use the plain filled square dot, not a cube
 - Browser surfaces themed: selection, scrollbar, focus ring, caret
+- Copy carries no em or en dashes anywhere; plain sentences, periods
