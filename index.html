@@ -5,20 +5,24 @@
   Persuade mode. There is no page-wide background grid: the only floor is
   the isometric ground patch drawn inside the diorama SVG, in the same
   26/13 module as the cubes, fading with depth to a horizon glow. One hero
-  moment (a voxel diorama assembling itself bottom-up onto that floor)
-  gives the product presence without any Mojang asset. Copy is left-aligned
-  across a wide 12-column field; the diorama owns the right field. Chakra
-  Petch is the display voice at full hero scale; Space Grotesk carries the
-  body. One accent (grass green) plus one lime point. Everything shares
-  one token set: corners, borders, the square dot. The logo slot in the
-  header is intentionally plain text awaiting the owner's own mark.
+  moment (a voxel chunk of terrain: grass over dirt, a tree, a pond and a
+  lime glow block, assembling itself bottom-up onto that floor) gives the
+  product presence without any Mojang asset. The chunk shows what the
+  product is: a world built from plain blocks, rendered in the browser.
+  Copy is left-aligned across a wide 12-column field; the diorama owns the
+  right field. Chakra Petch is the display voice at full hero scale; Space
+  Grotesk carries the body. One accent (grass green) plus one lime point.
+  Everything shares one token set: corners, borders, the square dot. The
+  logo slot in the header is intentionally plain text awaiting the owner's
+  own mark. Sign-in is live (pending Mojang API approval), so the hero CTA
+  is a real link to webcraft.roow.us/play/ in the solid accent treatment.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>webcraft, a Minecraft client for the browser</title>
-<meta name="description" content="webcraft is an independent, open-source Minecraft client that runs entirely in your browser. Work in progress.">
+<meta name="description" content="webcraft is an independent, open-source Minecraft client that runs entirely in your browser. Playable in testing: sign in with your Microsoft account. Minecraft API approval pending.">
 <meta name="theme-color" content="#060a08">
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="%23060a08"/><rect x="16" y="16" width="32" height="32" fill="%234cd464"/></svg>'>
 <style>
@@ -148,15 +152,57 @@
     font-family: "Chakra Petch", sans-serif;
     font-weight: 700; font-size: 0.85rem;
     letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none;
     padding: 1rem 1.7rem;
-    border: 1px solid var(--line);
+    border: 1px solid #2f9c4a;
+    color: var(--accent-ink);
+    background: var(--accent);
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .btn:hover { background: #63e27b; }
+  .btn .dot { width: 0.55rem; height: 0.55rem; background: var(--accent-ink); }
+  .btn[disabled] {
+    border-color: var(--line);
     color: var(--ink-2);
     background: var(--panel);
     cursor: not-allowed;
   }
-  .btn .dot { width: 0.55rem; height: 0.55rem; background: var(--accent); }
-  .btn .live-dot { display: none; }
-  .cta-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 16rem; line-height: 1.45; }
+  .btn[disabled] .dot { background: var(--accent); }
+  .cta-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 18rem; line-height: 1.45; }
+
+  /* facts: four honest claims, a stat strip rhythm without the hype */
+  .facts {
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    padding: 2.6rem 0 3rem;
+  }
+  .facts .figure {
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 0.35rem;
+  }
+  .facts .figure::before {
+    content: "";
+    display: inline-block;
+    width: 0.55rem; height: 0.55rem;
+    background: var(--accent);
+    margin-right: 0.55rem;
+  }
+  .facts .label { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; }
+
+  /* closing band: one last, quiet CTA before the legal footer */
+  .close { border-top: 1px solid var(--line); padding: 4.5rem 0 5.5rem; }
+  .close h2 {
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    margin-bottom: 0.7rem;
+  }
+  .close p { color: var(--ink-2); margin-bottom: 1.8rem; max-width: 34rem; }
 
   /* diorama */
   .diorama { width: 100%; height: auto; }
@@ -211,6 +257,7 @@
     .hero { grid-template-columns: 1fr; }
     .hero-copy, .hero-art { grid-column: 1; }
     .hero-art { max-width: 26rem; }
+    .facts { grid-template-columns: 1fr 1fr; }
     .step { grid-template-columns: 1fr; gap: 0.4rem; }
     .step .marker { margin-bottom: 0.3rem; }
     .step h3, .step p { grid-column: 1; }
@@ -225,7 +272,7 @@
   <header class="top">
     <!-- owner logo goes here (replace .slot) -->
     <div class="slot">webcraft</div>
-    <span class="badge"><span class="dot"></span>work in progress</span>
+    <span class="badge"><span class="dot"></span>playable in testing</span>
   </header>
 
   <section class="hero">
@@ -234,17 +281,17 @@
       <p class="tagline">A Minecraft client for the browser.</p>
       <p class="lede">An independent, open-source project that runs the game entirely in your browser tab. Your machine does the computing. There is nothing to install.</p>
       <div class="cta-row">
-        <button class="btn" disabled><span class="dot"></span>Sign in</button>
-        <p class="cta-note">Sign-in opens after public testing. It will require a genuine Microsoft account that owns Minecraft.</p>
+        <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Sign in</a>
+        <p class="cta-note">Sign in with your Microsoft account. Minecraft API approval is pending, so sign-in may show a waiting state.</p>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <svg class="diorama" viewBox="0 150 520 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg class="diorama" viewBox="0 130 520 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
-    <linearGradient id="gfade" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="460">
-      <stop offset="0.245" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="0.329" stop-color="#fff" stop-opacity="1"/>
-      <stop offset="0.806" stop-color="#fff" stop-opacity="1"/>
+    <linearGradient id="gfade" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="480">
+      <stop offset="0.291" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.370" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.818" stop-color="#fff" stop-opacity="1"/>
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="gfadeh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="0">
@@ -258,30 +305,76 @@
       <stop offset="0.5" stop-color="#4cd464" stop-opacity="0.07"/>
       <stop offset="1" stop-color="#4cd464" stop-opacity="0"/>
     </linearGradient>
-    <mask id="mfadev" maskUnits="userSpaceOnUse" x="0" y="150" width="520" height="310">
-      <rect x="0" y="150" width="520" height="310" fill="url(#gfade)"/>
+    <mask id="mfadev" maskUnits="userSpaceOnUse" x="0" y="130" width="520" height="330">
+      <rect x="0" y="130" width="520" height="330" fill="url(#gfade)"/>
     </mask>
-    <mask id="mfadeh" maskUnits="userSpaceOnUse" x="0" y="150" width="520" height="310">
-      <rect x="0" y="150" width="520" height="310" fill="url(#gfadeh)"/>
+    <mask id="mfadeh" maskUnits="userSpaceOnUse" x="0" y="130" width="520" height="330">
+      <rect x="0" y="130" width="520" height="330" fill="url(#gfadeh)"/>
     </mask>
   </defs>
   <rect x="0" y="208" width="520" height="36" fill="url(#hglow)" mask="url(#mfadeh)"/>
   <g mask="url(#mfadev)"><g mask="url(#mfadeh)">
-    <g stroke="#17291e" stroke-width="1"><line x1="-60" y1="-186" x2="580" y2="134"/><line x1="-60" y1="-160" x2="580" y2="160"/><line x1="-60" y1="-108" x2="580" y2="212"/><line x1="-60" y1="-82" x2="580" y2="238"/><line x1="-60" y1="-56" x2="580" y2="264"/><line x1="-60" y1="-4" x2="580" y2="316"/><line x1="-60" y1="22" x2="580" y2="342"/><line x1="-60" y1="48" x2="580" y2="368"/><line x1="-60" y1="100" x2="580" y2="420"/><line x1="-60" y1="126" x2="580" y2="446"/><line x1="-60" y1="152" x2="580" y2="472"/><line x1="-60" y1="204" x2="580" y2="524"/><line x1="-60" y1="230" x2="580" y2="550"/><line x1="-60" y1="256" x2="580" y2="576"/><line x1="-60" y1="308" x2="580" y2="628"/><line x1="-60" y1="334" x2="580" y2="654"/><line x1="-60" y1="360" x2="580" y2="680"/><line x1="-60" y1="412" x2="580" y2="732"/><line x1="-60" y1="438" x2="580" y2="758"/><line x1="-60" y1="134" x2="580" y2="-186"/><line x1="-60" y1="160" x2="580" y2="-160"/><line x1="-60" y1="212" x2="580" y2="-108"/><line x1="-60" y1="238" x2="580" y2="-82"/><line x1="-60" y1="264" x2="580" y2="-56"/><line x1="-60" y1="316" x2="580" y2="-4"/><line x1="-60" y1="342" x2="580" y2="22"/><line x1="-60" y1="368" x2="580" y2="48"/><line x1="-60" y1="420" x2="580" y2="100"/><line x1="-60" y1="446" x2="580" y2="126"/><line x1="-60" y1="472" x2="580" y2="152"/><line x1="-60" y1="524" x2="580" y2="204"/><line x1="-60" y1="550" x2="580" y2="230"/><line x1="-60" y1="576" x2="580" y2="256"/><line x1="-60" y1="628" x2="580" y2="308"/><line x1="-60" y1="654" x2="580" y2="334"/><line x1="-60" y1="680" x2="580" y2="360"/><line x1="-60" y1="732" x2="580" y2="412"/><line x1="-60" y1="758" x2="580" y2="438"/></g><g stroke="#22402e" stroke-width="1"><line x1="-60" y1="-134" x2="580" y2="186"/><line x1="-60" y1="-30" x2="580" y2="290"/><line x1="-60" y1="74" x2="580" y2="394"/><line x1="-60" y1="178" x2="580" y2="498"/><line x1="-60" y1="282" x2="580" y2="602"/><line x1="-60" y1="386" x2="580" y2="706"/><line x1="-60" y1="186" x2="580" y2="-134"/><line x1="-60" y1="290" x2="580" y2="-30"/><line x1="-60" y1="394" x2="580" y2="74"/><line x1="-60" y1="498" x2="580" y2="178"/><line x1="-60" y1="602" x2="580" y2="282"/><line x1="-60" y1="706" x2="580" y2="386"/></g>
+    <g stroke="#17291e" stroke-width="1"><line x1="-60" y1="34" x2="580" y2="354"/><line x1="-60" y1="60" x2="580" y2="380"/><line x1="-60" y1="112" x2="580" y2="432"/><line x1="-60" y1="138" x2="580" y2="458"/><line x1="-60" y1="164" x2="580" y2="484"/><line x1="-60" y1="216" x2="580" y2="536"/><line x1="-60" y1="242" x2="580" y2="562"/><line x1="-60" y1="268" x2="580" y2="588"/><line x1="-60" y1="320" x2="580" y2="640"/><line x1="-60" y1="346" x2="580" y2="666"/><line x1="-60" y1="372" x2="580" y2="692"/><line x1="-60" y1="424" x2="580" y2="744"/><line x1="-60" y1="450" x2="580" y2="770"/><line x1="-60" y1="476" x2="580" y2="796"/><line x1="-60" y1="528" x2="580" y2="848"/><line x1="-60" y1="554" x2="580" y2="874"/><line x1="-60" y1="580" x2="580" y2="900"/><line x1="-60" y1="632" x2="580" y2="952"/><line x1="-60" y1="146" x2="580" y2="-174"/><line x1="-60" y1="172" x2="580" y2="-148"/><line x1="-60" y1="224" x2="580" y2="-96"/><line x1="-60" y1="250" x2="580" y2="-70"/><line x1="-60" y1="276" x2="580" y2="-44"/><line x1="-60" y1="328" x2="580" y2="8"/><line x1="-60" y1="354" x2="580" y2="34"/><line x1="-60" y1="380" x2="580" y2="60"/><line x1="-60" y1="432" x2="580" y2="112"/><line x1="-60" y1="458" x2="580" y2="138"/><line x1="-60" y1="484" x2="580" y2="164"/><line x1="-60" y1="536" x2="580" y2="216"/><line x1="-60" y1="562" x2="580" y2="242"/><line x1="-60" y1="588" x2="580" y2="268"/><line x1="-60" y1="640" x2="580" y2="320"/><line x1="-60" y1="666" x2="580" y2="346"/><line x1="-60" y1="692" x2="580" y2="372"/><line x1="-60" y1="744" x2="580" y2="424"/><line x1="-60" y1="770" x2="580" y2="450"/><line x1="-60" y1="796" x2="580" y2="476"/></g><g stroke="#22402e" stroke-width="1"><line x1="-60" y1="86" x2="580" y2="406"/><line x1="-60" y1="190" x2="580" y2="510"/><line x1="-60" y1="294" x2="580" y2="614"/><line x1="-60" y1="398" x2="580" y2="718"/><line x1="-60" y1="502" x2="580" y2="822"/><line x1="-60" y1="606" x2="580" y2="926"/><line x1="-60" y1="198" x2="580" y2="-122"/><line x1="-60" y1="302" x2="580" y2="-18"/><line x1="-60" y1="406" x2="580" y2="86"/><line x1="-60" y1="510" x2="580" y2="190"/><line x1="-60" y1="614" x2="580" y2="294"/><line x1="-60" y1="718" x2="580" y2="398"/></g>
   </g></g>
-  <ellipse cx="262" cy="302" rx="150" ry="36" fill="#000" opacity="0.22" filter="url(#soften)"/>
+  <ellipse cx="260" cy="366" rx="158" ry="40" fill="#000" opacity="0.22" filter="url(#soften)"/>
   <filter id="soften" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
-  <g class="v" style="--d:0.61s"><path d="M260 200l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M234 213l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M260 226l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
-<g class="v" style="--d:0.47s"><path d="M234 213l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M208 226l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M234 239l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
-<g class="v" style="--d:0.26s"><path d="M208 226l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M182 239l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M208 252l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
-<g class="v" style="--d:0.54s"><path d="M286 213l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M260 226l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M286 239l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
-<g class="v" style="--d:0.33s"><path d="M260 226l26 13-26 13-26-13z" fill="#2f8a41" stroke="#2f8a41"/><path d="M234 239l26 13v34l-26-13z" fill="#256a32" stroke="#256a32"/><path d="M260 252l26-13v34l-26 13z" fill="#1e5c28" stroke="#1e5c28"/></g>
-<g class="v" style="--d:0.68s"><path d="M260 192l26 13-26 13-26-13z" fill="#b8f04d" stroke="#b8f04d"/><path d="M234 205l26 13v34l-26-13z" fill="#7fbe5a" stroke="#7fbe5a"/><path d="M260 218l26-13v34l-26 13z" fill="#5aa349" stroke="#5aa349"/></g>
-<g class="v" style="--d:0.12s"><path d="M234 239l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M208 252l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M234 265l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
-<g class="v" style="--d:0.40s"><path d="M312 226l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M286 239l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M312 252l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
-<g class="v" style="--d:0.19s"><path d="M286 239l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M260 252l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M286 265l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
-<g class="v" style="--d:0.05s"><path d="M260 252l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M234 265l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M260 278l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+  <g class="v" style="--d:0.06s"><path d="M260 290l26 13-26 13-26-13z" fill="#7d6647" stroke="#7d6647"/><path d="M234 303l26 13v34l-26-13z" fill="#5e4c34" stroke="#5e4c34"/><path d="M260 316l26-13v34l-26 13z" fill="#4a3b28" stroke="#4a3b28"/></g>
+<g class="v" style="--d:0.11s"><path d="M260 256l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M234 269l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M260 282l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+<g class="v" style="--d:0.14s"><path d="M234 303l26 13-26 13-26-13z" fill="#745e42" stroke="#745e42"/><path d="M208 316l26 13v34l-26-13z" fill="#56452f" stroke="#56452f"/><path d="M234 329l26-13v34l-26 13z" fill="#443723" stroke="#443723"/></g>
+<g class="v" style="--d:0.14s"><path d="M286 303l26 13-26 13-26-13z" fill="#745e42" stroke="#745e42"/><path d="M260 316l26 13v34l-26-13z" fill="#56452f" stroke="#56452f"/><path d="M286 329l26-13v34l-26 13z" fill="#443723" stroke="#443723"/></g>
+<g class="v" style="--d:0.18s"><path d="M234 269l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M208 282l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M234 295l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
+<g class="v" style="--d:0.18s"><path d="M286 269l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M260 282l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M286 295l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
+<g class="v" style="--d:0.34s"><path d="M286 167l26 13-26 13-26-13z" fill="#38a04f" stroke="#38a04f"/><path d="M260 180l26 13v34l-26-13z" fill="#2a7d3c" stroke="#2a7d3c"/><path d="M286 193l26-13v34l-26 13z" fill="#1f6330" stroke="#1f6330"/></g>
+<g class="v" style="--d:0.34s"><path d="M234 167l26 13-26 13-26-13z" fill="#38a04f" stroke="#38a04f"/><path d="M208 180l26 13v34l-26-13z" fill="#2a7d3c" stroke="#2a7d3c"/><path d="M234 193l26-13v34l-26 13z" fill="#1f6330" stroke="#1f6330"/></g>
+<g class="v" style="--d:0.21s"><path d="M208 316l26 13-26 13-26-13z" fill="#7d6647" stroke="#7d6647"/><path d="M182 329l26 13v34l-26-13z" fill="#5e4c34" stroke="#5e4c34"/><path d="M208 342l26-13v34l-26 13z" fill="#4a3b28" stroke="#4a3b28"/></g>
+<g class="v" style="--d:0.21s"><path d="M260 316l26 13-26 13-26-13z" fill="#7d6647" stroke="#7d6647"/><path d="M234 329l26 13v34l-26-13z" fill="#5e4c34" stroke="#5e4c34"/><path d="M260 342l26-13v34l-26 13z" fill="#4a3b28" stroke="#4a3b28"/></g>
+<g class="v" style="--d:0.21s"><path d="M312 316l26 13-26 13-26-13z" fill="#7d6647" stroke="#7d6647"/><path d="M286 329l26 13v34l-26-13z" fill="#5e4c34" stroke="#5e4c34"/><path d="M312 342l26-13v34l-26 13z" fill="#4a3b28" stroke="#4a3b28"/></g>
+<g class="v" style="--d:0.26s"><path d="M208 282l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M182 295l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M208 308l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+<g class="v" style="--d:0.26s"><path d="M260 282l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M234 295l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M260 308l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+<g class="v" style="--d:0.26s"><path d="M312 282l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M286 295l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M312 308l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+<g class="v" style="--d:0.31s"><path d="M260 248l26 13-26 13-26-13z" fill="#9c7f4e" stroke="#9c7f4e"/><path d="M234 261l26 13v34l-26-13z" fill="#6e5a35" stroke="#6e5a35"/><path d="M260 274l26-13v34l-26 13z" fill="#584729" stroke="#584729"/></g>
+<g class="v" style="--d:0.36s"><path d="M260 214l26 13-26 13-26-13z" fill="#9c7f4e" stroke="#9c7f4e"/><path d="M234 227l26 13v34l-26-13z" fill="#6e5a35" stroke="#6e5a35"/><path d="M260 240l26-13v34l-26 13z" fill="#584729" stroke="#584729"/></g>
+<g class="v" style="--d:0.41s"><path d="M260 180l26 13-26 13-26-13z" fill="#9c7f4e" stroke="#9c7f4e"/><path d="M234 193l26 13v34l-26-13z" fill="#6e5a35" stroke="#6e5a35"/><path d="M260 206l26-13v34l-26 13z" fill="#584729" stroke="#584729"/></g>
+<g class="v" style="--d:0.46s"><path d="M260 146l26 13-26 13-26-13z" fill="#38a04f" stroke="#38a04f"/><path d="M234 159l26 13v34l-26-13z" fill="#2a7d3c" stroke="#2a7d3c"/><path d="M260 172l26-13v34l-26 13z" fill="#1f6330" stroke="#1f6330"/></g>
+<g class="v" style="--d:0.28s"><path d="M182 329l26 13-26 13-26-13z" fill="#745e42" stroke="#745e42"/><path d="M156 342l26 13v34l-26-13z" fill="#56452f" stroke="#56452f"/><path d="M182 355l26-13v34l-26 13z" fill="#443723" stroke="#443723"/></g>
+<g class="v" style="--d:0.28s"><path d="M234 329l26 13-26 13-26-13z" fill="#745e42" stroke="#745e42"/><path d="M208 342l26 13v34l-26-13z" fill="#56452f" stroke="#56452f"/><path d="M234 355l26-13v34l-26 13z" fill="#443723" stroke="#443723"/></g>
+<g class="v" style="--d:0.28s"><path d="M286 329l26 13-26 13-26-13z" fill="#745e42" stroke="#745e42"/><path d="M260 342l26 13v34l-26-13z" fill="#56452f" stroke="#56452f"/><path d="M286 355l26-13v34l-26 13z" fill="#443723" stroke="#443723"/></g>
+<g class="v" style="--d:0.28s"><path d="M338 329l26 13-26 13-26-13z" fill="#745e42" stroke="#745e42"/><path d="M312 342l26 13v34l-26-13z" fill="#56452f" stroke="#56452f"/><path d="M338 355l26-13v34l-26 13z" fill="#443723" stroke="#443723"/></g>
+<g class="v" style="--d:0.33s"><path d="M234 295l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M208 308l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M234 321l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
+<g class="v" style="--d:0.33s"><path d="M286 295l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M260 308l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M286 321l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
+<g class="v" style="--d:0.48s"><path d="M286 193l26 13-26 13-26-13z" fill="#38a04f" stroke="#38a04f"/><path d="M260 206l26 13v34l-26-13z" fill="#2a7d3c" stroke="#2a7d3c"/><path d="M286 219l26-13v34l-26 13z" fill="#1f6330" stroke="#1f6330"/></g>
+<g class="v" style="--d:0.48s"><path d="M234 193l26 13-26 13-26-13z" fill="#38a04f" stroke="#38a04f"/><path d="M208 206l26 13v34l-26-13z" fill="#2a7d3c" stroke="#2a7d3c"/><path d="M234 219l26-13v34l-26 13z" fill="#1f6330" stroke="#1f6330"/></g>
+<g class="v" style="--d:0.36s"><path d="M208 342l26 13-26 13-26-13z" fill="#7d6647" stroke="#7d6647"/><path d="M182 355l26 13v34l-26-13z" fill="#5e4c34" stroke="#5e4c34"/><path d="M208 368l26-13v34l-26 13z" fill="#4a3b28" stroke="#4a3b28"/></g>
+<g class="v" style="--d:0.36s"><path d="M260 342l26 13-26 13-26-13z" fill="#7d6647" stroke="#7d6647"/><path d="M234 355l26 13v34l-26-13z" fill="#5e4c34" stroke="#5e4c34"/><path d="M260 368l26-13v34l-26 13z" fill="#4a3b28" stroke="#4a3b28"/></g>
+<g class="v" style="--d:0.36s"><path d="M312 342l26 13-26 13-26-13z" fill="#45b89c" stroke="#45b89c"/><path d="M286 355l26 13v34l-26-13z" fill="#35917a" stroke="#35917a"/><path d="M312 368l26-13v34l-26 13z" fill="#2a7360" stroke="#2a7360"/></g>
+<g class="v" style="--d:0.41s"><path d="M208 308l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M182 321l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M208 334l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+<g class="v" style="--d:0.41s"><path d="M260 308l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M234 321l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M260 334l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+<g class="v" style="--d:0.43s"><path d="M234 355l26 13-26 13-26-13z" fill="#745e42" stroke="#745e42"/><path d="M208 368l26 13v34l-26-13z" fill="#56452f" stroke="#56452f"/><path d="M234 381l26-13v34l-26 13z" fill="#443723" stroke="#443723"/></g>
+<g class="v" style="--d:0.43s"><path d="M286 355l26 13-26 13-26-13z" fill="#45b89c" stroke="#45b89c"/><path d="M260 368l26 13v34l-26-13z" fill="#35917a" stroke="#35917a"/><path d="M286 381l26-13v34l-26 13z" fill="#2a7360" stroke="#2a7360"/></g>
+<g class="v" style="--d:0.48s"><path d="M234 321l26 13-26 13-26-13z" fill="#4cc95f" stroke="#4cc95f"/><path d="M208 334l26 13v34l-26-13z" fill="#2e7d3c" stroke="#2e7d3c"/><path d="M234 347l26-13v34l-26 13z" fill="#256a32" stroke="#256a32"/></g>
+<g class="v" style="--d:0.51s"><path d="M260 368l26 13-26 13-26-13z" fill="#7d6647" stroke="#7d6647"/><path d="M234 381l26 13v34l-26-13z" fill="#5e4c34" stroke="#5e4c34"/><path d="M260 394l26-13v34l-26 13z" fill="#4a3b28" stroke="#4a3b28"/></g>
+<g class="v" style="--d:0.56s"><path d="M260 334l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M234 347l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M260 360l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
+<g class="v" style="--d:0.95s"><path d="M260 300l26 13-26 13-26-13z" fill="#b8f04d" stroke="#b8f04d"/><path d="M234 313l26 13v34l-26-13z" fill="#8fbe3f" stroke="#8fbe3f"/><path d="M260 326l26-13v34l-26 13z" fill="#77a52f" stroke="#77a52f"/></g>
 </svg>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="What webcraft is">
+    <div>
+      <p class="figure">In your browser</p>
+      <p class="label">The whole client runs in the tab. Nothing to install.</p>
+    </div>
+    <div>
+      <p class="figure">Your hardware</p>
+      <p class="label">Your machine computes and draws the world through WebGPU.</p>
+    </div>
+    <div>
+      <p class="figure">Open source</p>
+      <p class="label">LGPL-3.0, built on Horizon and the horizon-web port.</p>
+    </div>
+    <div>
+      <p class="figure">No game files</p>
+      <p class="label">This site serves the client only. It distributes no game files.</p>
     </div>
   </section>
 
@@ -300,8 +393,14 @@
     <div class="step">
       <span class="marker" aria-hidden="true"></span>
       <h3>Sign in with a real account</h3>
-      <p>Sign-in requires a genuine Microsoft account that owns Minecraft.</p>
+      <p>Sign-in is live. It requires a genuine Microsoft account that owns Minecraft. Until Minecraft API approval is granted, you may see a waiting state after signing in.</p>
     </div>
+  </section>
+
+  <section class="close">
+    <h2>Play it in your browser.</h2>
+    <p>Nothing to install. Sign in with a Microsoft account that owns Minecraft and try the client while it is in testing.</p>
+    <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Sign in</a>
   </section>
 
   <footer>
