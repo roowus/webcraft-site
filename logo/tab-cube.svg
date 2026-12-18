@@ -1,0 +1,8 @@
+<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="webcraft logo">
+  <!-- browser tab: wide, rounded top corners, closed baseline; cube favicon + label bar -->
+  <path d="M8 106V56a26 26 0 0 1 26-26h60a26 26 0 0 1 26 26v50z" fill="#0a120d" stroke="#4cd464" stroke-width="8" stroke-linejoin="round"/>
+  <!-- grass cube favicon, half-scale cube module 20/10/26, bottom at 98 -->
+  <path d="M64 52l20 10-20 10-20-10z" fill="#57d96b" stroke="#57d96b"/>
+  <path d="M44 62l20 10v26l-20-10z" fill="#358f45" stroke="#358f45"/>
+  <path d="M64 72l20-10v26l-20 10z" fill="#2b7a37" stroke="#2b7a37"/>
+</svg>

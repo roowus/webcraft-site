@@ -1,0 +1,14 @@
+<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="webcraft logo">
+  <!-- browser window: rounded chrome, cube world inside -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="none" stroke="#4cd464" stroke-width="8"/>
+  <!-- chrome divider -->
+  <path d="M8 40h112" stroke="#1d3a29" stroke-width="4"/>
+  <!-- three square chrome dots -->
+  <rect x="24" y="24" width="8" height="8" fill="#9db6a1"/>
+  <rect x="38" y="24" width="8" height="8" fill="#9db6a1"/>
+  <rect x="52" y="24" width="8" height="8" fill="#9db6a1"/>
+  <!-- grass cube, site cube module 26/13/34, bottom at 112 -->
+  <path d="M64 52l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/>
+  <path d="M38 65l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/>
+  <path d="M64 78l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/>
+</svg>
