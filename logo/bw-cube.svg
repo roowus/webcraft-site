@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the block meets the browser</title>
+  <!-- Grid: 256 canvas, unit 8. Window ring: outer 160x112 (20u x 14u) at (48,96)-(208,208),
+       r=40, stroke 24, inner (72,120)-(184,184), r=16; three traffic dots d=16 centred y=144
+       at x 96/128/160, 16 (2u) below the inner top edge. One lime voxel cube 64x64 (8u)
+       at (96,48)-(160,112): it rises 48 (6u) above the window's top edge and laps 16 (2u)
+       over the frame. Two colours, every corner a true arc or exactly 90 degrees. -->
+  <path fill="#4cd464" fill-rule="evenodd" d="M88 96 H168 A40 40 0 0 1 208 136 V168 A40 40 0 0 1 168 208 H88 A40 40 0 0 1 48 168 V136 A40 40 0 0 1 88 96 Z M104 120 H152 A16 16 0 0 1 168 136 V168 A16 16 0 0 1 152 184 H104 A16 16 0 0 1 88 168 V136 A16 16 0 0 1 104 120 Z"/>
+  <path fill="#4cd464" d="M96 136 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M128 136 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M160 136 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z"/>
+  <path fill="#b8f04d" d="M96 48 H160 V112 H96 Z"/>
+</svg>

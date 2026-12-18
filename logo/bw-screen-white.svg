@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the browser window, screen lit</title>
+  <!-- Grid: 256 canvas, unit 8. Same window as bw-window: outer 160x160 at (48,48)-(208,208),
+       r=40; screen area filled to the inner walls. The chrome reads through negative space:
+       title band 72..104 stays solid with three dot holes d=16 (r=8) centred y=88 at x 96/128/160,
+       and a 24-thick slot at y 104..128 separates title bar from the filled screen
+       (screen rect (72,128)-(184,184), bottom corners r=16).
+       One colour, one evenodd contour family; every corner a true arc or exactly 90 degrees. -->
+  <path fill="#e9f2ea" fill-rule="evenodd" d="M88 48 H168 A40 40 0 0 1 208 88 V168 A40 40 0 0 1 168 208 H88 A40 40 0 0 1 48 168 V88 A40 40 0 0 1 88 48 Z M72 104 H184 V128 H72 Z M96 80 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M128 80 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M160 80 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M72 128 H184 V168 A16 16 0 0 1 168 184 H88 A16 16 0 0 1 72 168 Z"/>
+</svg>
