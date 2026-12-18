@@ -5,8 +5,10 @@
   Persuade mode. The page shows the product instead of describing it: the
   hero's central image is a browser window with a voxel world already
   rendering inside it, and the frame reads as a real webpage: a tab strip
-  with the page title, a URL pill, and a cursor that glides in and clicks
-  the lime block as the chunk assembles. UI chrome is rounded (10 to 12px,
+  with the page title and a URL pill around the voxel world as it assembles.
+  The frame leads: a slim title-and-play band sits above it, and the whole
+  frame clears the fold on a 1440x900 viewport (after a slim hero line on
+  mobile). UI chrome is rounded (10 to 12px,
   18px on the browser frame) while the block grid and every cube stay
   square, so the round containers read as interface and the square field
   reads as world. Sections were cut to four: hero with an honest fact row,
@@ -17,8 +19,8 @@
   to /play/, where sign-in happens. The
   voxel cube module (26/13 iso, integer coordinates, stroke-in-own-fill
   seams, painter's order) lives in the hero scene from tools/gen_scenes.py.
-  One motion only: the assembly with the cursor glide as its last beat.
-  Reduced motion: fully static, cursor hidden. Chakra Petch is the display
+  One motion only: the block-by-block assembly. Reduced motion: fully
+  static. Chakra Petch is the display
   voice; Space Grotesk carries the body; Chakra Petch 400 serves the
   browser chrome. No Mojang or Microsoft assets.
 -->
@@ -113,7 +115,7 @@
     display: flex;
     align-items: center;
     gap: 1.4rem;
-    padding-block: 1.5rem;
+    padding-block: 0.9rem;
     border-bottom: 1px solid var(--line);
   }
   .wordmark {
@@ -155,22 +157,31 @@
   }
   .badge .dot { width: 0.5rem; height: 0.5rem; background: var(--accent); flex: none; }
 
-  /* hero */
-  .hero { padding-block: clamp(3.5rem, 7vh, 4.5rem) clamp(3rem, 6vh, 4rem); }
+  /* hero: slim title-and-play band, then the frame — the whole frame
+     lands above the fold on a 1440x900 viewport */
+  .hero { padding-block: 1.1rem clamp(3rem, 6vh, 4rem); }
+  .hero-band {
+    display: flex;
+    align-items: center;
+    gap: 1.3rem;
+    flex-wrap: wrap;
+  }
+  .hero-band .btn { flex: none; }
   .hero h1 {
-    font-size: clamp(2.9rem, 6vw, 4.7rem);
-    line-height: 1.02;
-    max-width: 46rem;
-    margin-bottom: 1.2rem;
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    line-height: 1.15;
+    flex: 1 1 auto;
+    min-width: 0;
   }
   .hero h1 .hl { color: var(--accent); font-style: normal; }
   .lede {
     color: var(--ink-2);
     max-width: 36rem;
-    font-size: 1.125rem;
-    margin-bottom: 1.9rem;
+    font-size: 1.0625rem;
+    margin-top: 1.7rem;
+    margin-bottom: 1.1rem;
   }
-  .cta-row { display: flex; align-items: center; gap: 1.3rem; flex-wrap: wrap; }
+  .cta-row { display: flex; align-items: flex-start; gap: 1.3rem; flex-wrap: wrap; }
   .btn {
     display: inline-flex; align-items: center; gap: 0.6rem;
     font-family: "Chakra Petch", sans-serif;
@@ -202,9 +213,11 @@
   }
   .cta-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 23rem; line-height: 1.45; }
 
-  /* the product frame: a browser tab with the world in it */
+  /* the product frame: a browser tab with the world in it.
+     Capped width so the whole frame (tabs, URL, scene) clears the fold */
   .shot {
-    margin-top: clamp(2.5rem, 5vh, 3.25rem);
+    margin: 1.2rem auto 0;
+    max-width: 48rem;
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
     background: var(--panel);
@@ -267,6 +280,9 @@
     overflow: hidden;
   }
   .scene { display: block; width: 100%; height: auto; }
+  @media (max-height: 860px) {
+    .shot { max-width: 42rem; }
+  }
 
   /* honest fact row: the counter strip, folded into the hero */
   .facts {
@@ -364,8 +380,7 @@
     gap: 2rem;
   }
 
-  /* the one motion: the hero chunk assembles bottom-up inside the tab,
-     then the cursor glides in and clicks the lime block */
+  /* the one motion: the hero chunk assembles bottom-up inside the tab */
   .scene .v {
     opacity: 0;
     transform: translateY(26px);
@@ -375,25 +390,6 @@
     0% { opacity: 0; transform: translateY(26px); }
     40% { opacity: 1; }
     100% { opacity: 1; transform: translateY(0); }
-  }
-  .scene .cur {
-    opacity: 0;
-    animation: glide 2.2s cubic-bezier(0.45, 0.05, 0.35, 1) 1.25s forwards;
-  }
-  @keyframes glide {
-    0% { opacity: 0; transform: translate(560px, 210px); }
-    8% { opacity: 1; }
-    80% { transform: translate(318px, 322px); }
-    88% { transform: translate(322px, 327px); }
-    96%, 100% { opacity: 1; transform: translate(320px, 324px); }
-  }
-  .scene .cur-ripple {
-    opacity: 0;
-    animation: ripple 0.55s ease-out 3.55s forwards;
-  }
-  @keyframes ripple {
-    0% { r: 2; opacity: 0.7; }
-    100% { r: 18; opacity: 0; }
   }
 
   @media (max-width: 60rem) {
@@ -409,7 +405,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .scene .v { animation: none; opacity: 1; transform: none; }
-    .scene .cur, .scene .cur-ripple { animation: none; opacity: 0; }
   }
 </style>
 </head>
@@ -422,17 +417,9 @@
   </header>
 
   <section class="hero frame">
-    <h1>A Minecraft client for the <em class="hl">browser</em>.</h1>
-    <p class="lede">webcraft is an independent, open-source project that runs the game in your tab. Your machine does the computing. There is nothing to install.</p>
-    <div class="cta-row">
+    <div class="hero-band">
+      <h1>A Minecraft client for the <em class="hl">browser</em>.</h1>
       <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
-      <p class="cta-note">Opens /play/, where you sign in with your Microsoft account. Minecraft API approval is pending, so sign-in may show a waiting state.</p>
-    </div>
-    <div class="facts">
-      <span><span class="num">0</span><span class="label">installs</span></span>
-      <span><span class="num">1</span><span class="label">browser tab</span></span>
-      <span><span class="num">0</span><span class="label">game files</span></span>
-      <span><span class="num">1</span><span class="label">Microsoft account</span></span>
     </div>
 
     <div class="shot" aria-hidden="true">
@@ -553,8 +540,18 @@
 <g class="v" style="--d:0.95s"><path d="M320 390l26 13-26 13-26-13z" fill="#7d6647" stroke="#7d6647"/><path d="M294 403l26 13v34l-26-13z" fill="#5e4c34" stroke="#5e4c34"/><path d="M320 416l26-13v34l-26 13z" fill="#4a3b28" stroke="#4a3b28"/></g>
 <g class="v" style="--d:1.0s"><path d="M320 356l26 13-26 13-26-13z" fill="#57d96b" stroke="#57d96b"/><path d="M294 369l26 13v34l-26-13z" fill="#358f45" stroke="#358f45"/><path d="M320 382l26-13v34l-26 13z" fill="#2b7a37" stroke="#2b7a37"/></g>
 <g class="v" style="--d:1.35s"><path d="M320 322l26 13-26 13-26-13z" fill="#b8f04d" stroke="#b8f04d"/><path d="M294 335l26 13v34l-26-13z" fill="#8fbe3f" stroke="#8fbe3f"/><path d="M320 348l26-13v34l-26 13z" fill="#77a52f" stroke="#77a52f"/></g>
-  <circle class="cur-ripple" cx="320" cy="336" r="2" fill="none" stroke="#b8f04d" stroke-width="2"/>
   </svg>
+    </div>
+
+    <p class="lede">webcraft is an independent, open-source project that runs the game in your tab. Your machine does the computing. There is nothing to install.</p>
+    <div class="cta-row">
+      <p class="cta-note">Opens /play/, where you sign in with your Microsoft account. Minecraft API approval is pending, so sign-in may show a waiting state.</p>
+    </div>
+    <div class="facts">
+      <span><span class="num">0</span><span class="label">installs</span></span>
+      <span><span class="num">1</span><span class="label">browser tab</span></span>
+      <span><span class="num">0</span><span class="label">game files</span></span>
+      <span><span class="num">1</span><span class="label">Microsoft account</span></span>
     </div>
   </section>
 
