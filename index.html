@@ -11,12 +11,10 @@
   a 1440x900 viewport (stacked on mobile). UI chrome is rounded (10 to 12px,
   18px on the browser frame) while the block grid and every cube stay
   square, so the round containers read as interface and the square field
-  reads as world. Sections were cut to four: hero with an honest fact row,
-  one "how it works" strip that explains rendering, sign-in and shared
-  worlds in a single place, a status and closing panel that states where
-  the project stands and carries the second play button, and the legal
-  footer. The play button appears exactly twice: hero and close. Both go
-  to /play/, where sign-in happens. The
+  reads as world. Sections were cut to three: the split hero (heading,
+  play button, frame), one "how it works" strip that explains rendering,
+  sign-in and shared worlds in a single place, and the legal footer.
+  The single play button goes to /play/, where sign-in happens. The
   voxel cube module (26/13 iso, integer coordinates, stroke-in-own-fill
   seams, painter's order) lives in the hero scene from tools/gen_scenes.py.
   One motion only: the block-by-block assembly. Reduced motion: fully
@@ -116,7 +114,6 @@
     align-items: center;
     gap: 1.4rem;
     padding-block: 0.9rem;
-    border-bottom: 1px solid var(--line);
   }
   .wordmark {
     font-size: 1.05rem;
@@ -130,20 +127,6 @@
     background: var(--accent);
     margin-right: 0.6rem;
   }
-  .top-link {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    font-family: "Chakra Petch", sans-serif;
-    font-weight: 700; font-size: 0.78rem;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--ink-2);
-    text-decoration: none;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-s);
-    padding: 0.55rem 0.9rem;
-  }
-  .top-link:hover { color: var(--ink); border-color: var(--accent); }
-  .top-link:active { color: var(--accent); }
-  .top-link .dot { width: 0.55rem; height: 0.5rem; background: var(--accent); flex: none; }
   .badge {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-family: "Chakra Petch", sans-serif;
@@ -179,14 +162,6 @@
   }
   .hero h1 .hl { color: var(--accent); font-style: normal; }
   .hero-copy .btn { padding: 1.4rem 2.5rem; font-size: 0.95rem; }
-  .lede {
-    color: var(--ink-2);
-    max-width: 36rem;
-    font-size: 1.0625rem;
-    margin-top: 1.7rem;
-    margin-bottom: 1.1rem;
-  }
-  .cta-row { display: flex; align-items: flex-start; gap: 1.3rem; flex-wrap: wrap; }
   .btn {
     display: inline-flex; align-items: center; gap: 0.6rem;
     font-family: "Chakra Petch", sans-serif;
@@ -206,17 +181,15 @@
   .btn .dot { width: 0.6rem; height: 0.55rem; background: var(--accent-ink); flex: none; }
 
   /* the one CTA signature: a filled play triangle; it nudges right on hover */
-  .btn .dot, .top-link .dot {
+  .btn .dot {
     clip-path: polygon(0 0, 100% 50%, 0 100%);
     transition: transform 0.18s ease-out;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .btn:hover .dot, .btn:focus-visible .dot,
-    .top-link:hover .dot, .top-link:focus-visible .dot {
+    .btn:hover .dot, .btn:focus-visible .dot {
       transform: translateX(2px);
     }
   }
-  .cta-note { color: var(--ink-2); font-size: 0.9375rem; max-width: 23rem; line-height: 1.45; }
 
   /* the product frame: a browser tab with the world in it.
      Fills the right half of the split hero */
@@ -264,10 +237,13 @@
   }
   .chrome .dots { display: flex; gap: 0.45rem; }
   .chrome .dots i {
-    width: 0.55rem; height: 0.55rem;
+    width: 0.625rem; height: 0.625rem;
+    border-radius: 50%;
     background: var(--line);
   }
-  .chrome .dots i:first-child { background: #2c4a35; }
+  .chrome .dots i:nth-child(1) { background: #ff5f57; }
+  .chrome .dots i:nth-child(2) { background: #febc2e; }
+  .chrome .dots i:nth-child(3) { background: #28c840; }
   .url {
     flex: 1;
     max-width: 30rem;
@@ -284,38 +260,6 @@
     overflow: hidden;
   }
   .scene { display: block; width: 100%; height: auto; }
-
-  /* honest fact row: the counter strip, folded into the hero */
-  .facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem 2.4rem;
-    border-top: 1px solid var(--line);
-    padding-top: 1.3rem;
-    margin-top: 2.2rem;
-  }
-  .facts .num {
-    font-family: "Chakra Petch", sans-serif;
-    font-weight: 700;
-    font-size: 1.25rem;
-    color: var(--ink);
-    margin-right: 0.45rem;
-  }
-  .facts .label {
-    font-family: "Chakra Petch", sans-serif;
-    font-weight: 600; font-size: 0.72rem;
-    letter-spacing: 0.09em; text-transform: uppercase;
-    color: var(--ink-2);
-  }
-
-  /* feature sections */
-  .feat { padding-block: clamp(4rem, 8vh, 6rem); }
-  .feat h2, .ribbon h2 {
-    font-size: clamp(1.9rem, 3.2vw, 2.7rem);
-    line-height: 1.1;
-    margin-bottom: 1rem;
-  }
-  .feat .body { color: var(--ink-2); max-width: 34rem; font-size: 1.0625rem; }
 
   /* the one explanation strip: how it works, three ruled columns */
   .how { padding-block: clamp(4rem, 8vh, 6rem); }
@@ -335,39 +279,6 @@
   }
   .how h3 { font-size: 1.35rem; margin-bottom: 0.45rem; }
   .how p { color: var(--ink-2); font-size: 0.9375rem; }
-
-  /* status and closing, one panel: where the project stands */
-  .close {
-    border-top: 1px solid var(--line);
-    padding-block: clamp(4.5rem, 10vh, 7rem);
-  }
-  .close-panel {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--panel);
-    padding: clamp(2rem, 4vw, 3rem);
-  }
-  .close-panel h2 {
-    font-size: clamp(2rem, 3.8vw, 2.9rem);
-    line-height: 1.05;
-    margin-bottom: 1.4rem;
-  }
-  .close-panel ul { list-style: none; padding: 0; margin-bottom: 2rem; }
-  .close-panel li {
-    color: var(--ink);
-    padding-left: 1.6rem;
-    position: relative;
-    margin-bottom: 0.8rem;
-    max-width: 44rem;
-  }
-  .close-panel li:last-child { margin-bottom: 0; }
-  .close-panel li::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 0.55em;
-    width: 0.6rem; height: 0.6rem;
-    background: var(--accent-2);
-  }
 
   /* footer */
   footer {
@@ -545,17 +456,6 @@
   </svg>
       </div>
     </div>
-
-    <p class="lede">webcraft is an independent, open-source project that runs the game in your tab. Your machine does the computing. There is nothing to install.</p>
-    <div class="cta-row">
-      <p class="cta-note">Opens /play/, where you sign in with your Microsoft account. Minecraft API approval is pending, so sign-in may show a waiting state.</p>
-    </div>
-    <div class="facts">
-      <span><span class="num">0</span><span class="label">installs</span></span>
-      <span><span class="num">1</span><span class="label">browser tab</span></span>
-      <span><span class="num">0</span><span class="label">game files</span></span>
-      <span><span class="num">1</span><span class="label">Microsoft account</span></span>
-    </div>
   </section>
 
   <section class="how frame">
@@ -576,18 +476,6 @@
         <h3>You play the same world together</h3>
         <p>Worlds can be shared. Invite a friend and they join from their own browser, on their own machine.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="close frame">
-    <div class="close-panel">
-      <h2>Try it in your browser.</h2>
-      <ul>
-        <li>The client is playable in testing.</li>
-        <li>Minecraft API approval is pending, so sign-in may show a waiting state.</li>
-        <li>The site serves the client only. No game files.</li>
-      </ul>
-      <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
     </div>
   </section>
 
