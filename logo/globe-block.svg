@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — a half-globe rising from the block</title>
+  <!-- Round nine, draft (d): a grass dome — the globe's top half, r=80 centred (128,128),
+       flat chord at the equator — rising from a dirt block: rounded square 144x144 at
+       (56,112)-(200,208), r=32. The dome overhangs the block by 24 each side at its base and
+       carries the address bar as a carved slot 104x24 (13u x 3u) at (76,92)-(180,116), r=12,
+       with a cursor dot d=12 (r=6) centred (90,104) left green in the slot. The block is
+       drawn first; the dome lies over it. Envelope 160x160 at (48,48), margins 48 (6u). -->
+  <path fill="#7d6647" d="M88 112 H168 A32 32 0 0 1 200 144 V176 A32 32 0 0 1 168 208 H88 A32 32 0 0 1 56 176 V144 A32 32 0 0 1 88 112 Z"/>
+  <path fill="#57d96b" fill-rule="evenodd" d="M48 128 A80 80 0 0 1 208 128 Z M88 92 H168 A12 12 0 0 1 180 104 A12 12 0 0 1 168 116 H88 A12 12 0 0 1 76 104 A12 12 0 0 1 88 92 Z M90 98 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 Z"/>
+</svg>

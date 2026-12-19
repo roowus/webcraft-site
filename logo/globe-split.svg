@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the wireframe globe, grass over dirt</title>
+  <!-- Round nine, draft (a): the classic web icon made Minecraft. A wireframe globe — ring
+       plus meridian — split at the equator: grass green #57d96b above, dirt #7d6647 below.
+       Ring: annulus r=80/56 (stroke 24) centred (128,128), so the envelope stays the house
+       160x160 at (48,48), margins 48 (6u). Meridian: an ellipse annulus rx=28/ry=80 outer,
+       16 thick, meeting the ring at the poles, split the same way. The equator is the colour
+       change itself. -->
+  <path fill="#57d96b" d="M48 128 A80 80 0 0 1 208 128 H184 A56 56 0 0 0 72 128 Z M100 128 A28 80 0 0 1 156 128 H140 A12 64 0 0 0 116 128 Z"/>
+  <path fill="#7d6647" d="M48 128 A80 80 0 0 0 208 128 H184 A56 56 0 0 1 72 128 Z M100 128 A28 80 0 0 0 156 128 H140 A12 64 0 0 1 116 128 Z"/>
+</svg>

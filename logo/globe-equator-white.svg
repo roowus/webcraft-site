@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the globe with the address bar as its equator (one colour)</title>
+  <!-- One-colour partner of globe-equator.svg: identical geometry, one white fill. The bar
+       merges with the ring into one mass; the cursor hole carries the read. -->
+  <path fill="#ffffff" d="M48 128 A80 80 0 0 1 208 128 H184 A56 56 0 0 0 72 128 Z"/>
+  <path fill="#ffffff" d="M48 128 A80 80 0 0 0 208 128 H184 A56 56 0 0 1 72 128 Z"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M88 116 H168 A12 12 0 0 1 180 128 A12 12 0 0 1 168 140 H88 A12 12 0 0 1 76 128 A12 12 0 0 1 88 116 Z M90 122 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 Z"/>
+</svg>

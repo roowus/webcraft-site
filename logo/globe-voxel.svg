@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the globe built from voxels</title>
+  <!-- Round nine, draft (b): the wireframe globe drawn from pixel segments, no smooth arcs.
+       The ring is a 28-cell pixel circle on the 16-unit lattice (10x10 cells spanning the
+       160 envelope, centre (128,128) on a cell corner, every ring cell 4..5 cells from
+       centre) — grass cells above the equator, dirt below, split at the cell boundary
+       y=128. Inside: a blocky meridian (16 wide, pole to pole, x 120..136) and two blocky
+       parallels (x 88..168, 16 tall, at y 80..96 and 160..176). Envelope 160x160 at (48,48),
+       margins 48 (6u). -->
+  <path fill="#57d96b" d="M48 96h16v16h-16Z M48 112h16v16h-16Z M64 64h16v16h-16Z M64 80h16v16h-16Z M80 64h16v16h-16Z M96 48h16v16h-16Z M112 48h16v16h-16Z M128 48h16v16h-16Z M144 48h16v16h-16Z M160 64h16v16h-16Z M176 64h16v16h-16Z M176 80h16v16h-16Z M192 96h16v16h-16Z M192 112h16v16h-16Z M88 80h80v16h-16Z M120 48h16v80h-16Z"/>
+  <path fill="#7d6647" d="M48 128h16v16h-16Z M48 144h16v16h-16Z M64 160h16v16h-16Z M64 176h16v16h-16Z M80 176h16v16h-16Z M96 192h16v16h-16Z M112 192h16v16h-16Z M128 192h16v16h-16Z M144 192h16v16h-16Z M160 176h16v16h-16Z M176 160h16v16h-16Z M176 176h16v16h-16Z M192 128h16v16h-16Z M192 144h16v16h-16Z M88 160h80v16h-16Z M120 128h16v80h-16Z"/>
+</svg>

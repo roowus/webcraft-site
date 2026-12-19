@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the globe built from voxels (one colour)</title>
+  <!-- One-colour partner of globe-voxel.svg: identical geometry, one white fill. -->
+  <path fill="#ffffff" d="M48 96h16v16h-16Z M48 112h16v16h-16Z M64 64h16v16h-16Z M64 80h16v16h-16Z M80 64h16v16h-16Z M96 48h16v16h-16Z M112 48h16v16h-16Z M128 48h16v16h-16Z M144 48h16v16h-16Z M160 64h16v16h-16Z M176 64h16v16h-16Z M176 80h16v16h-16Z M192 96h16v16h-16Z M192 112h16v16h-16Z M88 80h80v16h-16Z M120 48h16v80h-16Z"/>
+  <path fill="#ffffff" d="M48 128h16v16h-16Z M48 144h16v16h-16Z M64 160h16v16h-16Z M64 176h16v16h-16Z M80 176h16v16h-16Z M96 192h16v16h-16Z M112 192h16v16h-16Z M128 192h16v16h-16Z M144 192h16v16h-16Z M160 176h16v16h-16Z M176 160h16v16h-16Z M176 176h16v16h-16Z M192 128h16v16h-16Z M192 144h16v16h-16Z M88 160h80v16h-16Z M120 128h16v80h-16Z"/>
+</svg>
