@@ -30,8 +30,9 @@ committed DNA. Persuade mode.
    and the play button. The primary action says PLAY, not Sign in,
    because sign-in happens on /play/ after the click. It appears exactly
    twice: hero and this panel, nowhere else.
-5. Footer: three compact legal columns (unaffiliated; open source +
-   no game files; trademark line).
+5. Footer: three compact legal columns (unaffiliated + open source;
+   trademark + no game files; Horizon license as the smallest line), set
+   well clear of the how strip above it.
 
 ## Radius tokens (revision six change)
 - --radius-s: 10px (badges, top link, URL pill)
