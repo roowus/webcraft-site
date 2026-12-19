@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — grass lip overhanging a dirt window</title>
+  <!-- Round eight, variant (d): grass overhang over a dirt window. The window is a dirt block
+       #7d6647 — rounded rect 144x144 at (56,64)-(200,208), r=32 — and a thin grass lip
+       #57d96b overhangs its top edge: rounded band 160x32 at (48,48)-(208,80), r=16, drawn
+       after the window so it lies over it, 8 (1u) proud of the window each side and 16 (2u)
+       above its top. The URL bar is carved out of the lip: slot 80x16 (10u x 2u) at
+       (88,56)-(168,72), r=8, 8 (1u) of lip above and below. Envelope 160x160 at (48,48),
+       margins 48 (6u). -->
+  <path fill="#7d6647" d="M88 64 H168 A32 32 0 0 1 200 96 V176 A32 32 0 0 1 168 208 H88 A32 32 0 0 1 56 176 V96 A32 32 0 0 1 88 64 Z"/>
+  <path fill="#57d96b" fill-rule="evenodd" d="M64 48 H192 A16 16 0 0 1 208 64 A16 16 0 0 1 192 80 H64 A16 16 0 0 1 48 64 A16 16 0 0 1 64 48 Z M96 56 H160 A8 8 0 0 1 168 64 A8 8 0 0 1 160 72 H96 A8 8 0 0 1 88 64 A8 8 0 0 1 96 56 Z"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the block as chrome: grass title band, dirt body</title>
+  <!-- Round eight, variant (b): block as chrome. The window keeps its structure — the round
+       five ring (outer 160x160 at (48,48), r=40, stroke 24, inner r=16) — but the interface
+       inside is coloured like the block: a grass-green title band 72..112 (5u tall, wall to
+       wall) over a dirt body #7d6647 filling the screen. The URL bar is carved out of the band
+       as a negative slot 80x16 (10u x 2u) at (88,84)-(168,100), r=8 — 12 (1.5u) of band above
+       and below, 16 (2u) either side. The band and the ring's lime are close greens by intent:
+       the block colours have taken over the chrome. Same envelope, margins 48 (6u). -->
+  <path fill="#4cd464" fill-rule="evenodd" d="M88 48 H168 A40 40 0 0 1 208 88 V168 A40 40 0 0 1 168 208 H88 A40 40 0 0 1 48 168 V88 A40 40 0 0 1 88 48 Z M88 72 H168 A16 16 0 0 1 184 88 V168 A16 16 0 0 1 168 184 H88 A16 16 0 0 1 72 168 V88 A16 16 0 0 1 88 72 Z"/>
+  <path fill="#57d96b" fill-rule="evenodd" d="M72 72 H184 V112 H72 Z M96 84 H160 A8 8 0 0 1 168 92 A8 8 0 0 1 160 100 H96 A8 8 0 0 1 88 92 A8 8 0 0 1 96 84 Z"/>
+  <path fill="#7d6647" d="M72 112 H184 V184 H72 Z"/>
+</svg>

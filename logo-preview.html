@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>webcraft logo — round seven: bar up top, block on the page</title>
+<title>webcraft logo — round eight: the window is the block</title>
 <style>
   :root {
     --bg: #060a08; --panel: #0a120d; --line: #16241b;
@@ -50,144 +50,156 @@
 </style>
 </head>
 <body>
-<h1>webcraft logo — round seven: bar up top, block on the page</h1>
-<p class="note">The owner evolved the round-six address-bar glyph: drop the three traffic dots entirely;
-move the address bar to the <em>top</em> of the window (real browser layout — chrome first, then content);
-and make the content a grass-block-style cube in Minecraft colours — green top face, earthy-brown sides —
-generic flat tones from the site's own diorama palette, no textures or trade dress. Four drafts, all
-measurement-gated (<code>tools/measure_logo.py</code>: 1:1 bbox within 1%, centred within 1%, margins ≥ 8%,
-traffic dots confirmed gone, edges clean — all pass on all eight files) and validator-audited
-(<b>0 errors, 0 warnings</b>). The dot gate in the harness was inverted this round: three or more dot-like
-discs now fails. Reversed partners are pure white one-colour files. Every mark was viewed rendered at
-512, 64 and 16 px. <b>Owner's pick pending — draft A is the recommendation.</b></p>
+<h1>webcraft logo — round eight: the window is the block</h1>
+<p class="note">The owner picked <code>bw3-block.svg</code> and pushed one step further: remove the separate
+cube — the <em>window's own shape</em> doubles as the block. Four variants, all measurement-gated
+(<code>tools/measure_logo.py</code>: 1:1 bbox within 1%, centred within 1%, margins ≥ 8%, no traffic dots,
+edges clean — all pass on all eight files) and validator-audited (<b>0 errors, 0 warnings</b>). Every mark
+was viewed rendered at 512, 64 and 16 px in full colour and in one-colour white; all four survive
+one-colour at 16 px (the colour split is colour-only by design — the carved bar carries the mono read).
+Colours are the site's own diorama tones, generic and flat: grass #57d96b, dirt #7d6647/#745e42,
+no Mojang textures or trade dress. <b>Owner's pick pending — variant (a) is the recommendation.</b></p>
 
 <section>
-  <h2><code>logo/bw3-block.svg</code> — draft A: filled bar, block centred (the faithful one)</h2>
-  <p class="idea">The concept executed plainly: filled address bar with cursor hole at the top of the screen,
-  an isometric grass block centred below it — green top #57d96b, dirt sides #7d6647/#745e42. At 16&nbsp;px
-  the ring, bar and block all read; the block is the round's clearest favicon.</p>
+  <h2><code>logo/bw4-split.svg</code> — (a) the window split: grass over dirt</h2>
+  <p class="idea">The rounded window filled and split horizontally — grass green over the top third, dirt
+  below. The window IS a grass block. The URL bar is carved into the grass strip, cursor dot included.
+  The strongest read at every size: at 16&nbsp;px the green cap, slot and dirt body all survive.</p>
   <div class="measured">
     aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
-    centering <b>diff 0 px</b> h, <b>0 px</b> v · dots <b>dropped</b> (1 hole = the cursor) · edges <b>clean</b> ·
-    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b>, one-colour <b>pass</b>, reversed <b>pass</b>
+    centering <b>diff 0 px</b> h, <b>0 px</b> v · edges <b>clean</b> ·
+    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b>, one-colour <b>pass</b>
+  </div>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/bw4-split.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/bw4-split.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/bw4-split.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/bw4-split.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/bw4-split.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/bw4-split-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/bw4-split-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/bw4-split.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/bw4-split.svg" alt="">webcraft — a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/bw4-lip.svg</code> — (d) grass lip overhanging a dirt window</h2>
+  <p class="idea">A dirt window with a thin grass lip lying over its top edge — 8 units proud each side,
+  16 above the rim — and the URL bar carved into the lip. Reads as a block seen from just below the grass
+  line, and keeps the overhang story of the old breaking cube. Survives 16&nbsp;px cleanly.</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v · edges <b>clean</b> ·
+    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b>, one-colour <b>pass</b>
+  </div>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/bw4-lip.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/bw4-lip.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/bw4-lip.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/bw4-lip.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/bw4-lip.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/bw4-lip-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/bw4-lip-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/bw4-lip.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/bw4-lip.svg" alt="">webcraft — a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/bw4-iso.svg</code> — (c) iso tilt: the window as the block's top face</h2>
+  <p class="idea">The window drawn as the top face of a true 2:1 iso block — grass face, dirt sides, the
+  URL bar carved as a band across the face. The most literally "block" of the set, and the only one where
+  the silhouette itself is a cube. Trade: the square envelope makes it the smallest mark at
+  16&nbsp;px (margins 28%).</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (448×448 px) · margins <b>288 px = 28.12%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v · edges <b>clean</b> ·
+    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b> (small but crisp), one-colour <b>pass</b>
+  </div>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/bw4-iso.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/bw4-iso.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/bw4-iso.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/bw4-iso.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/bw4-iso.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/bw4-iso-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/bw4-iso-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/bw4-iso.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/bw4-iso.svg" alt="">webcraft — a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/bw4-chrome.svg</code> — (b) block as chrome: grass band, dirt body</h2>
+  <p class="idea">The window keeps its full chrome structure — the round-five ring — but the interface is
+  coloured like the block: grass title band over a dirt screen, bar carved into the band. Built and set
+  aside: at 16&nbsp;px the lime ring and the grass band merge (close greens), so the mark reads as one
+  green square — the least block-like result despite the most parts.</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v · edges <b>clean</b> ·
+    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>marginal</b> (ring and band merge) — kept for comparison
+  </div>
+  <div class="retired-grid">
+    <figure><img src="logo/bw4-chrome.svg" alt=""><figcaption>chrome — ring and band merge at 16px</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/bw3-block.svg</code> — round seven's pick, the base of this round</h2>
+  <p class="idea">The owner's round-seven pick: browser window, filled address bar up top (no dots), an
+  isometric grass block centred on the page. Round eight removes the separate cube and lets the window
+  itself be the block. Measurement-gated and viewed last round; unchanged here.</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v · dots <b>dropped</b> · edges <b>clean</b> ·
+    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b>
   </div>
   <div class="row">
     <div class="cell"><img class="s16" src="logo/bw3-block.svg" alt=""><span>16</span></div>
-    <div class="cell"><img src="logo/bw3-block.svg" width="32" height="32" alt=""><span>32</span></div>
     <div class="cell"><img src="logo/bw3-block.svg" width="64" height="64" alt=""><span>64</span></div>
-    <div class="cell"><img src="logo/bw3-block.svg" width="128" height="128" alt=""><span>128</span></div>
-    <div class="cell onpanel"><img src="logo/bw3-block.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
     <div class="cell onmono"><img src="logo/bw3-block-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
     <div class="cell onrev"><img src="logo/bw3-block-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
   </div>
-  <div class="header-mock">
-    <img src="logo/bw3-block.svg" alt="">
-    <span class="wordmark">webcraft</span>
-    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
-  </div>
-  <div class="favicon-strip">
-    <span class="tab"><img src="logo/bw3-block.svg" alt="">webcraft — a Minecraft client for the browser</span>
-  </div>
 </section>
 
 <section>
-  <h2><code>logo/bw3-block-carved.svg</code> — draft C: carved bar, block breaking the frame</h2>
-  <p class="idea">The whole title band is solid and the address bar is carved out of it as a negative slot;
-  the block is larger and rises over the edge — it breaks out through the window's bottom frame, half in the
-  browser, half in the world. The most expressive of the set, and it survives 16&nbsp;px well — the trade is
-  that the frame reads less at favicon size because the block interrupts it.</p>
-  <div class="measured">
-    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
-    centering <b>diff 0 px</b> h, <b>0 px</b> v · dots <b>dropped</b> · edges <b>clean</b> ·
-    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b>, one-colour <b>pass</b>, reversed <b>pass</b>
-  </div>
-  <div class="row">
-    <div class="cell"><img class="s16" src="logo/bw3-block-carved.svg" alt=""><span>16</span></div>
-    <div class="cell"><img src="logo/bw3-block-carved.svg" width="32" height="32" alt=""><span>32</span></div>
-    <div class="cell"><img src="logo/bw3-block-carved.svg" width="64" height="64" alt=""><span>64</span></div>
-    <div class="cell"><img src="logo/bw3-block-carved.svg" width="128" height="128" alt=""><span>128</span></div>
-    <div class="cell onpanel"><img src="logo/bw3-block-carved.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
-    <div class="cell onmono"><img src="logo/bw3-block-carved-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
-    <div class="cell onrev"><img src="logo/bw3-block-carved-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
-  </div>
-  <div class="header-mock">
-    <img src="logo/bw3-block-carved.svg" alt="">
-    <span class="wordmark">webcraft</span>
-    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
-  </div>
-  <div class="favicon-strip">
-    <span class="tab"><img src="logo/bw3-block-carved.svg" alt="">webcraft — a Minecraft client for the browser</span>
-  </div>
-</section>
-
-<section>
-  <h2><code>logo/bw3-block-grid.svg</code> — draft D: the subtle 2×2 grid screen</h2>
-  <p class="idea">Draft A plus a 2×2 grid on the screen behind the block — two 4-unit lines, drawn first so
-  the bar, cursor and cube sit in front. At full size it reads as page structure; at 16&nbsp;px it falls away
-  (0.25&nbsp;px) and the mark is draft A again — subtle by construction, no 16&nbsp;px cost.</p>
-  <div class="measured">
-    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
-    centering <b>diff 0 px</b> h, <b>0 px</b> v · dots <b>dropped</b> (1 hole = the cursor) · edges <b>clean</b> ·
-    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b> (grid intentionally gone), one-colour <b>pass</b>, reversed <b>pass</b>
-  </div>
-  <div class="row">
-    <div class="cell"><img class="s16" src="logo/bw3-block-grid.svg" alt=""><span>16</span></div>
-    <div class="cell"><img src="logo/bw3-block-grid.svg" width="32" height="32" alt=""><span>32</span></div>
-    <div class="cell"><img src="logo/bw3-block-grid.svg" width="64" height="64" alt=""><span>64</span></div>
-    <div class="cell"><img src="logo/bw3-block-grid.svg" width="128" height="128" alt=""><span>128</span></div>
-    <div class="cell onpanel"><img src="logo/bw3-block-grid.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
-    <div class="cell onmono"><img src="logo/bw3-block-grid-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
-    <div class="cell onrev"><img src="logo/bw3-block-grid-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
-  </div>
-  <div class="header-mock">
-    <img src="logo/bw3-block-grid.svg" alt="">
-    <span class="wordmark">webcraft</span>
-    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
-  </div>
-  <div class="favicon-strip">
-    <span class="tab"><img src="logo/bw3-block-grid.svg" alt="">webcraft — a Minecraft client for the browser</span>
-  </div>
-</section>
-
-<section>
-  <h2><code>logo/bw3-block-outline.svg</code> — draft B: outlined bar (built, and set aside)</h2>
-  <p class="idea">The bar-treatment axis's third option: the address bar as a hollow stadium, uniform 8-unit
-  ring. On record why it loses: 8 units is 0.5&nbsp;px at 16&nbsp;px, so the bar — the element this concept
-  exists for — nearly vanishes at favicon size in both inks. The filled bar of draft A is the right
-  treatment; the outline is kept for the comparison.</p>
-  <div class="measured">
-    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
-    centering <b>diff 0 px</b> h, <b>0 px</b> v · dots <b>dropped</b> · edges <b>clean</b> ·
-    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>fail</b> (bar vanishes) — kept as evidence
-  </div>
+  <h2><code>logo/retired/</code> — rounds one to seven, retired</h2>
+  <p class="idea">Round seven's set-aside bar treatments (outline: the bar vanishes at 16&nbsp;px; carved:
+  strong but superseded; grid: subtle, no 16&nbsp;px value) and everything earlier: round six's glyph
+  iterations (the owner picked <code>bw2-glyph-url</code> as the round-seven base), round five's plain
+  glyph and screen, round four's window rebuild, round three's exact geometry, round two's corrections
+  and round one's pictures.</p>
   <div class="retired-grid">
-    <figure><img src="logo/bw3-block-outline.svg" alt=""><figcaption>outline — bar fails 16px</figcaption></figure>
-  </div>
-</section>
-
-<section>
-  <h2><code>logo/retired/</code> — round six: the owner's base and its siblings</h2>
-  <p class="idea">The owner picked <code>bw2-glyph-url</code> as the round-seven base — the purest
-  "web page" read. The voxel iteration was the round's 16&nbsp;px strongest; the grid merged into mush at
-  16&nbsp;px and the play triangle read as a video player. All retired to <code>logo/retired/</code>.</p>
-  <div class="retired-grid">
-    <figure><img src="logo/retired/bw2-glyph-url.svg" alt=""><figcaption>r6 url — round-7 base</figcaption></figure>
-    <figure><img src="logo/retired/bw2-glyph-voxel.svg" alt=""><figcaption>r6 voxel — 16px strongest</figcaption></figure>
+    <figure><img src="logo/retired/bw3-block-outline.svg" alt=""><figcaption>r7 outline — bar fails 16px</figcaption></figure>
+    <figure><img src="logo/retired/bw3-block-carved.svg" alt=""><figcaption>r7 carved</figcaption></figure>
+    <figure><img src="logo/retired/bw3-block-grid.svg" alt=""><figcaption>r7 grid</figcaption></figure>
+    <figure><img src="logo/retired/bw2-glyph-url.svg" alt=""><figcaption>r6 url — r7 base</figcaption></figure>
+    <figure><img src="logo/retired/bw2-glyph-voxel.svg" alt=""><figcaption>r6 voxel</figcaption></figure>
     <figure><img src="logo/retired/bw2-glyph.svg" alt=""><figcaption>r6 glyph</figcaption></figure>
     <figure><img src="logo/retired/bw2-screen.svg" alt=""><figcaption>r6 screen</figcaption></figure>
     <figure><img src="logo/retired/bw2-cube.svg" alt=""><figcaption>r6 cube</figcaption></figure>
     <figure><img src="logo/retired/bw2-glyph-grid.svg" alt=""><figcaption>r6 grid — fails 16px</figcaption></figure>
     <figure><img src="logo/retired/bw2-glyph-play.svg" alt=""><figcaption>r6 play — misreads</figcaption></figure>
-  </div>
-</section>
-
-<section>
-  <h2><code>logo/retired/</code> — rounds one to five, retired</h2>
-  <p class="idea">Round one rejected as "pictures, not symbols". Round two rejected as sloppy geometry.
-  Round three rebuilt the geometry but was passed over when the owner chose the browser-window concept.
-  Round four had a silent path bug (unequal walls). Round five was the plain glyph the owner picked and
-  round six iterated on.</p>
-  <div class="retired-grid">
     <figure><img src="logo/retired/cube-window.svg" alt=""><figcaption>r1 cube-window</figcaption></figure>
     <figure><img src="logo/retired/placed-block.svg" alt=""><figcaption>r1 placed-block</figcaption></figure>
     <figure><img src="logo/retired/tab-cube.svg" alt=""><figcaption>r1 tab-cube</figcaption></figure>

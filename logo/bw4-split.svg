@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the window is the block: grass over dirt, address bar in the grass</title>
+  <!-- Round eight, variant (a): the owner picked bw3-block and asked for the separate cube to
+       go — the window's own shape doubles as the block. Here the rounded window is filled and
+       split horizontally: grass green #57d96b over the top ~1/3 (48..104 of the 160 envelope),
+       earthy dirt #7d6647 below. The URL bar sits inside the grass strip: carved slot 96x24
+       (12u x 3u) at (80,64)-(176,88), r=8, with the cursor as a green dot d=12 (r=6) centred
+       (94,76) — 8 (1u) of grass above and below the slot, 32 (4u) either side, 16 (2u) of
+       grass under the strip's bottom edge. No ring: the block IS the window. Same envelope as
+       rounds five to seven: 160x160 at (48,48), rounded corners r=40, margins 48 (6u). -->
+  <path fill="#57d96b" fill-rule="evenodd" d="M88 48 H168 A40 40 0 0 1 208 88 V104 H48 V88 A40 40 0 0 1 88 48 Z M88 64 H168 A8 8 0 0 1 176 72 V80 A8 8 0 0 1 168 88 H88 A8 8 0 0 1 80 80 V72 A8 8 0 0 1 88 64 Z M94 70 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 Z"/>
+  <path fill="#7d6647" d="M48 104 H208 V168 A40 40 0 0 1 168 208 H88 A40 40 0 0 1 48 168 Z"/>
+</svg>

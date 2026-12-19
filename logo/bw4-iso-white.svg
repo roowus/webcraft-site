@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the window as the block's top face, iso tilt (one colour)</title>
+  <!-- One-colour partner of bw4-iso.svg: identical geometry, one white fill. The faces merge
+       into the hexagonal block silhouette; the carved bar band stays as negative. -->
+  <path fill="#ffffff" fill-rule="evenodd" d="M128 72 L184 100 L128 128 L72 100 Z M114 80 H142 L152 86 H104 Z"/>
+  <path fill="#ffffff" d="M72 100 L128 128 L128 184 L72 156 Z"/>
+  <path fill="#ffffff" d="M128 128 L184 100 L184 156 L128 184 Z"/>
+</svg>

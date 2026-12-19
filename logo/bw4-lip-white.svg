@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — grass lip overhanging a dirt window (one colour)</title>
+  <!-- One-colour partner of bw4-lip.svg: identical geometry, one white fill. Lip and window
+       merge into one rounded mass; the carved slot carries the read. -->
+  <path fill="#ffffff" d="M88 64 H168 A32 32 0 0 1 200 96 V176 A32 32 0 0 1 168 208 H88 A32 32 0 0 1 56 176 V96 A32 32 0 0 1 88 64 Z"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M64 48 H192 A16 16 0 0 1 208 64 A16 16 0 0 1 192 80 H64 A16 16 0 0 1 48 64 A16 16 0 0 1 64 48 Z M96 56 H160 A8 8 0 0 1 168 64 A8 8 0 0 1 160 72 H96 A8 8 0 0 1 88 64 A8 8 0 0 1 96 56 Z"/>
+</svg>

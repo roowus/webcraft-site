@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the window is the block (one colour)</title>
+  <!-- One-colour partner of bw4-split.svg: identical geometry, one white fill. The green/dirt
+       split is colour-only and falls away; the silhouette plus the carved bar slot and cursor
+       dot carry the read. -->
+  <path fill="#ffffff" fill-rule="evenodd" d="M88 48 H168 A40 40 0 0 1 208 88 V104 H48 V88 A40 40 0 0 1 88 48 Z M88 64 H168 A8 8 0 0 1 176 72 V80 A8 8 0 0 1 168 88 H88 A8 8 0 0 1 80 80 V72 A8 8 0 0 1 88 64 Z M94 70 a6 6 0 1 0 0 12 a6 6 0 1 0 0 -12 Z"/>
+  <path fill="#ffffff" d="M48 104 H208 V168 A40 40 0 0 1 168 208 H88 A40 40 0 0 1 48 168 Z"/>
+</svg>

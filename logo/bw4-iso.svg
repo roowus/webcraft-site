@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the window as the block's top face, iso tilt</title>
+  <!-- Round eight, variant (c): isometric tilt. The window is drawn as the block's TOP face in
+       the site's 2:1 iso: a true 112x112 cube silhouette (top rhombus half-width 56, half-height
+       28, depth 56 — a square envelope 72..184 both axes, margins 72 = 28% of canvas). The top
+       face is the window: grass green #57d96b, and the address bar is carved into it as a
+       negative band across the face — a floating slot from (114,80)-(142,80) down to
+       (104,86)-(152,86), inset clear of the face's edges so it reads as carved, not cut.
+       The sides are dirt: #7d6647 light, #745e42 dark. Cube edges stay square (design law);
+       only interface rounds, and there is no interface chrome left here — the face is all
+       window. -->
+  <path fill="#57d96b" fill-rule="evenodd" d="M128 72 L184 100 L128 128 L72 100 Z M114 80 H142 L152 86 H104 Z"/>
+  <path fill="#7d6647" d="M72 100 L128 128 L128 184 L72 156 Z"/>
+  <path fill="#745e42" d="M128 128 L184 100 L184 156 L128 184 Z"/>
+</svg>
