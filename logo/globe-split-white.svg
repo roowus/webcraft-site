@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
   <title id="t">webcraft — the wireframe globe (one colour)</title>
-  <!-- One-colour partner of globe-split.svg: identical geometry, one white fill. The equator
-       split is colour-only; ring plus meridian carry the globe read. -->
-  <path fill="#ffffff" d="M48 128 A80 80 0 0 1 208 128 H184 A56 56 0 0 0 72 128 Z M100 128 A28 80 0 0 1 156 128 H140 A12 64 0 0 0 116 128 Z"/>
-  <path fill="#ffffff" d="M48 128 A80 80 0 0 0 208 128 H184 A56 56 0 0 1 72 128 Z M100 128 A28 80 0 0 0 156 128 H140 A12 64 0 0 1 116 128 Z"/>
+  <!-- One-colour partner of globe-split.svg: identical geometry, one white fill. Ring, meridian
+       and the equator latitude bar carry the globe read; the colour split is colour-only. -->
+  <path fill="#ffffff" d="M48 128 A80 80 0 0 1 208 128 H184 A56 56 0 0 0 72 128 Z M48 128 A80 80 0 0 0 208 128 H184 A56 56 0 0 1 72 128 Z"/>
+  <path fill="#ffffff" d="M100 128 A28 80 0 0 0 156 128 H140 A12 64 0 0 1 116 128 Z M100 128 A28 80 0 0 1 156 128 H140 A12 64 0 0 0 116 128 Z"/>
+  <path fill="#ffffff" d="M49 120 H207 V136 H49 Z"/>
+  <path fill="#ffffff" d="M58.72 88 A80 80 0 0 1 197.28 88 H167.19 A56 56 0 0 0 88.81 88 Z"/>
+  <path fill="#ffffff" d="M103.75 88 A28 80 0 0 1 152.25 88 H137.37 A12 64 0 0 0 118.63 88 Z"/>
 </svg>

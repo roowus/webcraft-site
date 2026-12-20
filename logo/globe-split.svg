@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
-  <title id="t">webcraft — the wireframe globe, grass over dirt</title>
-  <!-- Round nine, draft (a): the classic web icon made Minecraft. A wireframe globe — ring
-       plus meridian — split at the equator: grass green #57d96b above, dirt #7d6647 below.
-       Ring: annulus r=80/56 (stroke 24) centred (128,128), so the envelope stays the house
-       160x160 at (48,48), margins 48 (6u). Meridian: an ellipse annulus rx=28/ry=80 outer,
-       16 thick, meeting the ring at the poles, split the same way. The equator is the colour
-       change itself. -->
-  <path fill="#57d96b" d="M48 128 A80 80 0 0 1 208 128 H184 A56 56 0 0 0 72 128 Z M100 128 A28 80 0 0 1 156 128 H140 A12 64 0 0 0 116 128 Z"/>
-  <path fill="#7d6647" d="M48 128 A80 80 0 0 0 208 128 H184 A56 56 0 0 1 72 128 Z M100 128 A28 80 0 0 0 156 128 H140 A12 64 0 0 1 116 128 Z"/>
+  <title id="t">webcraft — the wireframe globe, grass cap over dirt, latitude line at the equator</title>
+  <!-- Round nine, refinement one (owner feedback on globe-split): (1) the colour split moves up —
+       a grass block's green layer is only the top quarter, so grass green #57d96b caps the ring
+       and meridian above y=88 (25% of the 160 envelope) and dirt #7d6647 carries everything
+       below; (2) the equator LINE is back: a latitude bar 158x16 crossing the full circle
+       (49..207, inside the outer edge by 0.6u at its corners), 16 (2u) tall, centred on y=128,
+       merging into the ring walls and crossing the meridian — the wireframe read restored,
+       independent of the colour split.
+       Ring: annulus r=80/56 (stroke 24) centred (128,128). Meridian: ellipse annulus rx=28/
+       ry=80 outer, 16 thick, meeting the ring at the poles. Cap arcs at y=88: outer circle
+       x 58.72..197.28, inner x 88.81..167.19; meridian outer x 103.75..152.25, inner
+       x 118.63..137.37. Envelope 160x160 at (48,48), margins 48 (6u). -->
+  <path fill="#7d6647" d="M48 128 A80 80 0 0 1 208 128 H184 A56 56 0 0 0 72 128 Z M48 128 A80 80 0 0 0 208 128 H184 A56 56 0 0 1 72 128 Z"/>
+  <path fill="#7d6647" d="M100 128 A28 80 0 0 1 156 128 H140 A12 64 0 0 0 116 128 Z M100 128 A28 80 0 0 0 156 128 H140 A12 64 0 0 1 116 128 Z"/>
+  <path fill="#7d6647" d="M49 120 H207 V136 H49 Z"/>
+  <path fill="#57d96b" d="M58.72 88 A80 80 0 0 1 197.28 88 H167.19 A56 56 0 0 0 88.81 88 Z"/>
+  <path fill="#57d96b" d="M103.75 88 A28 80 0 0 1 152.25 88 H137.37 A12 64 0 0 0 118.63 88 Z"/>
 </svg>
