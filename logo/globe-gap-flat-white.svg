@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the split globe, gap with flat cuts (one colour)</title>
+  <!-- One-colour partner of globe-gap-flat.svg: identical geometry, one white fill. -->
+  <path fill="#ffffff" d="M48 120 A80.4 80 0 0 1 208 120 L183.83 120 A56.4 56 0 0 0 72.17 120 Z M100.14 120 A28 80 0 0 1 155.86 120 L139.91 120 A12 64 0 0 0 116.09 120 Z"/>
+  <path fill="#ffffff" d="M48 136 A80.4 80 0 0 0 208 136 L183.83 136 A56.4 56 0 0 1 72.17 136 Z M100.14 136 A28 80 0 0 0 155.86 136 L139.91 136 A12 64 0 0 1 116.09 136 Z"/>
+</svg>

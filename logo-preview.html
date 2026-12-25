@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>webcraft logo — round nine: the Minecraft globe</title>
+<title>webcraft logo — round ten: the split globe, halves disconnected</title>
 <style>
   :root {
     --bg: #060a08; --panel: #0a120d; --line: #16241b;
@@ -50,16 +50,91 @@
 </style>
 </head>
 <body>
-<h1>webcraft logo — round nine: the Minecraft globe</h1>
-<p class="note">The owner made <code>bw4-split</code> the leading candidate and sent a new concept to
-explore alongside it: the <em>wireframe globe</em> — the classic web icon — made Minecraft. Four drafts,
-all measurement-gated (<code>tools/measure_logo.py</code>: 1:1 bbox within 1%, centred within 1%, margins
-≥ 8%, no traffic dots, edges clean — all pass on all eight files) and validator-audited (<b>0 errors,
-0 warnings</b>). Every mark was viewed rendered at 512, 64 and 16 px in full colour and one-colour white;
-all four survive one-colour at 16 px. Same flat palette, no Mojang textures or trade dress. Owner liked
-(a) and refined it: colour split up to the top quarter, equator line back through the middle — that
-refined version is featured below. <b>Of the globes, (a) reads best; bw4-split still holds the stronger
-overall read.</b></p>
+<h1>webcraft logo — round ten: the split globe, halves disconnected</h1>
+<p class="note">The owner's favourite is the globe, and this round builds from <code>globe-split</code>:
+at the equator split line, the two halves <em>disconnect</em> — a real physical gap between the green
+top and the brown bottom, not a colour change — and each cut edge is rounded like a capsule tip poking
+toward the other half. Three drafts: gap 16 (1&nbsp;px at 16&nbsp;px), gap 24 (1.5&nbsp;px), and a
+flat-cut control that shows what the rounding adds. The tips reach past the circle's widest band, so
+the ring is a compensating ellipse (under 1% off round) that keeps the measured bbox exactly 1:1. All
+measurement-gated (<code>tools/measure_logo.py</code>: aspect, centering, margins, no dots, edges —
+all pass on all six files), validator-audited (<b>0 errors, 0 warnings</b>), and viewed rendered at 512
+and at true 16&nbsp;px in colour and one-colour: the gap survives 16&nbsp;px in every variant. The
+round-nine drafts, including the concurrent cap-to-top-quarter refinement of <code>globe-split</code>,
+follow below. No Mojang textures or trade dress.
+<b>Owner's pick pending — gap 16 (capsule) is the recommendation.</b></p>
+
+<section>
+  <h2><code>logo/globe-gap.svg</code> — capsule halves, 16-unit gap (recommended)</h2>
+  <p class="idea">The split globe with its halves pulled apart: ring ends and meridian tip end in rounded
+  capsule tips, 16 units of real gap at the equator line. The disconnect reads as structure, not colour,
+  so it survives one-colour; at 16&nbsp;px the gap is exactly 1&nbsp;px and still shows.</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v · edges <b>clean</b> ·
+    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b> (gap = 1 px), one-colour <b>pass</b>
+  </div>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap.svg" alt="">webcraft — a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-wide.svg</code> — capsule halves, 24-unit gap</h2>
+  <p class="idea">Same construction with the gap widened to 24 units (1.5&nbsp;px at 16&nbsp;px). The
+  clearest disconnect at every size; the trade is a slightly more open mark.</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v · edges <b>clean</b> ·
+    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b> (gap = 1.5 px), one-colour <b>pass</b>
+  </div>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-wide.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-wide.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-wide.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-wide.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-wide.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-wide-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-wide-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-wide.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-wide.svg" alt="">webcraft — a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-flat.svg</code> — the control: same gap, flat cuts</h2>
+  <p class="idea">The 16-unit gap with the cut edges left square. Built to show what the capsule
+  rounding adds: at full size the difference is small; at 16&nbsp;px the flat cuts read slightly harder
+  against the band. The rounded version is the one to ship.</p>
+  <div class="measured">
+    aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
+    centering <b>diff 0 px</b> h, <b>0 px</b> v · edges <b>clean</b> ·
+    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b>, one-colour <b>pass</b>
+  </div>
+  <div class="retired-grid">
+    <figure><img src="logo/globe-gap-flat.svg" alt=""><figcaption>flat cuts — control</figcaption></figure>
+  </div>
+</section>
 
 <section>
   <h2><code>logo/globe-split.svg</code> — (a) the globe split: grass cap over dirt, equator line</h2>

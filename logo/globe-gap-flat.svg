@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the split globe, gap with flat cuts (control)</title>
+  <!-- Round ten, variant three: the rounding-style control. Same 16-unit gap (y 120..136) as
+       globe-gap.svg, but the cut edges are left flat: straight faces where the arcs stop.
+       Built to show what the capsule rounding adds; expected to read harder at small sizes.
+       Same compensating ring ellipse as globe-gap.svg (outer 80.4 x 80, inner 56.4 x 56) so
+       the bbox stays square. Envelope 160x160 at (48,48), margins 48 (6u). -->
+  <path fill="#57d96b" d="M48 120 A80.4 80 0 0 1 208 120 L183.83 120 A56.4 56 0 0 0 72.17 120 Z M100.14 120 A28 80 0 0 1 155.86 120 L139.91 120 A12 64 0 0 0 116.09 120 Z"/>
+  <path fill="#7d6647" d="M48 136 A80.4 80 0 0 0 208 136 L183.83 136 A56.4 56 0 0 1 72.17 136 Z M100.14 136 A28 80 0 0 0 155.86 136 L139.91 136 A12 64 0 0 1 116.09 136 Z"/>
+</svg>

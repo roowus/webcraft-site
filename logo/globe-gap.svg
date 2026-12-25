@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the split globe, halves disconnected, capsule-cut</title>
+  <!-- Round ten, built from globe-split (the owner's favourite). The two halves physically
+       disconnect: each half-ring end is a solid capsule tip poking toward the other half,
+       and the tips stop 16 units (2u) apart: tip lines at y=120 and y=136, a 1 px gap at a
+       16 px render. Ring annulus centred (128,128), stroke 24; because the tips reach past
+       the circle's widest band, the ring is a compensating ellipse (outer 82.8 x 80, inner
+       58.8 x 56) whose ink spans the full 160 width at the cut lines (x 48/208 there).
+       Caps r 12.67, cut lines y 107.34/148.66. Meridian ellipse 28/80 outer, 12/64 inner,
+       tipped the same way (cap r 7.91, tips on the same lines). Grass above, dirt below.
+       Envelope 160x160 at (48,48), margins 48 (6u). -->
+  <path fill="#57d96b" d="M48 107.34 A82.8 80 0 0 1 208 107.34 A12.67 12.67 0 0 1 182.67 107.34 A58.8 56 0 0 0 73.33 107.34 A12.67 12.67 0 0 1 48 107.34 Z M100.56 112.09 A28 80 0 0 1 155.44 112.09 A7.91 7.91 0 0 1 139.62 112.09 A12 64 0 0 0 116.38 112.09 A7.91 7.91 0 0 1 100.56 112.09 Z"/>
+  <path fill="#7d6647" d="M48 148.66 A82.8 80 0 0 0 208 148.66 A12.67 12.67 0 0 0 182.67 148.66 A58.8 56 0 0 1 73.33 148.66 A12.67 12.67 0 0 0 48 148.66 Z M100.56 143.91 A28 80 0 0 0 155.44 143.91 A7.91 7.91 0 0 0 139.62 143.91 A12 64 0 0 1 116.38 143.91 A7.91 7.91 0 0 0 100.56 143.91 Z"/>
+</svg>

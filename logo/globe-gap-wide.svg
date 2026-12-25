@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft — the split globe, wide gap, capsule-cut</title>
+  <!-- Round ten, variant two: same capsule construction as globe-gap.svg with the tip gap
+       widened to 24 units (3u): tip lines at y=116 and y=140, a 1.5 px gap at a 16 px
+       render. Ring ellipse outer 84.21 x 80, inner 60.21 x 56, cut lines y 102.94/153.06,
+       caps r 13.06. Meridian 28/80 and 12/64, caps r 7.86, tips on the same lines. Grass
+       above, dirt below. Envelope 160x160 at (48,48), margins 48 (6u). -->
+  <path fill="#57d96b" d="M48 102.94 A84.21 80 0 0 1 208 102.94 A13.06 13.06 0 0 1 181.89 102.94 A60.21 56 0 0 0 74.11 102.94 A13.06 13.06 0 0 1 48 102.94 Z M100.87 108.14 A28 80 0 0 1 155.13 108.14 A7.86 7.86 0 0 1 139.41 108.14 A12 64 0 0 0 116.59 108.14 A7.86 7.86 0 0 1 100.87 108.14 Z"/>
+  <path fill="#7d6647" d="M48 153.06 A84.21 80 0 0 0 208 153.06 A13.06 13.06 0 0 0 181.89 153.06 A60.21 56 0 0 1 74.11 153.06 A13.06 13.06 0 0 0 48 153.06 Z M100.87 147.86 A28 80 0 0 0 155.13 147.86 A7.86 7.86 0 0 0 139.41 147.86 A12 64 0 0 1 116.59 147.86 A7.86 7.86 0 0 0 100.87 147.86 Z"/>
+</svg>
