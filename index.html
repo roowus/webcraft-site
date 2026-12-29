@@ -180,6 +180,33 @@
   .btn:active { background: #3fbf58; }
   .btn .dot { width: 0.6rem; height: 0.55rem; background: var(--accent-ink); flex: none; }
 
+  /* Join a shared world: the friend's code goes here, the button joins it.
+     Rounded, green on the dark panel, like everything else on the page. */
+  .joinbox { margin-top: 1.4rem; display: grid; gap: 0.6rem; }
+  .joinbox label {
+    font-family: "Chakra Petch", sans-serif; font-weight: 700;
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-2, #9db6a1);
+  }
+  .joinbox .row { display: flex; gap: 0.6rem; }
+  .joinbox input {
+    flex: 1; min-width: 0;
+    background: var(--panel); color: var(--ink, #e9f2ea);
+    border: 1px solid var(--line); border-radius: var(--radius-s);
+    padding: 0.8rem 1rem;
+    font: 0.95rem "Geist Mono", ui-monospace, monospace;
+  }
+  .joinbox input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .joinbox button {
+    border: 1px solid #2f9c4a; border-radius: var(--radius-s);
+    background: var(--accent); color: var(--accent-ink);
+    font: 700 0.8rem "Chakra Petch", sans-serif;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.8rem 1.4rem; cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .joinbox button:hover { background: #63e27b; }
+
   /* the one CTA signature: a filled play triangle; it nudges right on hover */
   .btn .dot {
     clip-path: polygon(0 0, 100% 50%, 0 100%);
@@ -470,6 +497,14 @@
         <span class="marker" aria-hidden="true"></span>
         <h3>You play the same world together</h3>
         <p>Worlds can be shared. Invite a friend and they join from their own browser, on their own machine.</p>
+        <form class="joinbox" action="/play/index.html" method="get">
+          <label for="join-code">Have a join code?</label>
+          <div class="row">
+            <input id="join-code" name="join" type="text" maxlength="32"
+                   autocomplete="off" spellcheck="false" placeholder="the code from your friend" />
+            <button type="submit">Join</button>
+          </div>
+        </form>
       </div>
     </div>
   </section>
