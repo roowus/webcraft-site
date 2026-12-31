@@ -1,4 +1,28 @@
-# DESIGN.md: webcraft landing (committed world, revision six)
+# DESIGN.md: webcraft landing (committed world, revision seven)
+
+## Revision seven: the lunar/modrinth revamp
+The owner asked for the page to look like lunarclient.com or modrinth.com
+and to stop looking like a cheap scam. The structure was rebuilt in that
+spirit while keeping the committed DNA. What was taken from each
+reference: from lunar, the dark cinematic hero (pill eyebrow, huge
+headline, one sentence lede, primary plus quiet secondary CTA), the
+value strip under the hero (our honest counters sit there now), and the
+utility footer with de-emphasized legal lines. From modrinth, the real
+product screenshot as the hero image, feature cards with icons and a
+bold title plus one-line description, restrained single primary button
+per section, and the multi-column footer with a brand column. The hero
+image is now a REAL gameplay frame captured from this client in
+unmodified Chromium (assets/hero-inworld.png), still inside our rounded
+browser chrome, so the "world in a tab" story is told by the product
+itself. Sections: sticky nav (wordmark, two anchors, Play), hero with
+the screenshot, honest fact strip, four feature cards (multiplayer with
+"Joins Hypixel", hosting with the join code box folded into the card,
+real Microsoft sign-in, WebGPU with a WebGL2 fallback), the three step
+how strip (numbered), the status panel, and a four-column footer with
+the Horizon license line. The palette, the two faces, the radius tokens
+and the play-triangle CTA signature are unchanged from revision six.
+
+## Revision six (superseded structure, tokens still current)
 
 ## World: "World in a tab"
 The page shows the product instead of describing it. The central image is a
