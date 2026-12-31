@@ -289,28 +289,6 @@
   }
   .shot img { display: block; width: 100%; height: auto; }
 
-  /* ---------- the honest fact strip ---------- */
-  .facts { padding-block: clamp(3rem, 6vh, 4.5rem); }
-  .facts-row {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-block: 1px solid var(--line);
-  }
-  .fact {
-    padding: 1.8rem 1.6rem;
-    display: grid; gap: 0.3rem; justify-items: start;
-  }
-  .fact + .fact { border-left: 1px solid var(--line-soft); }
-  .fact b {
-    font-family: "Chakra Petch", sans-serif; font-weight: 700;
-    font-size: clamp(2rem, 3.4vw, 2.8rem);
-    line-height: 1; color: var(--accent);
-  }
-  .fact span {
-    font-family: "Chakra Petch", sans-serif; font-weight: 700;
-    font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase;
-    color: var(--ink-2);
-  }
-
   /* ---------- feature cards ---------- */
   .features { padding-block: clamp(3.5rem, 8vh, 6rem) clamp(2rem, 4vh, 3rem); }
   .features .head { max-width: 46rem; margin-bottom: clamp(2rem, 4vh, 3rem); }
@@ -449,7 +427,6 @@
   /* ---------- responsive ---------- */
   @media (max-width: 60rem) {
     .nav a.link { display: none; }
-    .facts-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .fact:nth-child(3) { border-left: 0; }
     .fact:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
     .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -468,7 +445,6 @@
   }
   @media (max-width: 36rem) {
     .cards { grid-template-columns: minmax(0, 1fr); }
-    .facts-row { grid-template-columns: minmax(0, 1fr); }
     .fact { border-left: 0 !important; }
     .fact + .fact { border-top: 1px solid var(--line-soft); }
     .hero .cta-row .btn { width: 100%; }
@@ -515,14 +491,6 @@
     </div>
   </section>
 
-  <section class="facts frame" aria-label="webcraft in four honest numbers">
-    <div class="facts-row">
-      <div class="fact"><b>0</b><span>installs</span></div>
-      <div class="fact"><b>1</b><span>browser tab</span></div>
-      <div class="fact"><b>0</b><span>game files</span></div>
-      <div class="fact"><b>1</b><span>Microsoft account</span></div>
-    </div>
-  </section>
 
   <section class="features frame" id="features">
     <div class="head">

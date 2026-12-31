@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
-  <title id="t">webcraft</title>
-  <path fill="#57d96b" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 44 168 168" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, grass cube</title>
+  <!-- Round twelve, inner-mark experiment 5: the product itself. The hero cube module (26/13 iso,
+       integer coordinates, stroke-in-own-fill seams) centred at (128,128), spanning x 102 to 154 and
+       y 98 to 158, floating clear of the ring and of the gap. Grass top #57d96b, dirt sides #7d6647
+       and #5e4c34, the site's own flat tones. The gap stays.
+       Ring identical to globe-gap-pure.svg: cut lines y 107.33/148.67, capsule tips r 12.67,
+       tip lines y 120/136, 16u gap. Envelope 160x160 at (48,48), margins 48 (6u). -->
+    <path fill="#57d96b" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/>
   <path fill="#7d6647" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z"/>
   <path d="M102 111 l26 13 v34 l-26 -13 z" fill="#7d6647" stroke="#7d6647" stroke-width="1" stroke-linejoin="round"/>
   <path d="M128 124 l26 -13 v34 l-26 13 z" fill="#5e4c34" stroke="#5e4c34" stroke-width="1" stroke-linejoin="round"/>
