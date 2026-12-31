@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, browser rules as latitudes</title>
+  <!-- Round thirteen 4: two thin horizontal rules across the ring, the upper one carrying three window dots: the globe grid read as browser chrome. -->
+<path fill="#57d96b" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/>
+  <path fill="#7d6647" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z"/>
+  <path d="M73 84 H183" stroke="#e9f2ea" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="89" cy="84" r="5" fill="#e9f2ea"/>
+  <circle cx="105" cy="84" r="5" fill="#e9f2ea"/>
+  <circle cx="121" cy="84" r="5" fill="#e9f2ea"/>
+  <path d="M73 172 H183" stroke="#e9f2ea" stroke-width="7" stroke-linecap="round" fill="none"/></svg>

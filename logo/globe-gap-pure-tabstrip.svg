@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, tab strip dots in the gap</title>
+  <!-- Round thirteen 3: two small dots (r 5.5) centred above the equator gap, so the top half reads as a browser tab bar over the page below. -->
+<path fill="#57d96b" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/>
+  <path fill="#7d6647" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z"/>
+  <circle cx="116" cy="96" r="5.5" fill="#e9f2ea"/>
+  <circle cx="140" cy="96" r="5.5" fill="#e9f2ea"/></svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe in a browser frame (one colour)</title>
+  <!-- Round thirteen 1, one colour: same geometry as the coloured frame variant. -->
+<rect x="30" y="30" width="196" height="196" rx="22" fill="none" stroke="#ffffff" stroke-width="9"/>
+  <path d="M104 25.5 h48 a7 7 0 0 1 7 7 v8 h-62 v-8 a7 7 0 0 1 7-7 z" fill="#ffffff"/>
+  <g transform="translate(35.84 35.84) scale(0.72)"><path fill="#ffffff" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/></g>
+  <g transform="translate(35.84 35.84) scale(0.72)"><path fill="#ffffff" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z"/></g></svg>
