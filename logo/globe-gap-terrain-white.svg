@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, mountain and water</title>
+  <!-- Round twelve, inner-mark experiment 6, the house pick: a landscape in the opening. A green
+         water band (arc R90 over R82, centre (128,67.5), ends x 92 to 164 at y 150, crest y 157.5)
+         with a two peak brown mountain in front, apexes (120,106) and (145,110), base y 152 standing in the water.
+         Painter order: water first, mountain over it, feet in the water.
+       Ring identical to globe-gap-pure.svg: cut lines y 107.33/148.67, capsule tips r 12.67,
+       tip lines y 120/136, 16u gap. Envelope 160x160 at (48,48), margins 48 (6u). -->
+    <path fill="#ffffff" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/>
+  <path fill="#ffffff" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z"/>
+  <path fill="#ffffff" d="M92 150 A90 90 0 0 0 164 150 L160.8 142.7 A82 82 0 0 1 95.2 142.7 Z"/>
+  <path fill="#ffffff" d="M106 152 C110 140 114 122 120 106 C124 115 127 122 130 127.5 C134 121.5 140 114 145 110 C151 124 155 139 150 152 Z"/>
+</svg>

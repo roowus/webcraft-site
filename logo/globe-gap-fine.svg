@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, fine ring</title>
+  <!-- Round eleven, tuned variant, fine ring: ring thinned a third to 16 units, capsule tips lightened to match.
+       Same capsule construction and colours as globe-gap.svg. ring cut y 111.78, outer rx 81.70, inner 65.70/64, cap r 8.22, tip lines y 120/136, meridian cut y 112.09, cap r 7.91.
+       Envelope 160x160 at (48,48), margins 48 (6u). Grass above, dirt below. -->
+  <path fill="#57d96b" d="M48 111.78 A81.7 80 0 0 1 208 111.78 A8.22 8.22 0 0 1 191.55 111.78 A65.7 64 0 0 0 64.45 111.78 A8.22 8.22 0 0 1 48 111.78 Z M100.56 112.09 A28 80 0 0 1 155.44 112.09 A7.91 7.91 0 0 1 139.62 112.09 A12 64 0 0 0 116.38 112.09 A7.91 7.91 0 0 1 100.56 112.09 Z"/>
+  <path fill="#7d6647" d="M48 144.22 A81.7 80 0 0 0 208 144.22 A8.22 8.22 0 0 0 191.55 144.22 A65.7 64 0 0 1 64.45 144.22 A8.22 8.22 0 0 0 48 144.22 Z M100.56 143.91 A28 80 0 0 0 155.44 143.91 A7.91 7.91 0 0 0 139.62 143.91 A12 64 0 0 1 116.38 143.91 A7.91 7.91 0 0 0 100.56 143.91 Z"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, two islands</title>
+  <!-- Round twelve, inner-mark experiment 2: the archipelago read. One brown island in the green
+         half (x 91 to 125, y 86 to 104) and one green island in the brown half (x 131 to 163, y 151 to 169),
+         each roughly 30u wide so it survives 32 px. Each island wears the other half's colour.
+       Ring identical to globe-gap-pure.svg: cut lines y 107.33/148.67, capsule tips r 12.67,
+       tip lines y 120/136, 16u gap. Envelope 160x160 at (48,48), margins 48 (6u). -->
+    <path fill="#57d96b" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/>
+  <path fill="#7d6647" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z"/>
+  <path fill="#7d6647" d="M94 99 C90 92 97 86 105 87.5 C111 88.7 114 87 119 89 C125 91.5 125 98 118 100.5 C111 103 98 104 94 99 Z"/>
+  <path fill="#57d96b" d="M134 163 C131 156 138 151 146 152.5 C152 153.6 156 152 160 155.5 C164 159 162 164.5 156 166 C149 167.8 137 169 134 163 Z"/>
+</svg>

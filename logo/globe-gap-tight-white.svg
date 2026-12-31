@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, tight gap (one colour)</title>
+  <!-- Round eleven, tuned variant, tight gap: the gap tuned down from 16 to 12 units (0.75 px at a 16 px render), tips a hair from touching.
+       Same capsule construction and colours as globe-gap.svg. ring cut y 109.48, outer rx 82.23, inner 58.23/56, cap r 12.52, tip lines y 122/134, meridian cut y 114.07, cap r 7.93.
+       Envelope 160x160 at (48,48), margins 48 (6u). Grass above, dirt below. -->
+  <path fill="#ffffff" d="M48 109.48 A82.23 80 0 0 1 208 109.48 A12.52 12.52 0 0 1 182.96 109.48 A58.23 56 0 0 0 73.04 109.48 A12.52 12.52 0 0 1 48 109.48 Z M100.43 114.07 A28 80 0 0 1 155.57 114.07 A7.93 7.93 0 0 1 139.71 114.07 A12 64 0 0 0 116.29 114.07 A7.93 7.93 0 0 1 100.43 114.07 Z"/>
+  <path fill="#ffffff" d="M48 146.52 A82.23 80 0 0 0 208 146.52 A12.52 12.52 0 0 0 182.96 146.52 A58.23 56 0 0 1 73.04 146.52 A12.52 12.52 0 0 0 48 146.52 Z M100.43 141.93 A28 80 0 0 0 155.57 141.93 A7.93 7.93 0 0 0 139.71 141.93 A12 64 0 0 1 116.29 141.93 A7.93 7.93 0 0 0 100.43 141.93 Z"/>
+</svg>

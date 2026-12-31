@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, bold meridian</title>
+  <!-- Round eleven, tuned variant, bold meridian: meridian widened from 28 to 38 outer and thickened from 16 to 22 for presence.
+       Same capsule construction and colours as globe-gap.svg. ring cut y 107.33, outer rx 82.81, inner 58.81/56, cap r 12.67, tip lines y 120/136, meridian cut y 109.18, cap r 10.82.
+       Envelope 160x160 at (48,48), margins 48 (6u). Grass above, dirt below. -->
+  <path fill="#57d96b" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z M91.07 109.18 A38 80 0 0 1 164.93 109.18 A10.82 10.82 0 0 1 143.29 109.18 A16 64 0 0 0 112.71 109.18 A10.82 10.82 0 0 1 91.07 109.18 Z"/>
+  <path fill="#7d6647" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z M91.07 146.82 A38 80 0 0 0 164.93 146.82 A10.82 10.82 0 0 0 143.29 146.82 A16 64 0 0 1 112.71 146.82 A10.82 10.82 0 0 0 91.07 146.82 Z"/>
+</svg>

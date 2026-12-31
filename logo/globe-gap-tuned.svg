@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, tuned</title>
+  <!-- Round eleven, tuned variant, tuned: knobs combined: gap 14, ring 27, meridian 32 outer and 18 thick.
+       Same capsule construction and colours as globe-gap.svg. ring cut y 106.63, outer rx 83.02, inner 56.02/53, cap r 14.37, tip lines y 121/135, meridian cut y 112.10, cap r 8.90.
+       Envelope 160x160 at (48,48), margins 48 (6u). Grass above, dirt below. -->
+  <path fill="#57d96b" d="M48 106.63 A83.02 80 0 0 1 208 106.63 A14.37 14.37 0 0 1 179.26 106.63 A56.02 53 0 0 0 76.74 106.63 A14.37 14.37 0 0 1 48 106.63 Z M96.64 112.1 A32 80 0 0 1 159.36 112.1 A8.9 8.9 0 0 1 141.56 112.1 A14 64 0 0 0 114.44 112.1 A8.9 8.9 0 0 1 96.64 112.1 Z"/>
+  <path fill="#7d6647" d="M48 149.37 A83.02 80 0 0 0 208 149.37 A14.37 14.37 0 0 0 179.26 149.37 A56.02 53 0 0 1 76.74 149.37 A14.37 14.37 0 0 0 48 149.37 Z M96.64 143.9 A32 80 0 0 0 159.36 143.9 A8.9 8.9 0 0 0 141.56 143.9 A14 64 0 0 1 114.44 143.9 A8.9 8.9 0 0 0 96.64 143.9 Z"/>
+</svg>

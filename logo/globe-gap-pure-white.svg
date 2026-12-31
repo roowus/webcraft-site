@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, no meridian (one colour)</title>
+  <!-- Round eleven, tuned variant, no meridian: meridian removed, the pure split ring and nothing inside.
+       Same capsule construction and colours as globe-gap.svg. ring cut y 107.33, outer rx 82.81, inner 58.81/56, cap r 12.67, tip lines y 120/136, no meridian.
+       Envelope 160x160 at (48,48), margins 48 (6u). Grass above, dirt below. -->
+  <path fill="#ffffff" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/>
+  <path fill="#ffffff" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z"/>
+</svg>

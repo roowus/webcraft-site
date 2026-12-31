@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, one continent</title>
+  <!-- Round twelve, inner-mark experiment 1: one abstract continent in the top half.
+         Green half reads as sea, the brown landmass fills the upper opening, x 93 to 154, y 85 to 108.5, tail dipping toward the gap,
+         at least 8u clear of the ring ink. Two inks: #57d96b ring top, #7d6647 ring bottom and continent.
+       Ring identical to globe-gap-pure.svg: cut lines y 107.33/148.67, capsule tips r 12.67,
+       tip lines y 120/136, 16u gap. Envelope 160x160 at (48,48), margins 48 (6u). -->
+    <path fill="#57d96b" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/>
+  <path fill="#7d6647" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z"/>
+  <path fill="#7d6647" d="M96 97 C93 91 98 85.5 106 85 C113 84.5 117 87.5 123 86.5 C130 85.4 138 85 144 87.5 C151 90 154 95 150.5 99 C148 102 143 101 139 103 C135 105 131.5 103.5 129.5 106.5 C128 108.7 124.5 108.5 124 106 C123.5 103.8 119 104.5 113 104 C106 103.2 99 101.5 96 97 Z"/>
+</svg>

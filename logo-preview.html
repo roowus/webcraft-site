@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>webcraft logo — round ten: the split globe, halves disconnected</title>
+<title>webcraft logo - the final mark: globe-gap-pure</title>
 <style>
   :root {
     --bg: #060a08; --panel: #0a120d; --line: #16241b;
@@ -50,22 +50,54 @@
 </style>
 </head>
 <body>
-<h1>webcraft logo — round ten: the split globe, halves disconnected</h1>
-<p class="note">The owner's favourite is the globe, and this round builds from <code>globe-split</code>:
-at the equator split line, the two halves <em>disconnect</em> — a real physical gap between the green
-top and the brown bottom, not a colour change — and each cut edge is rounded like a capsule tip poking
-toward the other half. Three drafts: gap 16 (1&nbsp;px at 16&nbsp;px), gap 24 (1.5&nbsp;px), and a
-flat-cut control that shows what the rounding adds. The tips reach past the circle's widest band, so
-the ring is a compensating ellipse (under 1% off round) that keeps the measured bbox exactly 1:1. All
-measurement-gated (<code>tools/measure_logo.py</code>: aspect, centering, margins, no dots, edges —
-all pass on all six files), validator-audited (<b>0 errors, 0 warnings</b>), and viewed rendered at 512
-and at true 16&nbsp;px in colour and one-colour: the gap survives 16&nbsp;px in every variant. The
-round-nine drafts, including the concurrent cap-to-top-quarter refinement of <code>globe-split</code>,
-follow below. No Mojang textures or trade dress.
-<b>Owner's pick pending — gap 16 (capsule) is the recommendation.</b></p>
+<h1>webcraft logo, the final mark: <code>globe-gap-pure</code></h1>
+<p class="note">The final mark is the pure split ring (<code>globe-gap-pure</code>), the owner's
+favourite from the logo rounds: the capsule-tipped globe halves with the equator gap and nothing
+inside. It is wired sitewide: the landing header's mark, the favicon at every size, and the play
+page's sign-in card mark. The alternative (<code>globe-gap-cube</code>, round twelve's pick) is
+kept below for a future swap. The rounds' history follows.</p>
 
+
+<section id="final">
+  <h2><code>logo/globe-gap-pure.svg</code> : THE FINAL MARK (owner's pick, wired sitewide)</h2>
+  <p class="idea">The pure split ring: the capsule-tipped halves with the equator gap and nothing
+  inside. It is the landing header's mark, the favicon at every size (svg, png 32 and 16, ico,
+  apple touch) and the play page's sign-in card mark. The title screen's wordmark is separate
+  (the Minecraft style wordmark drawn by the game).</p>
+  <div class="row">
+    <div class="cell"><img src="logo/globe-gap-pure.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell"><img src="logo/globe-gap-pure.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-pure.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-pure.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-pure-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-pure-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/favicon.svg" alt="">favicon.svg</span>
+    <span class="tab"><img src="logo/favicon-32.png" alt="">32</span>
+    <span class="tab"><img src="logo/favicon-16.png" alt="">16</span>
+    <span class="tab"><img src="logo/apple-touch-icon.png" alt="">apple touch</span>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-pure.svg" alt="">
+    <span class="wordmark">webcraft</span>
+  </div>
+</section>
+
+<section id="alternative">
+  <h2><code>logo/globe-gap-cube.svg</code> : THE ALTERNATIVE (round twelve's pick, kept for a future swap)</h2>
+  <p class="idea">The same pure split ring with the cube inside. Swapping the site to it is a
+  one-file change per surface (the mark, the favicon set, the sign-in card): the files already
+  exist beside the final's.</p>
+  <div class="row">
+    <div class="cell"><img src="logo/globe-gap-cube.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell"><img src="logo/globe-gap-cube.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-cube.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-cube-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+  </div>
+</section>
 <section>
-  <h2><code>logo/globe-gap.svg</code> — capsule halves, 16-unit gap (recommended)</h2>
+  <h2><code>logo/globe-gap.svg</code> - capsule halves, 16-unit gap (recommended)</h2>
   <p class="idea">The split globe with its halves pulled apart: ring ends and meridian tip end in rounded
   capsule tips, 16 units of real gap at the equator line. The disconnect reads as structure, not colour,
   so it survives one-colour; at 16&nbsp;px the gap is exactly 1&nbsp;px and still shows.</p>
@@ -89,12 +121,12 @@ follow below. No Mojang textures or trade dress.
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/globe-gap.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/globe-gap.svg" alt="">webcraft - a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/globe-gap-wide.svg</code> — capsule halves, 24-unit gap</h2>
+  <h2><code>logo/globe-gap-wide.svg</code> - capsule halves, 24-unit gap</h2>
   <p class="idea">Same construction with the gap widened to 24 units (1.5&nbsp;px at 16&nbsp;px). The
   clearest disconnect at every size; the trade is a slightly more open mark.</p>
   <div class="measured">
@@ -117,12 +149,278 @@ follow below. No Mojang textures or trade dress.
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/globe-gap-wide.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/globe-gap-wide.svg" alt="">webcraft - a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<!-- round twelve: inner-mark experiments on globe-gap-pure -->
+<section>
+  <h2><code>logo/globe-gap-land.svg</code> : round twelve: one continent</h2>
+  <p class="idea">A single brown landmass in the opening, the green half reads as sea. Quietest globe story, but the blob is faint at 32 px.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-land.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-land.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-land.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-land.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-land.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-land-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-land-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-land.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-land.svg" alt="">webcraft : a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/globe-gap-flat.svg</code> — the control: same gap, flat cuts</h2>
+  <h2><code>logo/globe-gap-isles.svg</code> : round twelve: two islands</h2>
+  <p class="idea">Two small islands, one per half, each wearing the other half's colour. Archipelago with a yin-yang echo; at 32 px they read as specks.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-isles.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-isles.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-isles.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-isles.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-isles.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-isles-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-isles-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-isles.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-isles.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-lats.svg</code> : round twelve: latitude lines</h2>
+  <p class="idea">Two latitude arc bands, cross coloured. The globe-grid read, closest in spirit to the pure ring; the arcs are marginal at 32 px.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-lats.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-lats.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-lats.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-lats.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-lats.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-lats-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-lats-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-lats.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-lats.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-orbit.svg</code> : round twelve: tilted orbit</h2>
+  <p class="idea">One thin tilted ellipse band across the opening. The sphere-in-3D read, quieter than the retired meridian but a step back toward it.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-orbit.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-orbit.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-orbit.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-orbit.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-orbit.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-orbit-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-orbit-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-orbit.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-orbit.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-cube.svg</code> : round twelve: the cube (recommended)</h2>
+  <p class="idea">The landing page's isometric grass block floating centred in the ring, the gap stays. Says webcraft, not generic globe; strongest at 32 px. The one-colour version loses the cube's shading.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-cube.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-cube.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-cube.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-cube.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-cube.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-cube-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-cube-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-cube.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-cube.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-terrain.svg</code> : round twelve: mountain and water (house pick)</h2>
+  <p class="idea">A two peak mountain standing in a green water band. The most original silhouette in the round; holds at 32 px as peak plus waterline.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-terrain.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-terrain.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-terrain.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-terrain.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-terrain.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-terrain-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-terrain-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-terrain.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-terrain.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<!-- round eleven: tuned variants of the owner's pick, one knob each -->
+<section>
+  <h2><code>logo/globe-gap-tight.svg</code> : capsule halves, 12-unit gap</h2>
+  <p class="idea">Gap 16 to 12 units. The halves lean closer: still reads at 32 px, but the disconnect story gets quieter.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-tight.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-tight.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-tight.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-tight.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-tight.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-tight-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-tight-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-tight.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-tight.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-chunky.svg</code> : capsule halves, chunky ring</h2>
+  <p class="idea">Ring 24 to 32 units, capsule tips beefed to match. The crispest mark at 32 px in this round.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-chunky.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-chunky.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-chunky.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-chunky.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-chunky.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-chunky-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-chunky-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-chunky.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-chunky.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-fine.svg</code> : capsule halves, fine ring</h2>
+  <p class="idea">Ring 24 to 16 units. Elegant at large sizes, but the tips go wispy at favicon scale.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-fine.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-fine.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-fine.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-fine.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-fine.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-fine-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-fine-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-fine.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-fine.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-pure.svg</code> : pure split ring, no meridian</h2>
+  <p class="idea">The meridian removed. The cleanest small-size read of the round, but it loses the grass-blade character.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-pure.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-pure.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-pure.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-pure.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-pure.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-pure-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-pure-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-pure.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-pure.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-bold.svg</code> : capsule halves, bold meridian</h2>
+  <p class="idea">Meridian widened 28/12 to 38/16. Real presence large, busy middle small.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-bold.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-bold.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-bold.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-bold.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-bold.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-bold-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-bold-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-bold.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-bold.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-tuned.svg</code> : the combined take: gap 14, ring 27, meridian 32/14</h2>
+  <p class="idea">Knobs combined for the strongest version: keeps the gap story, gains the chunky ring's crispness, meridian present without taking over.</p>
+  <div class="row">
+    <div class="cell"><img class="s16" src="logo/globe-gap-tuned.svg" alt=""><span>16</span></div>
+    <div class="cell"><img src="logo/globe-gap-tuned.svg" width="32" height="32" alt=""><span>32</span></div>
+    <div class="cell"><img src="logo/globe-gap-tuned.svg" width="64" height="64" alt=""><span>64</span></div>
+    <div class="cell"><img src="logo/globe-gap-tuned.svg" width="128" height="128" alt=""><span>128</span></div>
+    <div class="cell onpanel"><img src="logo/globe-gap-tuned.svg" width="64" height="64" alt=""><span>64 on panel</span></div>
+    <div class="cell onmono"><img src="logo/globe-gap-tuned-white.svg" width="64" height="64" alt=""><span>64 one-colour</span></div>
+    <div class="cell onrev"><img src="logo/globe-gap-tuned-white.svg" width="64" height="64" alt=""><span>64 reversed</span></div>
+  </div>
+  <div class="header-mock">
+    <img src="logo/globe-gap-tuned.svg" alt="">
+    <span class="wordmark">webcraft</span>
+    <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
+  </div>
+  <div class="favicon-strip">
+    <span class="tab"><img src="logo/globe-gap-tuned.svg" alt="">webcraft : a Minecraft client for the browser</span>
+  </div>
+</section>
+
+<section>
+  <h2><code>logo/globe-gap-flat.svg</code> - the control: same gap, flat cuts</h2>
   <p class="idea">The 16-unit gap with the cut edges left square. Built to show what the capsule
   rounding adds: at full size the difference is small; at 16&nbsp;px the flat cuts read slightly harder
   against the band. The rounded version is the one to ship.</p>
@@ -132,15 +430,15 @@ follow below. No Mojang textures or trade dress.
     validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>pass</b>, one-colour <b>pass</b>
   </div>
   <div class="retired-grid">
-    <figure><img src="logo/globe-gap-flat.svg" alt=""><figcaption>flat cuts — control</figcaption></figure>
+    <figure><img src="logo/globe-gap-flat.svg" alt=""><figcaption>flat cuts - control</figcaption></figure>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/globe-split.svg</code> — (a) the globe split: grass cap over dirt, equator line</h2>
-  <p class="idea">The classic wireframe globe — ring plus meridian — refined per owner feedback: the
+  <h2><code>logo/globe-split.svg</code> - (a) the globe split: grass cap over dirt, equator line</h2>
+  <p class="idea">The classic wireframe globe - ring plus meridian - refined per owner feedback: the
   grass cap now covers only the top quarter (a grass block's green layer, split at 25%), dirt carries the
-  rest, and the equator latitude line is back, crossing the full circle through the meridian — the
+  rest, and the equator latitude line is back, crossing the full circle through the meridian - the
   wireframe read restored, independent of the colour split. The cleanest globe of the set and the best
   16&nbsp;px survivor.</p>
   <div class="measured">
@@ -163,13 +461,13 @@ follow below. No Mojang textures or trade dress.
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/globe-split.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/globe-split.svg" alt="">webcraft - a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/globe-equator.svg</code> — (c) the address bar as the equator</h2>
-  <p class="idea">The split globe with the round-six address bar — ink pill, cursor hole — drawn white-hot
+  <h2><code>logo/globe-equator.svg</code> - (c) the address bar as the equator</h2>
+  <p class="idea">The split globe with the round-six address bar - ink pill, cursor hole - drawn white-hot
   across the planet's waist. Carries both brand halves at once: the web (globe) and the browser (bar).
   On the dark site the bar reads strongly; on light ground it goes quiet, and at 16&nbsp;px the mark
   flirts with a "no entry" read before the green/brown split settles it as a globe.</p>
@@ -193,13 +491,13 @@ follow below. No Mojang textures or trade dress.
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/globe-equator.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/globe-equator.svg" alt="">webcraft - a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/globe-block.svg</code> — (d) a half-globe rising from the block</h2>
-  <p class="idea">A grass dome — the globe's top half — rising over a dirt block, the address bar carved
+  <h2><code>logo/globe-block.svg</code> - (d) a half-globe rising from the block</h2>
+  <p class="idea">A grass dome - the globe's top half - rising over a dirt block, the address bar carved
   across the dome. The heir of round seven's breaking cube: half web, half world, one silhouette. Reads
   well at every size; the dome-over-block composition is the most story of the set.</p>
   <div class="measured">
@@ -222,30 +520,30 @@ follow below. No Mojang textures or trade dress.
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/globe-block.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/globe-block.svg" alt="">webcraft - a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/globe-voxel.svg</code> — (b) the voxel globe (built, and set aside)</h2>
+  <h2><code>logo/globe-voxel.svg</code> - (b) the voxel globe (built, and set aside)</h2>
   <p class="idea">The wireframe drawn from pixel segments: a 28-cell pixel ring on the 16-unit lattice,
   blocky meridian and parallels. On record why it loses: the chunky ring reads as crumbling rather than
-  voxel at 512, and at 16&nbsp;px the cells merge into mush — the same failure that retired the round-six
+  voxel at 512, and at 16&nbsp;px the cells merge into mush - the same failure that retired the round-six
   grid, now on the whole mark.</p>
   <div class="measured">
     aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
     centering <b>diff 0 px</b> h, <b>0 px</b> v · edges <b>clean</b> ·
-    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>fail</b> (cells merge) — kept as evidence
+    validator <b>0 errors, 0 warnings</b> · 16&nbsp;px <b>fail</b> (cells merge) - kept as evidence
   </div>
   <div class="retired-grid">
-    <figure><img src="logo/globe-voxel.svg" alt=""><figcaption>voxel — mush at 16px</figcaption></figure>
+    <figure><img src="logo/globe-voxel.svg" alt=""><figcaption>voxel - mush at 16px</figcaption></figure>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/bw4-split.svg</code> — round eight's pick, the leading candidate</h2>
+  <h2><code>logo/bw4-split.svg</code> - round eight's pick, the leading candidate</h2>
   <p class="idea">The window that is a grass block: filled rounded window, grass top third, dirt below,
-  the URL bar carved into the grass strip with its cursor dot. Still the mark to beat — the globes trade
+  the URL bar carved into the grass strip with its cursor dot. Still the mark to beat - the globes trade
   the window read for the web read. Unchanged and measurement-gated.</p>
   <div class="measured">
     aspect <b>1.0000</b> (640×640 px) · margins <b>192 px = 18.75%</b> all four sides ·
@@ -264,12 +562,12 @@ follow below. No Mojang textures or trade dress.
     <span style="color:var(--ink-2);font-size:.85rem;">playable in testing</span>
   </div>
   <div class="favicon-strip">
-    <span class="tab"><img src="logo/bw4-split.svg" alt="">webcraft — a Minecraft client for the browser</span>
+    <span class="tab"><img src="logo/bw4-split.svg" alt="">webcraft - a Minecraft client for the browser</span>
   </div>
 </section>
 
 <section>
-  <h2><code>logo/retired/</code> — rounds one to eight, retired</h2>
+  <h2><code>logo/retired/</code> - rounds one to eight, retired</h2>
   <p class="idea">Round eight's set-aside window-as-block variants (chrome: ring and band merge at
   16&nbsp;px; iso: smallest at 16; lip: superseded) and everything earlier: round seven's block drafts on
   the <code>bw2-glyph-url</code> base, round six's glyph iterations, round five's plain glyph and screen,
@@ -282,13 +580,13 @@ follow below. No Mojang textures or trade dress.
     <figure><img src="logo/retired/bw3-block-outline.svg" alt=""><figcaption>r7 outline</figcaption></figure>
     <figure><img src="logo/retired/bw3-block-carved.svg" alt=""><figcaption>r7 carved</figcaption></figure>
     <figure><img src="logo/retired/bw3-block-grid.svg" alt=""><figcaption>r7 grid</figcaption></figure>
-    <figure><img src="logo/retired/bw2-glyph-url.svg" alt=""><figcaption>r6 url — r7 base</figcaption></figure>
+    <figure><img src="logo/retired/bw2-glyph-url.svg" alt=""><figcaption>r6 url - r7 base</figcaption></figure>
     <figure><img src="logo/retired/bw2-glyph-voxel.svg" alt=""><figcaption>r6 voxel</figcaption></figure>
     <figure><img src="logo/retired/bw2-glyph.svg" alt=""><figcaption>r6 glyph</figcaption></figure>
     <figure><img src="logo/retired/bw2-screen.svg" alt=""><figcaption>r6 screen</figcaption></figure>
     <figure><img src="logo/retired/bw2-cube.svg" alt=""><figcaption>r6 cube</figcaption></figure>
-    <figure><img src="logo/retired/bw2-glyph-grid.svg" alt=""><figcaption>r6 grid — fails 16px</figcaption></figure>
-    <figure><img src="logo/retired/bw2-glyph-play.svg" alt=""><figcaption>r6 play — misreads</figcaption></figure>
+    <figure><img src="logo/retired/bw2-glyph-grid.svg" alt=""><figcaption>r6 grid - fails 16px</figcaption></figure>
+    <figure><img src="logo/retired/bw2-glyph-play.svg" alt=""><figcaption>r6 play - misreads</figcaption></figure>
     <figure><img src="logo/retired/cube-window.svg" alt=""><figcaption>r1 cube-window</figcaption></figure>
     <figure><img src="logo/retired/placed-block.svg" alt=""><figcaption>r1 placed-block</figcaption></figure>
     <figure><img src="logo/retired/tab-cube.svg" alt=""><figcaption>r1 tab-cube</figcaption></figure>

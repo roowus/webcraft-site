@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>webcraft logo round: globe-gap tuned variants</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 40px 64px;
+    background: #060a08; color: #e8f0ea;
+    font: 14px/1.45 "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  h1 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: 0.02em; }
+  .sub { color: #7d8f84; margin: 0 0 28px; font-size: 12.5px; }
+  h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+       color: #9fb5a6; margin: 36px 0 12px; }
+  .refrow { display: flex; gap: 24px; align-items: flex-start; }
+  .refcard {
+    border: 1px solid #1d2b22; border-radius: 10px; padding: 16px 20px;
+    display: flex; gap: 28px; align-items: center; background: #0a120d;
+  }
+  .refcard .note { max-width: 300px; color: #7d8f84; font-size: 12px; }
+  .panel { display: flex; gap: 20px; align-items: center; padding: 14px 18px; border-radius: 8px; }
+  .on-dark  { background: #060a08; border: 1px solid #1d2b22; }
+  .on-white { background: #ffffff; border: 1px solid #d8ddd8; }
+  .pair { display: flex; align-items: flex-end; gap: 16px; }
+  .pair .big   { width: 192px; height: 192px; }
+  .pair .small { width: 32px;  height: 32px;  margin-bottom: 4px; }
+  .pair .small-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .size-tag { font-size: 10px; color: #6b7d71; }
+  .on-white .size-tag { color: #8a938a; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { border: 1px solid #1d2b22; border-radius: 10px; background: #0a120d; overflow: hidden; }
+  .card h3 { margin: 0; padding: 12px 16px 2px; font-size: 13.5px; font-weight: 600; }
+  .card .knob { margin: 0; padding: 0 16px 12px; color: #7d8f84; font-size: 11.5px; min-height: 34px; }
+  .card .panels { display: grid; grid-template-columns: 1fr 1fr; }
+  .card .panel { justify-content: center; border-radius: 0; }
+  .card .on-dark  { border: 0; border-top: 1px solid #1d2b22; }
+  .card .on-white { border: 0; border-left: 1px solid #1d2b22; border-top: 1px solid #1d2b22; }
+  .tag { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+         color: #6b7d71; padding: 8px 18px 0; }
+  .on-white.tag, .tag.on-white { color: #8a938a; }
+</style>
+</head>
+<body>
+  <h1>globe-gap: tuned variants</h1>
+  <p class="sub">Round eleven. One knob per card, owner's pick as reference. Big is 192 px, small is 32 px (favicon scale). Both backgrounds, so the gap and the tips get judged honestly.</p>
+
+  <h2>Reference: the picked concept</h2>
+  <div class="refrow">
+    <div class="refcard">
+      <div class="panel on-dark"><div class="pair">
+        <img class="big" src="logo/globe-gap.svg" alt="globe-gap reference, dark">
+        <div class="small-wrap"><img class="small" src="logo/globe-gap.svg" alt="globe-gap reference small, dark"><span class="size-tag">32 px</span></div>
+      </div></div>
+      <div class="panel on-white"><div class="pair">
+        <img class="big" src="logo/globe-gap.svg" alt="globe-gap reference, white">
+        <div class="small-wrap"><img class="small" src="logo/globe-gap.svg" alt="globe-gap reference small, white"><span class="size-tag">32 px</span></div>
+      </div></div>
+      <p class="note">globe-gap.svg, 16 unit gap, ring 24, meridian 28/12. The current pick, shown here so every card below reads against it.</p>
+    </div>
+  </div>
+
+  <h2>Tuned variants, one knob each (tuned combines knobs)</h2>
+  <div class="grid" id="grid"></div>
+
+<script>
+const variants = [
+  { file: "globe-gap-tight",  name: "tight gap",
+    knob: "Gap 16 to 12 units. Halves lean closer; at 32 px the slit is 1.5 px, does it survive?" },
+  { file: "globe-gap-chunky", name: "chunky ring",
+    knob: "Ring 24 to 32 units, capsule tips beefed to match. Weight up a third." },
+  { file: "globe-gap-fine",   name: "fine ring",
+    knob: "Ring 24 to 16 units, tips lightened to match. Delicate at big size, risk at small." },
+  { file: "globe-gap-pure",   name: "no meridian",
+    knob: "Meridian removed. Pure split ring, nothing inside." },
+  { file: "globe-gap-bold",   name: "bold meridian",
+    knob: "Meridian 28/12 to 38/16 outer/inner. The bar takes the stage." },
+  { file: "globe-gap-tuned",  name: "tuned (combined)",
+    knob: "Gap 14, ring 27, meridian 32/14. Two or three knobs together, my best judgement." },
+];
+document.getElementById("grid").innerHTML = variants.map(v => `
+  <div class="card">
+    <h3>${v.name}</h3>
+    <p class="knob">${v.knob}</p>
+    <div class="panels">
+      <div>
+        <div class="tag">dark #060a08</div>
+        <div class="panel on-dark"><div class="pair">
+          <img class="big" src="logo/${v.file}.svg" alt="${v.name} big on dark">
+          <div class="small-wrap"><img class="small" src="logo/${v.file}.svg" alt="${v.name} small on dark"><span class="size-tag">32 px</span></div>
+        </div></div>
+      </div>
+      <div>
+        <div class="tag">white</div>
+        <div class="panel on-white"><div class="pair">
+          <img class="big" src="logo/${v.file}.svg" alt="${v.name} big on white">
+          <div class="small-wrap"><img class="small" src="logo/${v.file}.svg" alt="${v.name} small on white"><span class="size-tag">32 px</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>`).join("");
+</script>
+</body>
+</html>

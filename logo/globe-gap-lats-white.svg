@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, latitude lines</title>
+  <!-- Round twelve, inner-mark experiment 3: the grid read, no land. Two latitude bands span the
+         opening, thickness 9u at the crest (about 1 px at 32 px render). Top band crests at y 92.1,
+         bottom band at y 163.9; both chords x 86 to 170. Cross coloured: brown over green, green over brown.
+       Ring identical to globe-gap-pure.svg: cut lines y 107.33/148.67, capsule tips r 12.67,
+       tip lines y 120/136, 16u gap. Envelope 160x160 at (48,48), margins 48 (6u). -->
+    <path fill="#ffffff" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/>
+  <path fill="#ffffff" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z"/>
+  <path fill="#ffffff" d="M86 104 A80 80 0 0 1 170 104 L165.3 111.8 A71 71 0 0 0 90.7 111.8 Z"/>
+  <path fill="#ffffff" d="M86 152 A80 80 0 0 0 170 152 L165.3 144.2 A71 71 0 0 1 90.7 144.2 Z"/>
+</svg>

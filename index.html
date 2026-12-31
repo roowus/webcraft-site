@@ -6,7 +6,7 @@
   hero's central image is a browser window with a voxel world already
   rendering inside it, and the frame reads as a real webpage: a tab strip
   with the page title and a URL pill around the voxel world as it assembles.
-  The frame leads: a two-column split hero — heading and play button on
+  The frame leads: a two-column split hero - heading and play button on
   the left, the frame filling the right half, all landing in the fold on
   a 1440x900 viewport (stacked on mobile). UI chrome is rounded (10 to 12px,
   18px on the browser frame) while the block grid and every cube stay
@@ -29,7 +29,11 @@
 <title>webcraft, a Minecraft client for the browser</title>
 <meta name="description" content="webcraft is an independent, open-source Minecraft client that runs entirely in your browser. Playable in testing: sign in with your Microsoft account. Minecraft API approval pending.">
 <meta name="theme-color" content="#060a08">
-<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="%23060a08"/><rect x="16" y="16" width="32" height="32" fill="%234cd464"/></svg>'>
+<link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/logo/favicon-16.png">
+  <link rel="shortcut icon" href="/logo/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
 <style>
   @font-face {
     font-family: "Chakra Petch"; font-style: normal; font-weight: 700; font-display: swap;
@@ -119,12 +123,11 @@
     letter-spacing: 0.02em;
     margin-right: auto;
   }
-  .wordmark::before {
-    content: "";
+  .wordmark .mark {
     display: inline-block;
-    width: 0.55rem; height: 0.55rem;
-    background: var(--accent);
-    margin-right: 0.6rem;
+    width: 1.35rem; height: 1.1rem;
+    margin-right: 0.55rem;
+    vertical-align: -0.18rem;
   }
   .badge {
     display: inline-flex; align-items: center; gap: 0.55rem;
@@ -140,7 +143,7 @@
   }
   .badge .dot { width: 0.5rem; height: 0.5rem; background: var(--accent); flex: none; }
 
-  /* hero: one bold split composition — display-scale heading and the
+  /* hero: one bold split composition - display-scale heading and the
      play button on the left, the frame filling the right half */
   .hero { padding-block: 1.1rem clamp(3rem, 6vh, 4rem); }
   .split {
@@ -252,7 +255,7 @@
   }
   .tabs .tab .fav {
     width: 0.62rem; height: 0.62rem;
-    background: var(--accent);
+    background: url("logo/favicon.svg") center/contain no-repeat;
     flex: none;
   }
   .chrome {
@@ -352,7 +355,7 @@
 <body>
 
   <header class="top frame">
-    <div class="wordmark">webcraft</div>
+    <div class="wordmark"><img class="mark" src="logo/globe-gap-pure.svg" alt="" width="22" height="18">webcraft</div>
     <span class="badge"><span class="dot"></span>playable in testing</span>
   </header>
 

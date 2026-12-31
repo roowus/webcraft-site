@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">webcraft split globe, chunky ring</title>
+  <!-- Round eleven, tuned variant, chunky ring: ring thickened a third to 32 units, capsule tips beefed to match.
+       Same capsule construction and colours as globe-gap.svg. ring cut y 102.13, outer rx 84.54, inner 52.54/48, cap r 17.87, tip lines y 120/136, meridian cut y 112.09, cap r 7.91.
+       Envelope 160x160 at (48,48), margins 48 (6u). Grass above, dirt below. -->
+  <path fill="#57d96b" d="M48 102.13 A84.54 80 0 0 1 208 102.13 A17.87 17.87 0 0 1 172.26 102.13 A52.54 48 0 0 0 83.74 102.13 A17.87 17.87 0 0 1 48 102.13 Z M100.56 112.09 A28 80 0 0 1 155.44 112.09 A7.91 7.91 0 0 1 139.62 112.09 A12 64 0 0 0 116.38 112.09 A7.91 7.91 0 0 1 100.56 112.09 Z"/>
+  <path fill="#7d6647" d="M48 153.87 A84.54 80 0 0 0 208 153.87 A17.87 17.87 0 0 0 172.26 153.87 A52.54 48 0 0 1 83.74 153.87 A17.87 17.87 0 0 0 48 153.87 Z M100.56 143.91 A28 80 0 0 0 155.44 143.91 A7.91 7.91 0 0 0 139.62 143.91 A12 64 0 0 1 116.38 143.91 A7.91 7.91 0 0 0 100.56 143.91 Z"/>
+</svg>
