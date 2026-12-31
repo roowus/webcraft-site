@@ -3,5 +3,8 @@
   <g transform="translate(4 4) scale(0.21875)">
     <path fill="#57d96b" d="M48 107.33 A82.81 80 0 0 1 208 107.33 A12.67 12.67 0 0 1 182.66 107.33 A58.81 56 0 0 0 73.34 107.33 A12.67 12.67 0 0 1 48 107.33 Z"/>
     <path fill="#7d6647" d="M48 148.67 A82.81 80 0 0 0 208 148.67 A12.67 12.67 0 0 0 182.66 148.67 A58.81 56 0 0 1 73.34 148.67 A12.67 12.67 0 0 0 48 148.67 Z"/>
+    <path d="M102 111 l26 13 v34 l-26 -13 z" fill="#7d6647" stroke="#7d6647" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M128 124 l26 -13 v34 l-26 13 z" fill="#5e4c34" stroke="#5e4c34" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M128 98 l26 13 -26 13 -26 -13 z" fill="#57d96b" stroke="#57d96b" stroke-width="1" stroke-linejoin="round"/>
   </g>
 </svg>
