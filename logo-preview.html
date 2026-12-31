@@ -34,12 +34,14 @@
   .header-mock {
     display: flex; align-items: center; gap: .9rem; margin-top: 1.5rem;
     border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.2rem; width: fit-content;
+    max-width: 100%; box-sizing: border-box;
   }
   .header-mock img { width: 28px; height: 28px; }
   .header-mock .wordmark { font-weight: 700; letter-spacing: -.01em; }
   img.s16 { width: 16px; height: 16px; image-rendering: auto; }
-  .favicon-strip { display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1.2rem; width: fit-content; }
+  .favicon-strip { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.5rem;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1.2rem;
+    width: fit-content; max-width: 100%; box-sizing: border-box; }
   .favicon-strip .tab { display: flex; align-items: center; gap: .5rem; font-size: .78rem; color: var(--ink-2);
     background: var(--bg); border: 1px solid var(--line); border-radius: 9px 9px 0 0; padding: .45rem .8rem .45rem .6rem; }
   .favicon-strip .tab img { width: 16px; height: 16px; }

@@ -285,20 +285,14 @@
     border: 1px solid var(--line-soft);
     border-radius: var(--radius-s);
     padding: 0.35rem 0.8rem;
-    white-space: nowrap; overflow: hidden;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .shot img { display: block; width: 100%; height: auto; }
-  .shot figcaption {
-    padding: 0.65rem 1.1rem;
-    border-top: 1px solid var(--line-soft);
-    font-size: 0.78rem; color: var(--ink-2);
-    text-align: left;
-  }
 
   /* ---------- the honest fact strip ---------- */
   .facts { padding-block: clamp(3rem, 6vh, 4.5rem); }
   .facts-row {
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     border-block: 1px solid var(--line);
   }
   .fact {
@@ -323,7 +317,7 @@
   .features .head h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.1; margin-bottom: 0.7rem; }
   .features .head p { color: var(--ink-2); }
   .cards {
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
   }
   .card {
@@ -354,7 +348,7 @@
   }
 
   /* the join box lives in the hosting card */
-  .joinbox { margin-top: auto; padding-top: 0.4rem; display: grid; gap: 0.5rem; }
+  .joinbox { margin-top: auto; padding-top: 0.4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .joinbox label {
     font-family: "Chakra Petch", sans-serif; font-weight: 700;
     font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
@@ -383,7 +377,7 @@
   .how { padding-block: clamp(2rem, 4vh, 3rem) clamp(4rem, 8vh, 6rem); }
   .how h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); margin-bottom: clamp(1.8rem, 3.5vh, 2.6rem); }
   .how-row {
-    display: grid; grid-template-columns: repeat(3, 1fr);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     border-block: 1px solid var(--line);
   }
   .how .col { padding: 2.4rem 2.2rem 2.6rem; }
@@ -455,22 +449,26 @@
   /* ---------- responsive ---------- */
   @media (max-width: 60rem) {
     .nav a.link { display: none; }
-    .facts-row { grid-template-columns: 1fr 1fr; }
+    .facts-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .fact:nth-child(3) { border-left: 0; }
     .fact:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
-    .cards { grid-template-columns: 1fr 1fr; }
-    .how-row { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .how-row { grid-template-columns: minmax(0, 1fr); }
     .how .col { padding: 1.6rem 0; }
     .how .col + .col { border-left: 0; border-top: 1px solid var(--line-soft); }
-    .status-panel { grid-template-columns: 1fr; }
+    .status-panel { grid-template-columns: minmax(0, 1fr); }
     .status-panel .cta { justify-self: start; }
-    .foot-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+    .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+    /* touch-sized rows and buttons in the stacked layout */
+    .foot-col ul { gap: 0; }
+    .foot-col a { display: block; padding: 0.7rem 0; }
+    .btn.small { padding: 0.9rem 1.5rem; }
     .url { max-width: none; }
     .tabs .tab { max-width: none; }
   }
   @media (max-width: 36rem) {
-    .cards { grid-template-columns: 1fr; }
-    .facts-row { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: minmax(0, 1fr); }
+    .facts-row { grid-template-columns: minmax(0, 1fr); }
     .fact { border-left: 0 !important; }
     .fact + .fact { border-top: 1px solid var(--line-soft); }
     .hero .cta-row .btn { width: 100%; }
@@ -513,7 +511,6 @@
           <span class="url">https://webcraft.roow.us/play/</span>
         </div>
         <img src="assets/hero-inworld.webp" width="1600" height="1000" alt="A real gameplay screenshot of the webcraft client running in a browser tab: a sunny forest with birch trees and a river, the game HUD at the bottom of the screen.">
-        <figcaption>A real session in this client, captured in an unmodified Chromium. Nothing here is mocked up.</figcaption>
       </figure>
     </div>
   </section>
@@ -551,7 +548,7 @@
           <label for="join-code">Have a join code?</label>
           <div class="row">
             <input id="join-code" name="join" type="text" maxlength="32"
-                   autocomplete="off" spellcheck="false" placeholder="the code from your friend" />
+                   autocomplete="off" spellcheck="false" placeholder="the code" />
             <button type="submit">Join</button>
           </div>
         </form>
