@@ -1,20 +1,24 @@
 <!doctype html>
 <!--
-  Design rationale (world: "world in a tab", revision seven, lunar/modrinth revamp)
+  Design rationale (world: "world in a tab", revision eight, dawn.gg direction)
   ============================================================
-  The design language is taken from lunarclient.com and modrinth.com, the
-  owner's two named references: a dark cinematic hero with a huge confident
-  headline and a one-sentence lede, a primary CTA plus one quiet secondary,
-  real product imagery (a real in-game frame captured from this client,
-  sitting in our rounded browser chrome), a feature card row with drawn
-  icons, an honest stats bar like lunar's value strip, a numbered how
-  strip, and a multi column professional footer like modrinth's. What is
-  kept from the committed DNA: green on dark #060a08, Chakra Petch display
-  over Space Grotesk body, rounded UI containers against square cubes, the
-  filled play triangle as the one CTA signature, and the honest counters.
-  Sections: nav, hero with the real screenshot, the honest fact strip, four
-  feature cards (multiplayer, hosting with the join code box folded in,
-  sign-in, rendering), a three step how strip, the status panel, footer.
+  Revision eight restructures revision seven in dawn.gg's direction (the
+  owner's ask). Five traits adopted from dawn, none of their content or
+  assets: (1) an asymmetric hero, an oversized left-aligned headline with
+  the lede, CTA and fine print in a right column, product shot full width
+  below; (2) sections as large rounded panels floating on the near-black
+  page instead of full-bleed strips; (3) short declarative headings ending
+  in a period, at a bigger tighter display scale, no eyebrow labels;
+  (4) tag chips for the capability keywords, used once in the features
+  head; (5) a down-arrow affordance on in-page anchors and an all-caps
+  non-affiliation line in the footer bottom bar.
+  What is kept from the committed DNA: green on dark #060a08, Chakra Petch
+  display over Space Grotesk body, rounded UI containers against square
+  cubes, the filled play triangle as the one CTA signature, the honest
+  counters and copy. Exactly one Play button, the sticky nav one. Sections:
+  nav, asymmetric hero with the real screenshot, four feature cards
+  (multiplayer, hosting with the join code box folded in, sign-in,
+  rendering) in a panel, a three step how panel, the status panel, footer.
   Copy carries no em or en dashes anywhere. No Mojang or Microsoft assets.
 -->
 <html lang="en">
@@ -113,6 +117,32 @@
     color: var(--ink-2);
   }
 
+  /* ---------- section panels: dawn-style big rounded cards ---------- */
+  .shell {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: clamp(1.8rem, 4.5vw, 3.2rem);
+    margin-block: clamp(0.8rem, 2vh, 1.4rem);
+  }
+  .shell > h2 {
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .chips {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .chips span {
+    font-size: 0.8rem; color: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    background: var(--bg);
+  }
+
   /* ---------- nav ---------- */
   .nav {
     position: sticky; top: 0; z-index: 10;
@@ -183,10 +213,15 @@
   }
   .hero-in {
     position: relative;
-    display: grid; justify-items: center; text-align: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    text-align: left;
     padding-block: clamp(3.5rem, 8vh, 5.5rem) clamp(2.5rem, 5vh, 3.5rem);
-    gap: clamp(1.4rem, 3vh, 2rem);
+    gap: clamp(2rem, 5vw, 4rem);
   }
+  .hero-copy { display: grid; gap: 1.6rem; justify-items: start; }
+  .hero-side { display: grid; gap: 1.2rem; justify-items: start; }
   .hero .pill {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-family: "Chakra Petch", sans-serif;
@@ -204,20 +239,19 @@
     @keyframes pulse { 50% { opacity: 0.45; } }
   }
   .hero h1 {
-    font-size: clamp(2.9rem, 7.2vw, 5.6rem);
-    line-height: 1.02;
+    font-size: clamp(3rem, 6.6vw, 5.6rem);
+    line-height: 0.98;
     letter-spacing: -0.02em;
-    max-width: 16ch;
   }
   .hero h1 .hl { color: var(--accent); font-style: normal; }
   .hero .lede {
-    max-width: 46rem;
     color: var(--ink-2);
-    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    max-width: 32rem;
   }
-  .hero .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
-  /* the one hero action now stands alone: widen it so it holds the row */
-  .hero .cta-row .btn { padding: 1.15rem 3.4rem; font-size: 0.95rem; }
+  .hero .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: flex-start; }
+  .hero .cta-row .btn { padding: 1.15rem 2.3rem; font-size: 0.95rem; }
+  .btn .arr { font-weight: 400; opacity: 0.8; }
   .hero .small-print {
     font-size: 0.8rem; color: var(--ink-2);
   }
@@ -291,10 +325,8 @@
   .shot img { display: block; width: 100%; height: auto; }
 
   /* ---------- feature cards ---------- */
-  .features { padding-block: clamp(3.5rem, 8vh, 6rem) clamp(2rem, 4vh, 3rem); }
-  .features .head { max-width: 46rem; margin-bottom: clamp(2rem, 4vh, 3rem); }
-  .features .head .eyebrow { display: block; margin-bottom: 0.5rem; }
-  .features .head h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.1; margin-bottom: 0.7rem; }
+  .features { padding-block: clamp(1rem, 2.5vh, 2rem); }
+  .features .head { max-width: 44rem; margin-bottom: clamp(2rem, 4vh, 3rem); }
   .features .head p { color: var(--ink-2); }
   .cards {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -302,7 +334,7 @@
   }
   .card {
     display: flex; flex-direction: column; gap: 0.7rem;
-    background: var(--panel);
+    background: var(--bg);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 1.6rem 1.5rem 1.7rem;
@@ -354,13 +386,12 @@
   .joinbox button:hover { background: var(--accent-hi); }
 
   /* ---------- how it works ---------- */
-  .how { padding-block: clamp(2rem, 4vh, 3rem) clamp(4rem, 8vh, 6rem); }
-  .how h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); margin-bottom: clamp(1.8rem, 3.5vh, 2.6rem); }
+  .how { padding-block: 0; margin-bottom: clamp(2.5rem, 6vh, 4.5rem); }
   .how-row {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-block: 1px solid var(--line);
+    margin-top: clamp(1.8rem, 3.5vh, 2.6rem);
   }
-  .how .col { padding: 2.4rem 2.2rem 2.6rem; }
+  .how .col { padding: 1.8rem 2rem 0.6rem; }
   .how .col + .col { border-left: 1px solid var(--line-soft); }
   .how .num {
     display: block;
@@ -373,7 +404,7 @@
   .how p { color: var(--ink-2); font-size: 0.9375rem; }
 
   /* ---------- status and closing ---------- */
-  .status { padding-bottom: clamp(4rem, 8vh, 6rem); }
+  .status { padding-bottom: clamp(3rem, 7vh, 5rem); }
   .status-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -383,7 +414,7 @@
     border-radius: var(--radius-l);
     padding: clamp(2rem, 5vw, 3.4rem);
   }
-  .status-panel h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 1.1rem; }
+  .status-panel h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 1.1rem; }
   .status-panel ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
   .status-panel li {
     display: flex; gap: 0.7rem; align-items: baseline;
@@ -421,17 +452,21 @@
     margin-top: 2.6rem; padding-top: 1.4rem;
     border-top: 1px solid var(--line-soft);
     display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between;
+    align-items: baseline;
     color: var(--ink-2); font-size: 0.75rem;
+  }
+  .foot-legal .caps {
+    text-transform: uppercase; letter-spacing: 0.06em;
+    font-size: 0.7rem; max-width: 44rem;
   }
 
   /* ---------- responsive ---------- */
   @media (max-width: 60rem) {
     .nav a.link { display: none; }
-    .fact:nth-child(3) { border-left: 0; }
-    .fact:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+    .hero-in { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
     .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .how-row { grid-template-columns: minmax(0, 1fr); }
-    .how .col { padding: 1.6rem 0; }
+    .how .col { padding: 1.6rem 0 0.4rem; }
     .how .col + .col { border-left: 0; border-top: 1px solid var(--line-soft); }
     .status-panel { grid-template-columns: minmax(0, 1fr); }
     .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
@@ -445,8 +480,7 @@
   }
   @media (max-width: 36rem) {
     .cards { grid-template-columns: minmax(0, 1fr); }
-    .fact { border-left: 0 !important; }
-    .fact + .fact { border-top: 1px solid var(--line-soft); }
+    .hero .cta-row { width: 100%; }
     .hero .cta-row .btn { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -468,13 +502,17 @@
   <section class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-in frame">
-      <span class="pill"><span class="dot"></span>Playable in testing</span>
-      <h1>Play <em class="hl">Minecraft</em> in your browser</h1>
-      <p class="lede">webcraft is a free, open-source Minecraft client that runs entirely in a browser tab. No install, no download. Your machine renders the world, your Microsoft account signs you in, and your friends join from a link.</p>
-      <div class="cta-row">
-        <a class="btn ghost" href="#how">See how it works</a>
+      <div class="hero-copy">
+        <span class="pill"><span class="dot"></span>Playable in testing</span>
+        <h1>Play <em class="hl">Minecraft</em> in your browser.</h1>
       </div>
-      <p class="small-print">Nothing to install. You bring your own Microsoft account that owns Minecraft.</p>
+      <div class="hero-side">
+        <p class="lede">webcraft is a free, open-source Minecraft client that runs entirely in a browser tab. No install, no download. Your machine renders the world, your Microsoft account signs you in, and your friends join from a link.</p>
+        <div class="cta-row">
+          <a class="btn ghost" href="#how">See how it works <span class="arr">&#8595;</span></a>
+        </div>
+        <p class="small-print">Nothing to install. You bring your own Microsoft account that owns Minecraft.</p>
+      </div>
     </div>
     <div class="shot-wrap">
       <figure class="shot">
@@ -492,12 +530,15 @@
 
 
   <section class="features frame" id="features">
-    <div class="head">
-      <p class="eyebrow">What it does</p>
-      <h2>A real client, not a demo</h2>
-      <p>The things you expect from a Minecraft client, running in the tab you already have open.</p>
-    </div>
-    <div class="cards">
+    <div class="shell">
+      <div class="head">
+        <h2>A real client, not a demo.</h2>
+        <p>The things you expect from a Minecraft client, running in the tab you already have open.</p>
+        <div class="chips" aria-label="What it supports">
+          <span>Joins Hypixel</span><span>Invite link hosting</span><span>Microsoft sign-in</span><span>WebGPU</span>
+        </div>
+      </div>
+      <div class="cards">
       <div class="card">
         <span class="icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="18" height="6"/><rect x="2" y="13" width="18" height="6"/><path d="M5.5 7h.01M5.5 16h.01" stroke-linecap="round" stroke-width="2.4"/></svg>
@@ -535,10 +576,12 @@
         <p>The world draws through WebGPU on your GPU, with a WebGL2 fallback. The site serves the application files and nothing else.</p>
       </div>
     </div>
+    </div>
   </section>
 
   <section class="how frame" id="how">
-    <h2>How it works</h2>
+    <div class="shell">
+    <h2>How it works.</h2>
     <div class="how-row">
       <div class="col">
         <span class="num">01</span>
@@ -556,12 +599,13 @@
         <p>Start a singleplayer world, join a server like Hypixel, or share your world with an invite link and play together.</p>
       </div>
     </div>
+    </div>
   </section>
 
   <section class="status frame" id="status">
     <div class="status-panel">
       <div>
-        <h2>Try it in your browser</h2>
+        <h2>Try it in your browser.</h2>
         <ul>
           <li>The client is playable in testing, and testing is underway.</li>
           <li>Minecraft API approval from Mojang is pending, so sign-in may show a waiting state.</li>
@@ -587,12 +631,12 @@
       </div>
       <div class="foot-col">
         <h4>Legal</h4>
-        <p>webcraft is an independent, open-source project, not affiliated with, endorsed by, or connected to Mojang Studios or Microsoft.</p>
-        <p>Minecraft is a trademark of Mojang Synergies AB. No game files are distributed by this site.</p>
+        <p>webcraft is an independent, open-source project. No game files are distributed by this site. You bring your own account.</p>
       </div>
     </div>
     <div class="foot-legal frame">
       <span>Built on Horizon (LGPL-3.0+).</span>
+      <span class="caps">Not affiliated with, endorsed by or connected to Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</span>
       <span>Copyright 2026 webcraft contributors.</span>
     </div>
   </footer>
