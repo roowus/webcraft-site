@@ -164,6 +164,16 @@
     font-size: 0.95rem; font-weight: 500;
   }
   .nav a.link:hover { color: var(--ink); }
+  /* the identity chip: who the nav thinks you are, quiet on purpose. The
+     name slot is reserved so the async read never shifts the layout */
+  .who {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.8rem; color: var(--ink-2);
+    justify-content: flex-end; min-width: 4.2rem;
+  }
+  .who-dot { width: 0.45rem; height: 0.45rem; background: var(--line); flex: none; }
+  .who.signed { color: var(--ink); }
+  .who.signed .who-dot { background: var(--accent); }
 
   /* ---------- buttons: the play triangle signature ---------- */
   .btn {
@@ -215,55 +225,60 @@
     gap: clamp(2rem, 5vw, 4rem);
   }
   .hero-copy { display: grid; gap: 1.6rem; justify-items: start; }
-  /* the right column is the launcher: menu rows on the same rounded panel
-     surface the sections use, one big PLAY at the bottom as the launcher's
-     main action, the fine print quiet under its own hairline. Centered
-     against the headline stack so the panel reads as a deliberate
-     counterpart, not something that drifted off the baseline */
+  /* the right column is the launcher: a segmented panel, a small PLAY
+     label up top, two destination tiles (each its own way in: the guest
+     row opens the name row ready to type, the sign-in row starts the
+     popup directly), the fine print as the quiet qualifier, and the
+     full-width PLAY button as the panel's last element. Centered against
+     the headline stack so the panel reads as a deliberate counterpart,
+     not something that drifted off the baseline */
   .hero-side {
     align-self: center;
-    display: grid; gap: 1rem;
+    display: grid; gap: 0.9rem;
     background: rgba(10, 18, 13, 0.78);
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
     padding: clamp(1.25rem, 2vw, 1.6rem);
   }
-  .hero-menu { list-style: none; padding: 0; }
-  .hero-menu li + li { border-top: 1px solid var(--line-soft); }
-  .menu-row {
-    display: flex; align-items: center; gap: 0.9rem;
+  .menu-tag {
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 700; font-size: 0.7rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-2);
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .menu-tag::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+  .menu-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; }
+  .menu-tile {
+    display: flex; flex-direction: column; gap: 0.4rem;
     padding: 0.85rem 0.9rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
     border-radius: var(--radius-s);
     text-decoration: none;
-    transition: background 0.15s ease;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
-  .menu-row:hover { background: rgba(76, 212, 100, 0.07); }
-  .menu-copy { flex: 1; min-width: 0; }
-  .menu-copy b {
-    display: block;
-    font-size: 1rem; line-height: 1.3;
+  .menu-tile b {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    font-size: 0.92rem; line-height: 1.25;
     color: var(--ink);
   }
-  .menu-copy small {
+  .menu-tile small {
     display: block;
-    font-size: 0.8rem; line-height: 1.45;
+    font-size: 0.75rem; line-height: 1.45;
     color: var(--ink-2);
-    margin-top: 0.15rem;
   }
-  .menu-row .arr {
-    flex: none; color: var(--ink-2);
-    transition: color 0.15s ease, transform 0.18s ease-out;
-  }
-  .menu-row:hover .arr { color: var(--accent); }
+  .menu-tile .arr { flex: none; color: var(--ink-2); transition: color 0.15s ease, transform 0.18s ease-out; }
+  .menu-tile:hover { border-color: #2a4634; background: rgba(76, 212, 100, 0.05); }
+  .menu-tile:hover .arr { color: var(--accent); }
   @media (prefers-reduced-motion: no-preference) {
-    .menu-row:hover .arr, .menu-row:focus-visible .arr { transform: translateX(3px); }
+    .menu-tile:hover .arr, .menu-tile:focus-visible .arr { transform: translateX(3px); }
   }
-  .hero-side .btn { width: 100%; padding: 1.1rem 1.7rem; font-size: 0.95rem; }
   .hero-side .small-print {
     width: 100%; box-sizing: border-box;
-    margin-top: 0; padding-top: 1.1rem;
-    border-top: 1px solid var(--line-soft);
+    margin-top: 0;
   }
+  .hero-side .btn { width: 100%; padding: 1.1rem 1.7rem; font-size: 0.95rem; }
   .hero .pill {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-family: "Chakra Petch", sans-serif;
@@ -453,10 +468,11 @@
   /* multiplayer: the server list, rows with a signal and a player count */
   .srv-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; }
   .srv-row + .srv-row { border-top: 1px solid var(--line-soft); }
-  .srv-ic { width: 0.95rem; height: 0.95rem; flex: none; border: 1px solid; }
+  .srv-ic { width: 1.3rem; height: 1.3rem; flex: none; border: 1px solid; }
   .srv-ic.a { background: #2e5d43; border-color: #3a7355; }
   .srv-ic.b { background: #274d3c; border-color: #35604a; }
   .srv-ic.c { background: #4a5d2e; border-color: #5c7340; }
+  img.srv-ic { object-fit: cover; border-color: var(--line); padding: 1px; }
   .srv-meta { min-width: 0; flex: 1; display: grid; gap: 0.05rem; }
   .srv-meta b { font-size: 0.75rem; line-height: 1.2; color: var(--ink); }
   .srv-meta small {
@@ -497,9 +513,9 @@
   .invite-copy { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.7rem; color: var(--ink-2); }
   .invite-copy svg { display: block; flex: none; }
   .joiner { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.7rem; border-top: 1px solid var(--line-soft); }
-  .ava { width: 1.1rem; height: 1.1rem; flex: none; border: 1px solid; }
-  .ava.a1 { background: linear-gradient(135deg, #35704f, #2a5540); border-color: #3a7355; }
-  .ava.a2 { background: linear-gradient(135deg, #5d7a2e, #465c26); border-color: #6a8a3a; }
+  /* the joiner avatars are the game's own skins (steve and alex from our
+     boot archive), face plus hat layers rendered to a 32px tile */
+  .ava { width: 1.6rem; height: 1.6rem; flex: none; border: 1px solid var(--line); padding: 1px; }
   .j-meta, .acct-meta { min-width: 0; flex: 1; display: grid; }
   .j-meta b, .acct-meta b { font-size: 0.75rem; line-height: 1.2; color: var(--ink); }
   .j-meta small, .acct-meta small { font-size: 0.7rem; color: var(--ink-2); }
@@ -705,10 +721,25 @@
     /* touch-sized rows and buttons in the stacked layout */
     .foot-col ul { gap: 0; }
     .foot-col a { display: block; padding: 0.7rem 0; }
-    /* the nav Play button is the one small button left: keep it tap sized */
-    .btn.small { padding: 0.9rem 1.5rem; }
+    /* the nav Play and Sign in buttons: keep them tap sized, and tighten
+       the row so wordmark, chip and both buttons fit a 320 screen */
+    .nav-in { gap: 0.9rem; }
+    .btn.small { padding: 0.9rem 1.1rem; }
+    .who { min-width: 3rem; }
     .url { max-width: none; }
     .tabs .tab { max-width: none; }
+  }
+  @media (max-width: 30rem) {
+    /* the two destination tiles stack when a phone is narrow */
+    .menu-tiles { grid-template-columns: minmax(0, 1fr); }
+    /* and the top bar compresses: the wordmark drops to the mark alone,
+       the identity chip ellipsizes, both buttons stay tap sized */
+    .nav-in { gap: 0.8rem; }
+    .wordmark { font-size: 0; }
+    .wordmark .mark { width: 1.9rem; height: 1.55rem; margin-right: 0; }
+    .who { min-width: 0; font-size: 0.75rem; gap: 0.35rem; }
+    .who-name { max-width: 5.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn.small { padding: 0.9rem 0.9rem; letter-spacing: 0.04em; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -722,6 +753,8 @@
       <span class="wordmark"><img class="mark" src="logo/globe-gap-cube.svg" alt="" width="34" height="28">webcraft</span>
       <a class="link" href="#features">Features</a>
       <a class="link" href="#how">How it works</a>
+      <span class="who" id="nav-who" aria-live="polite"><span class="who-dot" aria-hidden="true"></span><span class="who-name">Guest</span></span>
+      <a class="btn ghost small" href="/play/?signin=1">Sign in</a>
       <a class="btn small" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
     </div>
   </nav>
@@ -746,23 +779,20 @@
         </span>
         <h1>Play <em class="hl">Minecraft</em> in your browser.</h1>
       </div>
-      <div class="hero-side">
-        <ul class="hero-menu">
-          <li>
-            <a class="menu-row" href="/play/">
-              <span class="menu-copy"><b>Play as a guest</b><small>No account needed. Pick a name and play.</small></span>
-              <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8h10M9 3.5 13.5 8 9 12.5"/></svg>
-            </a>
-          </li>
-          <li>
-            <a class="menu-row" href="/play/">
-              <span class="menu-copy"><b>Sign in with Microsoft</b><small>Your credentials go to Microsoft, never to this site.</small></span>
-              <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8h10M9 3.5 13.5 8 9 12.5"/></svg>
-            </a>
-          </li>
-        </ul>
-        <a class="btn" href="/play/"><span class="dot"></span>Play</a>
+      <div class="hero-side" role="group" aria-label="Play menu">
+        <span class="menu-tag">Play</span>
+        <div class="menu-tiles">
+          <a class="menu-tile" href="/play/?guest=1">
+            <b>Play as a guest <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.4 2.6 13.2 8 3.4 13.4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></b>
+            <small>No account needed. Pick a name and play.</small>
+          </a>
+          <a class="menu-tile" href="/play/?signin=1">
+            <b>Sign in with Microsoft <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.4 2.6 13.2 8 3.4 13.4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></b>
+            <small>Your credentials go to Microsoft, never to this site.</small>
+          </a>
+        </div>
         <p class="small-print">Nothing to install. You bring your own Microsoft account that owns Minecraft.</p>
+        <a class="btn" href="/play/"><span class="dot"></span>Play</a>
       </div>
     </div>
     <div class="shot-wrap">
@@ -804,17 +834,21 @@
         </div>
         <div class="feat-ui win" aria-hidden="true">
           <div class="win-bar"><span>Server list</span><span class="grow"></span><i class="win-sq"></i><i class="win-sq"></i></div>
+          <!-- Hypixel's icon and counts are real, from a status ping through
+               the production bridge (generation: Jan 1 2027): an illustrative
+               snapshot, not a live counter. mc.rotator.dev answers the ping
+               without a favicon, so its row keeps the fallback square. -->
           <div class="srv-row">
-            <span class="srv-ic a"></span>
+            <img class="srv-ic" src="assets/srv-hypixel.png" alt="" width="64" height="64">
             <span class="srv-meta"><b>Hypixel Network</b><small>mc.hypixel.net</small></span>
             <span class="srv-sig"><i></i><i></i><i></i><i></i></span>
-            <span class="srv-n">18,432</span>
+            <span class="srv-n">19,652</span>
           </div>
           <div class="srv-row">
             <span class="srv-ic b"></span>
-            <span class="srv-meta"><b>VenityMC</b><small>play.venitymc.com</small></span>
+            <span class="srv-meta"><b>mc.rotator.dev <span class="srv-tag">SRV</span></b><small>Paper 1.21.11</small></span>
             <span class="srv-sig weak"><i></i><i></i><i></i><i></i></span>
-            <span class="srv-n">2,041</span>
+            <span class="srv-n">1 / 20</span>
           </div>
           <div class="srv-row">
             <span class="srv-ic c"></span>
@@ -842,12 +876,12 @@
             </span>
           </div>
           <div class="joiner">
-            <span class="ava a1"></span>
+            <img class="ava" src="assets/head-steve.png" alt="" width="32" height="32">
             <span class="j-meta"><b>Steve_01</b><small>joined just now</small></span>
             <span class="win-dot"></span>
           </div>
           <div class="joiner">
-            <span class="ava a2"></span>
+            <img class="ava" src="assets/head-alex.png" alt="" width="32" height="32">
             <span class="j-meta"><b>Alex_42</b><small>joined 2 min ago</small></span>
             <span class="win-dot"></span>
           </div>
@@ -862,7 +896,7 @@
         <div class="feat-ui win" aria-hidden="true">
           <div class="win-bar"><span>Account</span><span class="grow"></span><i class="win-sq"></i><i class="win-sq"></i></div>
           <div class="acct">
-            <span class="ava a1"></span>
+            <img class="ava" src="assets/head-steve.png" alt="" width="32" height="32">
             <span class="acct-meta"><b>Steve_01</b><small>Microsoft account</small></span>
             <span class="win-dot"></span>
           </div>
@@ -905,10 +939,7 @@
         <p class="cap">Open the page in a browser tab, with nothing to download or install.</p>
       </div>
 
-      <svg class="flow-arrow" width="44" height="16" viewBox="0 0 44 16" fill="none" aria-hidden="true" focusable="false">
-        <path d="M0 8h35" stroke="#2f9c4a" stroke-width="1.5"/>
-        <path d="M31 3l8 5-8 5" stroke="#2f9c4a" stroke-width="1.5" stroke-linejoin="round"/>
-      </svg>
+      <svg class="flow-arrow" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.6 2.8 16.4 10 4.6 17.2Z" fill="#2f9c4a" stroke="#2f9c4a" stroke-width="2.4" stroke-linejoin="round"/></svg>
 
       <div class="step">
         <span class="num">02</span>
@@ -916,7 +947,7 @@
           <div class="win-bar"><span>Account</span><span class="grow"></span><i class="win-sq"></i><i class="win-sq"></i></div>
           <div class="ms-btn">Sign in with Microsoft</div>
           <div class="ms-state">
-            <span class="ava a1"></span>
+            <img class="ava" src="assets/head-steve.png" alt="" width="32" height="32">
             <span class="j-meta"><b>Steve_01</b><small>Signed in with Microsoft</small></span>
             <span class="win-dot"></span>
           </div>
@@ -924,10 +955,7 @@
         <p class="cap">Sign in with your Microsoft account, the one that owns Minecraft.</p>
       </div>
 
-      <svg class="flow-arrow" width="44" height="16" viewBox="0 0 44 16" fill="none" aria-hidden="true" focusable="false">
-        <path d="M0 8h35" stroke="#2f9c4a" stroke-width="1.5"/>
-        <path d="M31 3l8 5-8 5" stroke="#2f9c4a" stroke-width="1.5" stroke-linejoin="round"/>
-      </svg>
+      <svg class="flow-arrow" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.6 2.8 16.4 10 4.6 17.2Z" fill="#2f9c4a" stroke="#2f9c4a" stroke-width="2.4" stroke-linejoin="round"/></svg>
 
       <div class="step">
         <span class="num">03</span>
@@ -999,6 +1027,29 @@
         // focus-within keeps the card open on its own: drop focus too
         if (document.activeElement === btn) btn.blur();
       });
+    })();
+    // the nav identity chip: read the account state the same way the play
+    // page does (the horizon-auth IndexedDB, then the guest name in
+    // localStorage). Any failure just leaves the quiet Guest default.
+    (() => {
+      const el = document.getElementById("nav-who");
+      if (!el) return;
+      const name = el.querySelector(".who-name");
+      (async () => {
+        let who = null, signed = false;
+        try {
+          const db = await new Promise((res, rej) => { const r = indexedDB.open("horizon-auth"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+          const prof = await new Promise((res, rej) => { const tx = db.transaction("auth", "readonly"); const rq = tx.objectStore("auth").get("current"); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); });
+          const n = prof && (prof.profile && prof.profile.name || prof.name);
+          if (n) { who = n; signed = true; }
+        } catch (e) { /* no account record: fall through */ }
+        if (!who) {
+          try { who = localStorage.getItem("webcraft-player-name"); } catch (e) { /* storage blocked */ }
+        }
+        if (who && signed) { el.classList.add("signed"); name.textContent = who; el.title = "Signed in"; }
+        else if (who) { name.textContent = who; el.title = "Playing as a guest"; }
+        // else: the reserved Guest default already shows
+      })();
     })();
   </script>
 
