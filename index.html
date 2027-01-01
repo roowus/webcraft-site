@@ -164,16 +164,69 @@
     font-size: 0.95rem; font-weight: 500;
   }
   .nav a.link:hover { color: var(--ink); }
-  /* the identity chip: who the nav thinks you are, quiet on purpose. The
+  /* the identity chip: who the nav thinks you are. The head is the
+     account's own skin face when signed in (cropped client side), the
+     Steve head otherwise; clicking it opens a small account menu. The
      name slot is reserved so the async read never shifts the layout */
-  .who {
+  .who-menu { position: relative; display: inline-flex; }
+  .who-btn {
     display: inline-flex; align-items: center; gap: 0.45rem;
     font-size: 0.8rem; color: var(--ink-2);
-    justify-content: flex-end; min-width: 4.2rem;
+    background: transparent; border: 1px solid transparent; border-radius: var(--radius-s);
+    padding: 0.45rem 0.6rem; min-height: 2.5rem; box-sizing: border-box;
+    cursor: pointer;
+    font-family: inherit;
   }
-  .who-dot { width: 0.45rem; height: 0.45rem; background: var(--line); flex: none; }
-  .who.signed { color: var(--ink); }
-  .who.signed .who-dot { background: var(--accent); }
+  .who-btn:hover { color: var(--ink); border-color: var(--line-soft); }
+  .who-head {
+    width: 1.5rem; height: 1.5rem; flex: none;
+    border: 1px solid var(--line); border-radius: 2px;
+    padding: 1px; box-sizing: border-box; background: var(--panel-2);
+    image-rendering: pixelated;
+  }
+  .who-name {
+    min-width: 3.6rem; text-align: left;
+    max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .who-btn.signed { color: var(--ink); }
+  .who-card {
+    position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 6;
+    display: none;
+    min-width: 15rem; max-width: min(16rem, calc(100vw - 2.5rem));
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.4rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+  .who-menu.open .who-card { display: block; }
+  .who-id {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.55rem 0.6rem;
+  }
+  .who-id .who-meta b { display: block; font-size: 0.85rem; color: var(--ink); line-height: 1.3; }
+  .who-id .who-meta small { display: block; font-size: 0.7rem; color: var(--ink-2); line-height: 1.4; }
+  .who-sect-t {
+    display: block;
+    font-family: "Chakra Petch", sans-serif; font-weight: 700;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-2);
+    padding: 0.55rem 0.6rem 0.3rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  .who-act {
+    display: flex; align-items: center; gap: 0.6rem;
+    width: 100%; box-sizing: border-box;
+    padding: 0.55rem 0.6rem;
+    background: transparent; border: 0; border-radius: var(--radius-s);
+    font: inherit; font-size: 0.8rem; color: var(--ink);
+    text-decoration: none; text-align: left;
+    cursor: pointer;
+  }
+  .who-act:hover { background: rgba(76, 212, 100, 0.08); }
+  .who-act .arr { margin-left: auto; color: var(--ink-2); }
+  .who-act.danger { color: #d8b96a; }
+  .who-sect { border-top: 1px solid var(--line-soft); padding-bottom: 0.2rem; }
 
   /* ---------- buttons: the play triangle signature ---------- */
   .btn {
@@ -225,13 +278,12 @@
     gap: clamp(2rem, 5vw, 4rem);
   }
   .hero-copy { display: grid; gap: 1.6rem; justify-items: start; }
-  /* the right column is the launcher: a segmented panel, a small PLAY
-     label up top, two destination tiles (each its own way in: the guest
-     row opens the name row ready to type, the sign-in row starts the
-     popup directly), the fine print as the quiet qualifier, and the
-     full-width PLAY button as the panel's last element. Centered against
-     the headline stack so the panel reads as a deliberate counterpart,
-     not something that drifted off the baseline */
+  /* the right column is the launcher: a small PLAY label up top, a chooser
+     for the way in (Guest or Microsoft account, last choice remembered),
+     the fine print as the quiet qualifier, and one full-width PLAY button
+     that performs the chosen mode. One chooser, one action. Centered
+     against the headline stack so the panel reads as a deliberate
+     counterpart, not something that drifted off the baseline */
   .hero-side {
     align-self: center;
     display: grid; gap: 0.9rem;
@@ -247,33 +299,30 @@
     color: var(--ink-2);
     display: flex; align-items: center; gap: 0.7rem;
   }
-  .menu-tag::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
-  .menu-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; }
-  .menu-tile {
-    display: flex; flex-direction: column; gap: 0.4rem;
-    padding: 0.85rem 0.9rem;
+  .seg {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px;
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: var(--radius-s);
-    text-decoration: none;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    padding: 3px;
   }
-  .menu-tile b {
-    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-    font-size: 0.92rem; line-height: 1.25;
-    color: var(--ink);
-  }
-  .menu-tile small {
-    display: block;
-    font-size: 0.75rem; line-height: 1.45;
+  .seg-btn {
+    padding: 0.6rem 0.5rem;
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 700; font-size: 0.75rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--ink-2);
+    background: transparent;
+    border: 0; border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
   }
-  .menu-tile .arr { flex: none; color: var(--ink-2); transition: color 0.15s ease, transform 0.18s ease-out; }
-  .menu-tile:hover { border-color: #2a4634; background: rgba(76, 212, 100, 0.05); }
-  .menu-tile:hover .arr { color: var(--accent); }
-  @media (prefers-reduced-motion: no-preference) {
-    .menu-tile:hover .arr, .menu-tile:focus-visible .arr { transform: translateX(3px); }
+  .seg-btn[aria-checked="true"] {
+    background: rgba(76, 212, 100, 0.16);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px #2a4634;
   }
+  .seg-btn:hover { color: var(--ink); }
   .hero-side .small-print {
     width: 100%; box-sizing: border-box;
     margin-top: 0;
@@ -725,20 +774,20 @@
        the row so wordmark, chip and both buttons fit a 320 screen */
     .nav-in { gap: 0.9rem; }
     .btn.small { padding: 0.9rem 1.1rem; }
-    .who { min-width: 3rem; }
+    .who-name { min-width: 0; }
     .url { max-width: none; }
     .tabs .tab { max-width: none; }
   }
   @media (max-width: 30rem) {
-    /* the two destination tiles stack when a phone is narrow */
-    .menu-tiles { grid-template-columns: minmax(0, 1fr); }
-    /* and the top bar compresses: the wordmark drops to the mark alone,
-       the identity chip ellipsizes, both buttons stay tap sized */
+    /* the chooser stays two segments but tighter, and the top bar
+       compresses: the wordmark drops to the mark alone, the chip
+       ellipsizes, both buttons stay tap sized */
+    .seg-btn { padding: 0.55rem 0.4rem; }
     .nav-in { gap: 0.8rem; }
     .wordmark { font-size: 0; }
     .wordmark .mark { width: 1.9rem; height: 1.55rem; margin-right: 0; }
-    .who { min-width: 0; font-size: 0.75rem; gap: 0.35rem; }
-    .who-name { max-width: 5.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .who-btn { font-size: 0.75rem; gap: 0.35rem; padding: 0.45rem 0.45rem; }
+    .who-name { max-width: 5.5rem; }
     .btn.small { padding: 0.9rem 0.9rem; letter-spacing: 0.04em; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -753,7 +802,25 @@
       <span class="wordmark"><img class="mark" src="logo/globe-gap-cube.svg" alt="" width="34" height="28">webcraft</span>
       <a class="link" href="#features">Features</a>
       <a class="link" href="#how">How it works</a>
-      <span class="who" id="nav-who" aria-live="polite"><span class="who-dot" aria-hidden="true"></span><span class="who-name">Guest</span></span>
+      <div class="who-menu" id="nav-who">
+        <button class="who-btn" type="button" aria-expanded="false" aria-haspopup="menu">
+          <img class="who-head" src="assets/head-steve.png" alt="" width="24" height="24">
+          <span class="who-name">Guest</span>
+        </button>
+        <span class="who-card" role="menu" aria-label="Account">
+          <span class="who-id">
+            <img class="who-head" src="assets/head-steve.png" alt="" width="24" height="24">
+            <span class="who-meta"><b class="who-id-name">Guest</b><small class="who-id-state">Playing as a guest</small></span>
+          </span>
+          <span class="who-sect" data-accounts hidden>
+            <span class="who-sect-t">Switch account</span>
+            <span class="who-sect-list"></span>
+          </span>
+          <a class="who-act" role="menuitem" href="/play/?signin=1">Sign in with Microsoft
+            <svg class="arr" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.4 2.6 13.2 8 3.4 13.4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+          <button class="who-act" role="menuitem" type="button" data-signout>Sign out</button>
+        </span>
+      </div>
       <a class="btn ghost small" href="/play/?signin=1">Sign in</a>
       <a class="btn small" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
     </div>
@@ -781,15 +848,9 @@
       </div>
       <div class="hero-side" role="group" aria-label="Play menu">
         <span class="menu-tag">Play</span>
-        <div class="menu-tiles">
-          <a class="menu-tile" href="/play/?guest=1">
-            <b>Play as a guest <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.4 2.6 13.2 8 3.4 13.4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></b>
-            <small>No account needed. Pick a name and play.</small>
-          </a>
-          <a class="menu-tile" href="/play/?signin=1">
-            <b>Sign in with Microsoft <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.4 2.6 13.2 8 3.4 13.4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></b>
-            <small>Your credentials go to Microsoft, never to this site.</small>
-          </a>
+        <div class="seg" role="radiogroup" aria-label="How to play">
+          <button class="seg-btn" type="button" role="radio" aria-checked="true" data-mode="guest">Guest</button>
+          <button class="seg-btn" type="button" role="radio" aria-checked="false" data-mode="msa">Microsoft account</button>
         </div>
         <p class="small-print">Nothing to install. You bring your own Microsoft account that owns Minecraft.</p>
         <a class="btn" href="/play/"><span class="dot"></span>Play</a>
@@ -1035,26 +1096,188 @@
     })();
     // the nav identity chip: read the account state the same way the play
     // page does (the horizon-auth IndexedDB, then the guest name in
-    // localStorage). Any failure just leaves the quiet Guest default.
+    // localStorage). The head is the account's own skin face, cropped
+    // client side (8x8 face plus hat layer, cached); the Steve head from
+    // our assets otherwise. Clicking the chip opens a small account menu.
+    // The auth agent's multi-account store lands in parallel: the switch
+    // section renders whatever account list the store carries and hides
+    // itself when there is nothing to switch between.
     (() => {
       const el = document.getElementById("nav-who");
       if (!el) return;
-      const name = el.querySelector(".who-name");
-      (async () => {
-        let who = null, signed = false;
-        try {
-          const db = await new Promise((res, rej) => { const r = indexedDB.open("horizon-auth"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-          const prof = await new Promise((res, rej) => { const tx = db.transaction("auth", "readonly"); const rq = tx.objectStore("auth").get("current"); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); });
-          const n = prof && (prof.profile && prof.profile.name || prof.name);
-          if (n) { who = n; signed = true; }
-        } catch (e) { /* no account record: fall through */ }
-        if (!who) {
-          try { who = localStorage.getItem("webcraft-player-name"); } catch (e) { /* storage blocked */ }
+      const btn = el.querySelector(".who-btn");
+      const card = el.querySelector(".who-card");
+      const chipName = el.querySelector(".who-name");
+      const chipHead = el.querySelector(".who-head");
+      const idName = el.querySelector(".who-id-name");
+      const idState = el.querySelector(".who-id-state");
+      const idHead = card.querySelector(".who-id .who-head");
+      const sect = el.querySelector("[data-accounts]");
+      const sectList = el.querySelector(".who-sect-list");
+      const STEVE = "assets/head-steve.png";
+      const CACHE = "webcraft-face-cache";
+      const DB = "horizon-auth", STORE = "auth";
+
+      const idb = (mode, fn) => new Promise((res, rej) => {
+        const r = indexedDB.open(DB);
+        r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
+        r.onsuccess = () => {
+          try { const tx = r.result.transaction(STORE, mode); fn(tx.objectStore(STORE), res, rej); }
+          catch (e) { rej(e); }
+        };
+        r.onerror = () => rej(r.error);
+      });
+      const storeGet = (k) => idb("readonly", (s, res) => { const q = s.get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+      const storeAll = () => idb("readonly", (s, res) => { const q = s.getAll ? s.getAll() : null; if (!q) return res([]); q.onsuccess = () => res(q.result ?? []); q.onerror = () => rej(q.error); });
+      const storePut = (v, k) => idb("readwrite", (s, res) => { const q = s.put(v, k); q.onsuccess = () => res(); q.onerror = () => rej(q.error); });
+      const storeDel = (k) => idb("readwrite", (s, res) => { const q = s.delete(k); q.onsuccess = () => res(); q.onerror = () => rej(q.error); });
+
+      // crop a skin url to the head tile: the 8x8 face plus the hat layer
+      // over it, drawn at 24px (3x, crisp), cached by skin url
+      const faceCache = {};
+      const faceOf = (url) => new Promise((res) => {
+        if (!url) return res(null);
+        if (faceCache[url]) return res(faceCache[url]);
+        let cached = null;
+        try { cached = JSON.parse(localStorage.getItem(CACHE) ?? "{}")[url] ?? null; } catch (e) {}
+        if (cached) { faceCache[url] = cached; return res(cached); }
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const c = document.createElement("canvas");
+            c.width = 24; c.height = 24;
+            const g = c.getContext("2d");
+            g.imageSmoothingEnabled = false;
+            // face at (8,8) and hat layer at (40,8), each 8x8
+            g.drawImage(img, 8, 8, 8, 8, 0, 0, 24, 24);
+            g.drawImage(img, 40, 8, 8, 8, 0, 0, 24, 24);
+            const data = c.toDataURL("image/png");
+            faceCache[url] = data;
+            try {
+              const all = JSON.parse(localStorage.getItem(CACHE) ?? "{}");
+              all[url] = data;
+              localStorage.setItem(CACHE, JSON.stringify(all));
+            } catch (e) { /* cache is best effort */ }
+            res(data);
+          } catch (e) { res(null); /* tainted canvas or a bad skin */ }
+        };
+        img.onerror = () => res(null);
+        img.src = url;
+      });
+
+      const setChip = (rec) => {
+        const n = rec && (rec.profile && rec.profile.name || rec.name) || null;
+        const skinUrl = rec && rec.profile && rec.profile.skin && rec.profile.skin.url || null;
+        el.classList.toggle("signed", !!n);
+        if (n) {
+          chipName.textContent = n;
+          idName.textContent = n;
+          idState.textContent = "Signed in with Microsoft";
+          btn.title = "Account";
+        } else {
+          let guest = null;
+          try { guest = localStorage.getItem("webcraft-player-name"); } catch (e) {}
+          chipName.textContent = guest ?? "Guest";
+          idName.textContent = guest ?? "Guest";
+          idState.textContent = guest ? "Playing as a guest" : "Not signed in";
+          btn.title = guest ? "Playing as a guest" : "Not signed in";
         }
-        if (who && signed) { el.classList.add("signed"); name.textContent = who; el.title = "Signed in"; }
-        else if (who) { name.textContent = who; el.title = "Playing as a guest"; }
-        // else: the reserved Guest default already shows
-      })();
+        faceOf(skinUrl).then((f) => {
+          const src = f ?? STEVE;
+          chipHead.src = src;
+          idHead.src = src;
+        });
+      };
+
+      const renderAccounts = async (currentKey) => {
+        let list = [];
+        try { list = (await storeAll()).filter((a) => a && (a.profile || a.name)); } catch (e) { list = []; }
+        const others = list.filter((a) => {
+          const n = a.profile && a.profile.name || a.name;
+          const cur = currentKey && (currentKey.profile && currentKey.profile.name || currentKey.name);
+          return n && n !== cur;
+        });
+        sect.hidden = others.length === 0;
+        sectList.textContent = "";
+        for (const a of others) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "who-act";
+          b.textContent = a.profile && a.profile.name || a.name;
+          b.addEventListener("click", async () => {
+            try { await storePut(a, "current"); } catch (e) { /* the switch is best effort */ }
+            el.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+            setChip(a);
+          });
+          sectList.appendChild(b);
+        }
+      };
+
+      const refresh = async () => {
+        let rec = null;
+        try { rec = await storeGet("current"); } catch (e) { /* no record */ }
+        await renderAccounts(rec);
+        setChip(rec);
+      };
+      refresh();
+
+      // the menu: click to open, outside click and Escape close
+      const setOpen = (open) => {
+        el.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      };
+      btn.addEventListener("click", () => setOpen(!el.classList.contains("open")));
+      document.addEventListener("click", (e) => { if (!el.contains(e.target)) setOpen(false); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || !el.classList.contains("open")) return;
+        setOpen(false);
+        btn.focus();
+      });
+      el.querySelector("[data-signout]").addEventListener("click", async () => {
+        try { await storeDel("current"); } catch (e) { /* nothing to clear */ }
+        try { localStorage.removeItem("webcraft-player-name"); } catch (e) {}
+        el.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        setChip(null);
+        await renderAccounts(null);
+      });
+    })();
+
+    // the play menu's chooser: one way in, remembered; the PLAY button
+    // below performs the selected mode
+    (() => {
+      const seg = document.querySelector(".hero-side .seg");
+      const play = document.querySelector(".hero-side .btn");
+      if (!seg || !play) return;
+      const HREF = { guest: "/play/?guest=1", msa: "/play/?signin=1" };
+      const apply = (mode) => {
+        for (const b of seg.querySelectorAll(".seg-btn")) {
+          b.setAttribute("aria-checked", String(b.dataset.mode === mode));
+        }
+        play.href = HREF[mode] ?? HREF.guest;
+      };
+      let mode = "guest";
+      try { mode = localStorage.getItem("webcraft-play-mode") ?? "guest"; } catch (e) {}
+      if (!HREF[mode]) mode = "guest";
+      apply(mode);
+      for (const b of seg.querySelectorAll(".seg-btn")) {
+        b.addEventListener("click", () => {
+          mode = b.dataset.mode;
+          apply(mode);
+          try { localStorage.setItem("webcraft-play-mode", mode); } catch (e) {}
+        });
+      }
+      seg.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        const next = mode === "guest" ? "msa" : "guest";
+        mode = next;
+        apply(mode);
+        try { localStorage.setItem("webcraft-play-mode", mode); } catch (err) {}
+        seg.querySelector(`[data-mode="${next}"]`).focus();
+        e.preventDefault();
+      });
     })();
   </script>
 
