@@ -216,7 +216,8 @@
     font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   }
   .hero .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
-  .hero .cta-row .btn { padding: 1.15rem 2.3rem; font-size: 0.95rem; }
+  /* the one hero action now stands alone: widen it so it holds the row */
+  .hero .cta-row .btn { padding: 1.15rem 3.4rem; font-size: 0.95rem; }
   .hero .small-print {
     font-size: 0.8rem; color: var(--ink-2);
   }
@@ -262,7 +263,7 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .tabs .tab .fav {
-    width: 0.62rem; height: 0.62rem;
+    width: 1rem; height: 1rem;
     background: url("logo/favicon.svg") center/contain no-repeat;
     flex: none;
   }
@@ -292,6 +293,7 @@
   /* ---------- feature cards ---------- */
   .features { padding-block: clamp(3.5rem, 8vh, 6rem) clamp(2rem, 4vh, 3rem); }
   .features .head { max-width: 46rem; margin-bottom: clamp(2rem, 4vh, 3rem); }
+  .features .head .eyebrow { display: block; margin-bottom: 0.5rem; }
   .features .head h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.1; margin-bottom: 0.7rem; }
   .features .head p { color: var(--ink-2); }
   .cards {
@@ -374,7 +376,7 @@
   .status { padding-bottom: clamp(4rem, 8vh, 6rem); }
   .status-panel {
     display: grid;
-    grid-template-columns: 1.3fr auto;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center; gap: 2rem;
     background: var(--panel);
     border: 1px solid var(--line);
@@ -391,8 +393,6 @@
     content: ""; width: 0.5rem; height: 0.5rem; flex: none;
     background: var(--accent-2); transform: translateY(-1px);
   }
-  .status-panel .cta { justify-self: end; }
-  .status-panel .cta .btn { padding: 1.3rem 2.4rem; font-size: 1rem; }
 
   /* ---------- footer ---------- */
   footer {
@@ -434,11 +434,11 @@
     .how .col { padding: 1.6rem 0; }
     .how .col + .col { border-left: 0; border-top: 1px solid var(--line-soft); }
     .status-panel { grid-template-columns: minmax(0, 1fr); }
-    .status-panel .cta { justify-self: start; }
     .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
     /* touch-sized rows and buttons in the stacked layout */
     .foot-col ul { gap: 0; }
     .foot-col a { display: block; padding: 0.7rem 0; }
+    /* the nav Play button is the one small button left: keep it tap sized */
     .btn.small { padding: 0.9rem 1.5rem; }
     .url { max-width: none; }
     .tabs .tab { max-width: none; }
@@ -472,7 +472,6 @@
       <h1>Play <em class="hl">Minecraft</em> in your browser</h1>
       <p class="lede">webcraft is a free, open-source Minecraft client that runs entirely in a browser tab. No install, no download. Your machine renders the world, your Microsoft account signs you in, and your friends join from a link.</p>
       <div class="cta-row">
-        <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play now</a>
         <a class="btn ghost" href="#how">See how it works</a>
       </div>
       <p class="small-print">Nothing to install. You bring your own Microsoft account that owns Minecraft.</p>
@@ -569,9 +568,6 @@
           <li>No game files are distributed by this site. You bring your own account.</li>
         </ul>
       </div>
-      <div class="cta">
-        <a class="btn" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
-      </div>
     </div>
   </section>
 
@@ -580,12 +576,10 @@
       <div class="foot-brand">
         <span class="wordmark"><img class="mark" src="logo/globe-gap-cube.svg" alt="" width="30" height="24">webcraft</span>
         <p>A Minecraft client for the browser. Free, open source, and honest about what it is and is not.</p>
-        <a class="btn small" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
       </div>
       <div class="foot-col">
         <h4>Project</h4>
         <ul>
-          <li><a href="https://webcraft.roow.us/play/">Play</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="#status">Status</a></li>
