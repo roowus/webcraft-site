@@ -34,10 +34,11 @@ for (const vp of [390, 768, 1440, 2560]) {
     const shot = r(".shot");
     const feats = r(".features .shell");
     const how = r("#how .shell");
-    const status = r(".status-panel");
+    // the status panel became the hero pill's tooltip (generation three):
+    // nothing to measure there anymore
     const dl = +(shot.left - feats.left).toFixed(1);
     const dr = +(feats.right - shot.right).toFixed(1);
-    return { vw: window.innerWidth, shot, feats, how, status, dLeft: dl, dRight: dr };
+    return { vw: window.innerWidth, shot, feats, how, dLeft: dl, dRight: dr };
   });
   rows.push(m);
   await page.close();
@@ -45,7 +46,6 @@ for (const vp of [390, 768, 1440, 2560]) {
 await browser.close();
 for (const m of rows) {
   const ok = m.dLeft === 0 && m.dRight === 0
-    && m.how.left === m.shot.left && m.how.right === m.shot.right
-    && m.status.left === m.shot.left && m.status.right === m.shot.right;
+    && m.how.left === m.shot.left && m.how.right === m.shot.right;
   console.log(`${m.vw}px  shot[${m.shot.left},${m.shot.right}]  features[${m.feats.left},${m.feats.right}]  dL=${m.dLeft} dR=${m.dRight}  ${ok ? "ALIGNED" : "MISALIGNED"}`);
 }
