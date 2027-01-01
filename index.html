@@ -5,17 +5,20 @@
   Revision eight restructures revision seven in dawn.gg's direction (the
   owner's ask). Five traits adopted from dawn, none of their content or
   assets: (1) an asymmetric hero, an oversized left-aligned headline with
-  the lede, CTA and fine print in a right column, product shot full width
-  below; (2) sections as large rounded panels floating on the near-black
+  a launcher-style play menu in the right column (menu rows for guest and
+  Microsoft sign-in, one full-width PLAY at the bottom, the fine print
+  quiet under a hairline; the old lede moved to the status panel),
+  product shot full width below; (2) sections as large rounded panels floating on the near-black
   page instead of full-bleed strips; (3) short declarative headings ending
   in a period, at a bigger tighter display scale, no eyebrow labels;
   (4) tag chips for the capability keywords, used once in the features
-  head; (5) a down-arrow affordance on in-page anchors and an all-caps
+  head; (5) an arrow affordance on the play menu's rows and an all-caps
   non-affiliation line in the footer bottom bar.
   What is kept from the committed DNA: green on dark #060a08, Chakra Petch
   display over Space Grotesk body, rounded UI containers against square
   cubes, the filled play triangle as the one CTA signature, the honest
-  counters and copy. Exactly one Play button, the sticky nav one. Sections:
+  counters and copy. The hero menu's PLAY is the primary action, the nav
+  one is navigation. Sections:
   nav, asymmetric hero with the real screenshot, three features in a panel,
   each shown as a miniature fake UI in the site's own tokens: a wide
   multiplayer feature with a server-list window and the working join code
@@ -212,18 +215,50 @@
     gap: clamp(2rem, 5vw, 4rem);
   }
   .hero-copy { display: grid; gap: 1.6rem; justify-items: start; }
-  /* the right column sits its content on the same rounded panel surface the
-     sections use: lede, CTA, then the fine print under its own quiet hairline.
-     Centered against the headline stack so the panel reads as a deliberate
+  /* the right column is the launcher: menu rows on the same rounded panel
+     surface the sections use, one big PLAY at the bottom as the launcher's
+     main action, the fine print quiet under its own hairline. Centered
+     against the headline stack so the panel reads as a deliberate
      counterpart, not something that drifted off the baseline */
   .hero-side {
     align-self: center;
-    display: grid; gap: 1.4rem; justify-items: start;
+    display: grid; gap: 1rem;
     background: rgba(10, 18, 13, 0.78);
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
-    padding: clamp(1.5rem, 2.4vw, 2rem);
+    padding: clamp(1.25rem, 2vw, 1.6rem);
   }
+  .hero-menu { list-style: none; padding: 0; }
+  .hero-menu li + li { border-top: 1px solid var(--line-soft); }
+  .menu-row {
+    display: flex; align-items: center; gap: 0.9rem;
+    padding: 0.85rem 0.9rem;
+    border-radius: var(--radius-s);
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .menu-row:hover { background: rgba(76, 212, 100, 0.07); }
+  .menu-copy { flex: 1; min-width: 0; }
+  .menu-copy b {
+    display: block;
+    font-size: 1rem; line-height: 1.3;
+    color: var(--ink);
+  }
+  .menu-copy small {
+    display: block;
+    font-size: 0.8rem; line-height: 1.45;
+    color: var(--ink-2);
+    margin-top: 0.15rem;
+  }
+  .menu-row .arr {
+    flex: none; color: var(--ink-2);
+    transition: color 0.15s ease, transform 0.18s ease-out;
+  }
+  .menu-row:hover .arr { color: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-row:hover .arr, .menu-row:focus-visible .arr { transform: translateX(3px); }
+  }
+  .hero-side .btn { width: 100%; padding: 1.1rem 1.7rem; font-size: 0.95rem; }
   .hero-side .small-print {
     width: 100%; box-sizing: border-box;
     margin-top: 0; padding-top: 1.1rem;
@@ -251,14 +286,6 @@
     letter-spacing: -0.02em;
   }
   .hero h1 .hl { color: var(--accent); font-style: normal; }
-  .hero .lede {
-    color: var(--ink-2);
-    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-    max-width: 32rem;
-  }
-  .hero .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: flex-start; }
-  .hero .cta-row .btn { padding: 1.15rem 2.3rem; font-size: 0.95rem; }
-  .btn .arr { font-weight: 400; opacity: 0.8; }
   .hero .small-print {
     font-size: 0.8rem; color: var(--ink-2);
   }
@@ -512,6 +539,13 @@
     padding: clamp(2rem, 5vw, 3.4rem);
   }
   .status-panel h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 1.1rem; }
+  /* the hero's old lede lives here now, as the one-line what-this-is under
+     the status statement */
+  .status-lede {
+    color: var(--ink-2);
+    max-width: 42rem;
+    margin: -0.3rem 0 1.5rem;
+  }
   .status-panel ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
   .status-panel li {
     display: flex; gap: 0.7rem; align-items: baseline;
@@ -578,10 +612,6 @@
     .url { max-width: none; }
     .tabs .tab { max-width: none; }
   }
-  @media (max-width: 36rem) {
-    .hero .cta-row { width: 100%; }
-    .hero .cta-row .btn { width: 100%; }
-  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
@@ -606,10 +636,21 @@
         <h1>Play <em class="hl">Minecraft</em> in your browser.</h1>
       </div>
       <div class="hero-side">
-        <p class="lede">webcraft is a free, open-source Minecraft client that runs entirely in a browser tab. No install, no download. Your machine renders the world, your Microsoft account signs you in, and your friends join from a link.</p>
-        <div class="cta-row">
-          <a class="btn ghost" href="#how">See how it works <span class="arr">&#8595;</span></a>
-        </div>
+        <ul class="hero-menu">
+          <li>
+            <a class="menu-row" href="/play/">
+              <span class="menu-copy"><b>Play as a guest</b><small>No account needed. Pick a name and play.</small></span>
+              <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8h10M9 3.5 13.5 8 9 12.5"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="menu-row" href="/play/">
+              <span class="menu-copy"><b>Sign in with Microsoft</b><small>Your credentials go to Microsoft, never to this site.</small></span>
+              <svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8h10M9 3.5 13.5 8 9 12.5"/></svg>
+            </a>
+          </li>
+        </ul>
+        <a class="btn" href="/play/"><span class="dot"></span>Play</a>
         <p class="small-print">Nothing to install. You bring your own Microsoft account that owns Minecraft.</p>
       </div>
     </div>
@@ -752,6 +793,7 @@
     <div class="status-panel">
       <div>
         <h2>Try it in your browser.</h2>
+        <p class="status-lede">webcraft is a free, open-source Minecraft client that runs entirely in a browser tab. Your machine renders the world, your Microsoft account signs you in, and your friends join from a link.</p>
         <ul>
           <li>The client is playable in testing, and testing is underway.</li>
           <li>Minecraft API approval from Mojang is pending, so sign-in may show a waiting state.</li>
