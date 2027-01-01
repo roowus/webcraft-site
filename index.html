@@ -221,7 +221,19 @@
     gap: clamp(2rem, 5vw, 4rem);
   }
   .hero-copy { display: grid; gap: 1.6rem; justify-items: start; }
-  .hero-side { display: grid; gap: 1.2rem; justify-items: start; }
+  /* the right column hangs on a left rule anchored to the headline row:
+     lede, CTA, then the fine print under its own quiet hairline */
+  .hero-side {
+    display: grid; gap: 1.6rem; justify-items: start; align-content: center;
+    align-self: stretch;
+    border-left: 1px solid var(--line);
+    padding-left: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .hero-side .small-print {
+    width: 100%; box-sizing: border-box;
+    margin-top: 0.4rem; padding-top: 1.1rem;
+    border-top: 1px solid var(--line-soft);
+  }
   .hero .pill {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-family: "Chakra Petch", sans-serif;
@@ -257,12 +269,14 @@
   }
 
   /* ---------- the real screenshot in our browser chrome ---------- */
+  /* same outer geometry as the sections' .frame below: the browser's
+     visible edges line up with the panels' edges at every width */
   .shot-wrap {
     position: relative;
-    max-width: 68rem;
+    max-width: 76rem;
     width: 100%;
     margin: clamp(1rem, 3vh, 2.5rem) auto 0;
-    padding-inline: clamp(1.25rem, 4vw, 2rem);
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
   }
   .shot-wrap::before {
     content: "";
@@ -464,6 +478,8 @@
   @media (max-width: 60rem) {
     .nav a.link { display: none; }
     .hero-in { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+    /* stacked: the anchor rule turns horizontal under the headline */
+    .hero-side { align-self: auto; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1.6rem; }
     .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .how-row { grid-template-columns: minmax(0, 1fr); }
     .how .col { padding: 1.6rem 0 0.4rem; }
