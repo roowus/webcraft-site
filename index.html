@@ -482,23 +482,112 @@
   }
   .joinbox button:hover { background: var(--accent-hi); }
 
-  /* ---------- how it works ---------- */
+  /* ---------- how it works: a left to right diagram of the same
+     miniature fake UIs as the features, arrow to arrow, stacked with
+     the arrows rotated on phones ---------- */
   .how { padding-block: 0; margin-bottom: clamp(2.5rem, 6vh, 4.5rem); }
-  .how-row {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  .how-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: clamp(0.7rem, 1.4vw, 1.2rem);
+    align-items: stretch;
     margin-top: clamp(1.8rem, 3.5vh, 2.6rem);
   }
-  .how .col { padding: 1.8rem 2rem 0.6rem; }
-  .how .col + .col { border-left: 1px solid var(--line-soft); }
-  .how .num {
+  .step { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+  .step .num {
     display: block;
     font-family: "Chakra Petch", sans-serif; font-weight: 700;
     font-size: 0.78rem; letter-spacing: 0.1em;
     color: var(--accent);
-    margin-bottom: 1rem;
   }
-  .how h3 { font-size: 1.35rem; margin-bottom: 0.45rem; }
-  .how p { color: var(--ink-2); font-size: 0.9375rem; }
+  .step-ui { flex: none; }
+  .flow-arrow { display: block; flex: none; align-self: center; }
+  .step .cap { color: var(--ink-2); font-size: 0.9375rem; }
+
+  /* step 01: the mini browser, tab and address bar over a page skeleton
+     with the play page's own loading bar */
+  .mb-tabs { display: flex; background: #050b07; padding: 0.4rem 0.5rem 0; }
+  .mb-tab {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    min-width: 0; max-width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--line); border-bottom: 0;
+    border-radius: 7px 7px 0 0;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.7rem; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mb-fav {
+    width: 0.7rem; height: 0.7rem; flex: none;
+    background: url("logo/favicon.svg") center/contain no-repeat;
+  }
+  .mb-chrome {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .mb-dots { display: flex; gap: 0.25rem; flex: none; }
+  .mb-dots i { width: 0.35rem; height: 0.35rem; border-radius: 50%; }
+  .mb-dots i:nth-child(1) { background: #ff5f57; }
+  .mb-dots i:nth-child(2) { background: #febc2e; }
+  .mb-dots i:nth-child(3) { background: #28c840; }
+  .mb-url {
+    flex: 1; min-width: 0;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.03em;
+    color: var(--ink-2);
+    background: #08100b;
+    border: 1px solid var(--line-soft);
+    border-radius: 7px;
+    padding: 0.2rem 0.5rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mb-page { display: grid; gap: 0.45rem; padding: 0.6rem; }
+  .sk-line { height: 0.45rem; border-radius: 4px; background: var(--line); }
+  .sk-line.w62 { width: 62%; }
+  .sk-line.w38 { width: 38%; }
+  .mb-load { display: grid; gap: 0.3rem; margin-top: 0.1rem; }
+  .mb-meter {
+    height: 0.4rem; border-radius: 999px; overflow: hidden;
+    background: var(--bg); border: 1px solid var(--line-soft);
+  }
+  .mb-meter i { display: block; height: 100%; background: linear-gradient(90deg, #2f9c4a, var(--accent)); }
+  .mb-load-lbl {
+    font-family: ui-monospace, "Cascadia Mono", monospace;
+    font-size: 0.7rem; color: var(--ink-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* step 02: the sign-in card, the button and the signed-in state */
+  .ms-btn {
+    margin: 0.6rem 0.7rem 0.5rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--bg);
+    text-align: center;
+    font-size: 0.75rem; font-weight: 600; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ms-state {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  /* step 03: the world picker rows leading into the in-world state,
+     with a tiny tile of the site's own screenshot */
+  .inworld {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  .world-tile {
+    width: 1.7rem; height: 1.3rem; flex: none;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: url("assets/hero-inworld.webp") center 40% / cover no-repeat;
+  }
 
   /* ---------- status and closing ---------- */
   .status { padding-bottom: clamp(3rem, 7vh, 5rem); }
@@ -565,9 +654,9 @@
     .hero-side { align-self: stretch; }
     .feats { grid-template-columns: minmax(0, 1fr); }
     .feat.wide { grid-template-columns: minmax(0, 1fr); }
-    .how-row { grid-template-columns: minmax(0, 1fr); }
-    .how .col { padding: 1.6rem 0 0.4rem; }
-    .how .col + .col { border-left: 0; border-top: 1px solid var(--line-soft); }
+    /* the how diagram stacks: the arrows turn to point down the flow */
+    .how-flow { grid-template-columns: minmax(0, 1fr); }
+    .flow-arrow { transform: rotate(90deg); justify-self: center; margin: 0.2rem 0; }
     .status-panel { grid-template-columns: minmax(0, 1fr); }
     .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
     /* touch-sized rows and buttons in the stacked layout */
@@ -728,21 +817,76 @@
   <section class="how frame" id="how">
     <div class="shell">
     <h2>How it works.</h2>
-    <div class="how-row">
-      <div class="col">
+    <!-- the same miniature fake UIs as the features section, laid out as a
+         left to right flow, arrow to arrow, stacked (arrows rotated) on phones -->
+    <div class="how-flow">
+      <div class="step">
         <span class="num">01</span>
-        <h3>Open the page</h3>
-        <p>Go to play on this site. There is nothing to download and nothing to install. The tab is the launcher.</p>
+        <div class="win step-ui" aria-hidden="true">
+          <div class="mb-tabs">
+            <span class="mb-tab"><i class="mb-fav"></i>webcraft: play</span>
+          </div>
+          <div class="mb-chrome">
+            <span class="mb-dots"><i></i><i></i><i></i></span>
+            <span class="mb-url">webcraft.roow.us/play/</span>
+          </div>
+          <div class="mb-page">
+            <span class="sk-line w62"></span>
+            <span class="sk-line w38"></span>
+            <div class="mb-load">
+              <div class="mb-meter"><i style="width:47%"></i></div>
+              <span class="mb-load-lbl">Downloading resources 47%</span>
+            </div>
+          </div>
+        </div>
+        <p class="cap">Open the page in a browser tab, with nothing to download or install.</p>
       </div>
-      <div class="col">
+
+      <svg class="flow-arrow" width="44" height="16" viewBox="0 0 44 16" fill="none" aria-hidden="true" focusable="false">
+        <path d="M0 8h35" stroke="#2f9c4a" stroke-width="1.5"/>
+        <path d="M31 3l8 5-8 5" stroke="#2f9c4a" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="step">
         <span class="num">02</span>
-        <h3>Sign in with your account</h3>
-        <p>Use your real Microsoft account, the one that owns Minecraft. Microsoft handles the sign-in directly.</p>
+        <div class="win step-ui" aria-hidden="true">
+          <div class="win-bar"><span>Account</span><span class="grow"></span><i class="win-sq"></i><i class="win-sq"></i></div>
+          <div class="ms-btn">Sign in with Microsoft</div>
+          <div class="ms-state">
+            <span class="ava a1"></span>
+            <span class="j-meta"><b>Steve_01</b><small>Signed in with Microsoft</small></span>
+            <span class="win-dot"></span>
+          </div>
+        </div>
+        <p class="cap">Sign in with your Microsoft account, the one that owns Minecraft.</p>
       </div>
-      <div class="col">
+
+      <svg class="flow-arrow" width="44" height="16" viewBox="0 0 44 16" fill="none" aria-hidden="true" focusable="false">
+        <path d="M0 8h35" stroke="#2f9c4a" stroke-width="1.5"/>
+        <path d="M31 3l8 5-8 5" stroke="#2f9c4a" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="step">
         <span class="num">03</span>
-        <h3>Create or join a world</h3>
-        <p>Start a singleplayer world, join a server like Hypixel, or share your world with an invite link and play together.</p>
+        <div class="win step-ui" aria-hidden="true">
+          <div class="win-bar"><span>Worlds</span><span class="grow"></span><i class="win-sq"></i><i class="win-sq"></i></div>
+          <div class="srv-row">
+            <span class="srv-meta"><b>Singleplayer world</b><small>your save</small></span>
+            <span class="win-dot"></span>
+          </div>
+          <div class="srv-row">
+            <span class="srv-meta"><b>Hypixel Network</b><small>mc.hypixel.net</small></span>
+          </div>
+          <div class="srv-row">
+            <span class="srv-meta"><b>Join code</b><small>irddl</small></span>
+          </div>
+          <div class="inworld">
+            <span class="world-tile"></span>
+            <span class="j-meta"><b>Singleplayer world</b><small>In world</small></span>
+            <span class="win-dot"></span>
+          </div>
+        </div>
+        <p class="cap">Pick a world, a server address or a join code, and you are playing in the tab.</p>
       </div>
     </div>
     </div>
