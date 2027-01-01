@@ -23,8 +23,8 @@
   each shown as a miniature fake UI in the site's own tokens: a wide
   multiplayer feature with a server-list window and the working join code
   box, a hosting feature with the invite chip and its joiners, an account
-  feature with the sign-in row and a GPU meter. A three step how panel, the
-  status panel, footer.
+  feature with the sign-in row and a GPU meter. A three step how panel,
+  footer. The hero pill carries the status facts in a tooltip.
   Copy carries no em or en dashes anywhere. No Mojang or Microsoft assets.
 -->
 <html lang="en">
@@ -32,7 +32,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>webcraft, a Minecraft client for the browser</title>
-<meta name="description" content="webcraft is a free, open-source Minecraft client that runs entirely in your browser. Joins real servers like Hypixel. Sign in with your Microsoft account. Minecraft API approval pending.">
+<meta name="description" content="webcraft is a free, open-source Minecraft client that runs entirely in your browser. Joins real servers like Hypixel. Sign in with your Microsoft account.">
 <meta name="theme-color" content="#060a08">
 <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/logo/favicon-32.png">
@@ -279,6 +279,45 @@
   @media (prefers-reduced-motion: no-preference) {
     .hero .pill .dot { animation: pulse 2.4s ease-in-out infinite; }
     @keyframes pulse { 50% { opacity: 0.45; } }
+  }
+  /* the pill's status tooltip: a wrapper around the pill shows a compact
+     card with the three status facts. It opens on hover, on keyboard focus
+     (focus-within reaches the button), or toggled by tap or click, and
+     closes on Escape or a click elsewhere. Anchored inside the hero so the
+     hero's own overflow: hidden never clips it. */
+  .pill-tip { position: relative; display: inline-flex; }
+  .pill-tip .pill { cursor: pointer; }
+  .pill-tip::after {
+    /* a hover bridge across the gap between pill and card */
+    content: ""; position: absolute; top: 100%; left: 0;
+    width: 100%; height: 0.6rem;
+  }
+  .pill-card {
+    position: absolute; top: calc(100% + 0.6rem); left: 0; z-index: 5;
+    display: none;
+    width: max-content;
+    max-width: min(20rem, calc(100vw - 3rem));
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+    color: var(--ink-2);
+    font-size: 0.8125rem; line-height: 1.5; font-weight: 400;
+    letter-spacing: normal; text-transform: none;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  }
+  .pill-card ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+  .pill-card li { display: flex; gap: 0.6rem; align-items: baseline; }
+  .pill-card li::before {
+    content: ""; width: 0.4rem; height: 0.4rem; flex: none;
+    background: var(--accent-2); transform: translateY(-1px);
+  }
+  .pill-tip:hover .pill-card,
+  .pill-tip:focus-within .pill-card,
+  .pill-tip.open .pill-card { display: block; }
+  /* the pill is a button now: keep it a comfortable tap target on phones */
+  @media (max-width: 30.5rem) {
+    .pill-tip .pill { padding: 0.85rem 1.25rem; }
   }
   .hero h1 {
     font-size: clamp(3rem, 6.6vw, 5.6rem);
@@ -616,35 +655,6 @@
     background: url("assets/hero-inworld.webp") center 40% / cover no-repeat;
   }
 
-  /* ---------- status and closing ---------- */
-  .status { padding-bottom: clamp(3rem, 7vh, 5rem); }
-  .status-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center; gap: 2rem;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-l);
-    padding: clamp(2rem, 5vw, 3.4rem);
-  }
-  .status-panel h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 1.1rem; }
-  /* the hero's old lede lives here now, as the one-line what-this-is under
-     the status statement */
-  .status-lede {
-    color: var(--ink-2);
-    max-width: 42rem;
-    margin: -0.3rem 0 1.5rem;
-  }
-  .status-panel ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
-  .status-panel li {
-    display: flex; gap: 0.7rem; align-items: baseline;
-    color: var(--ink-2); font-size: 0.9375rem;
-  }
-  .status-panel li::before {
-    content: ""; width: 0.5rem; height: 0.5rem; flex: none;
-    background: var(--accent-2); transform: translateY(-1px);
-  }
-
   /* ---------- footer ---------- */
   footer {
     border-top: 1px solid var(--line);
@@ -691,7 +701,6 @@
     /* the how diagram stacks: the arrows turn to point down the flow */
     .how-flow { grid-template-columns: minmax(0, 1fr); }
     .flow-arrow { transform: rotate(90deg); justify-self: center; margin: 0.2rem 0; }
-    .status-panel { grid-template-columns: minmax(0, 1fr); }
     .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
     /* touch-sized rows and buttons in the stacked layout */
     .foot-col ul { gap: 0; }
@@ -721,7 +730,20 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-in frame">
       <div class="hero-copy">
-        <span class="pill"><span class="dot"></span>Playable in testing</span>
+        <!-- additive wrapper: the pill keeps its own element and classes, the
+             tooltip hangs off the wrapper so hero merges stay clean -->
+        <span class="pill-tip">
+          <button class="pill" type="button" aria-expanded="false" aria-controls="status-tip">
+            <span class="dot"></span>Playable in testing
+          </button>
+          <span class="pill-card" id="status-tip">
+            <ul>
+              <li>The client is playable in testing.</li>
+              <li>Sign-in may show a waiting state.</li>
+              <li>No game files are distributed by this site. You bring your own account.</li>
+            </ul>
+          </span>
+        </span>
         <h1>Play <em class="hl">Minecraft</em> in your browser.</h1>
       </div>
       <div class="hero-side">
@@ -933,20 +955,6 @@
     </div>
   </section>
 
-  <section class="status frame" id="status">
-    <div class="status-panel">
-      <div>
-        <h2>Try it in your browser.</h2>
-        <p class="status-lede">webcraft is a free, open-source Minecraft client that runs entirely in a browser tab. Your machine renders the world, your Microsoft account signs you in, and your friends join from a link.</p>
-        <ul>
-          <li>The client is playable in testing, and testing is underway.</li>
-          <li>Minecraft API approval from Mojang is pending, so sign-in may show a waiting state.</li>
-          <li>No game files are distributed by this site. You bring your own account.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <footer>
     <div class="foot-grid frame">
       <div class="foot-brand">
@@ -958,7 +966,6 @@
         <ul>
           <li><a href="#features">Features</a></li>
           <li><a href="#how">How it works</a></li>
-          <li><a href="#status">Status</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -972,6 +979,28 @@
       <span>Copyright 2026 webcraft contributors.</span>
     </div>
   </footer>
+
+  <script>
+    // the hero pill's status tooltip: a tap or click toggles the card,
+    // tapping or clicking anywhere else, or Escape, closes it
+    (() => {
+      const wrap = document.querySelector(".pill-tip");
+      const btn = wrap ? wrap.querySelector(".pill") : null;
+      if (!wrap || !btn) return;
+      const set = (open) => {
+        wrap.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      };
+      btn.addEventListener("click", () => set(!wrap.classList.contains("open")));
+      document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) set(false); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        set(false);
+        // focus-within keeps the card open on its own: drop focus too
+        if (document.activeElement === btn) btn.blur();
+      });
+    })();
+  </script>
 
 </body>
 </html>
