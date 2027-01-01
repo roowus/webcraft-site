@@ -282,67 +282,38 @@
     gap: clamp(2rem, 5vw, 4rem);
   }
   .hero-copy { display: grid; gap: 1.6rem; justify-items: start; }
-  /* the right column shows the product: a miniature of the game's own
-     title screen. The blocky wordmark is our own pixel rendering (the
-     game's bitmap font is a Mojang asset, so the title look is drawn,
-     not copied), the tagline under it, then the game's two real menu
-     buttons (Singleplayer opens the name row ready to type, Multiplayer
-     opens the play card) and the game's version line at the bottom of
-     the screen. The fine print sits quiet under the screen. Centered
-     against the headline stack so the panel reads as a deliberate
-     counterpart, not something that drifted off the baseline */
+  /* the right column is the launcher card: the blocky wordmark prominent
+     (our own pixel rendering: the game's bitmap font is a Mojang asset,
+     so the title look is drawn, not copied), the tagline under it, one
+     quiet status line, the fine print, and the big PLAY button as the
+     panel's last element. Centered against the headline stack so the
+     panel reads as a deliberate counterpart, not something that drifted
+     off the baseline */
   .hero-side {
     align-self: center;
     display: grid; gap: 0.9rem;
     background: rgba(10, 18, 13, 0.78);
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
-    padding: clamp(1.25rem, 2vw, 1.6rem);
+    padding: clamp(1.4rem, 2.4vw, 2rem);
   }
-  .mini-title {
-    display: grid; gap: 1.1rem; justify-items: center;
-    background:
-      radial-gradient(120% 90% at 50% 0%, rgba(76, 212, 100, 0.10), transparent 60%),
-      #050806;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: clamp(1.6rem, 3vw, 2.4rem) clamp(1.2rem, 2.5vw, 2rem) clamp(0.9rem, 2vw, 1.2rem);
-  }
-  .mt-word { width: min(15rem, 78%); image-rendering: pixelated; }
+  .mt-word { width: min(19rem, 88%); image-rendering: pixelated; justify-self: center; }
   .mt-tag {
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 0.8rem; color: #a8e29b;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
-    letter-spacing: 0.02em;
-    margin-top: -0.3rem;
+    text-align: center;
+    font-size: 0.9rem; color: var(--ink-2);
+    margin-top: -0.5rem;
   }
-  .mt-btns { display: grid; gap: 0.55rem; width: min(14rem, 100%); margin-top: 0.2rem; }
-  .mt-btn {
-    display: flex; align-items: center; justify-content: center;
-    padding: 0.7rem 1rem;
-    font-family: "Chakra Petch", sans-serif;
-    font-weight: 700; font-size: 0.82rem;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: #e8e8e8;
-    text-shadow: 1px 1px 0 #3f3f3f;
-    background: linear-gradient(#7d7d7d, #5f5f5f);
-    border: 1px solid #111;
-    border-radius: 3px;
-    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35), inset -2px -3px 0 rgba(0, 0, 0, 0.35);
-    text-decoration: none;
-    transition: filter 0.12s ease, box-shadow 0.12s ease;
+  .mt-status {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 0.55rem;
+    font-size: 0.75rem; color: var(--ink-2);
   }
-  .mt-btn:hover { filter: brightness(1.18); box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.4), inset -2px -3px 0 rgba(0, 0, 0, 0.35), 0 0 0 1px var(--accent); }
-  .mt-ver {
-    display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; justify-content: space-between;
-    width: 100%;
-    font-size: 0.7rem; color: #8a8a8a;
-    margin-top: 0.3rem;
-  }
+  .mt-status span + span::before { content: "\b7  "; color: #4a5d4e; }
   .hero-side .small-print {
     width: 100%; box-sizing: border-box;
     margin-top: 0;
+    text-align: center;
   }
+  .hero-side .btn { width: 100%; padding: 1.15rem 1.7rem; font-size: 0.95rem; }
   .hero .pill {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-family: "Chakra Petch", sans-serif;
@@ -829,8 +800,8 @@
             <span class="who-sect-t">Switch account</span>
             <span class="who-sect-list"></span>
           </span>
-          <a class="who-act" role="menuitem" href="/play/?signin=1">Sign in with Microsoft
-            <svg class="arr" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.4 2.6 13.2 8 3.4 13.4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+          <button class="who-act" role="menuitem" type="button" data-add>Sign in
+            <svg class="arr" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.4 2.6 13.2 8 3.4 13.4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
           <button class="who-act" role="menuitem" type="button" data-signout>Sign out</button>
         </span>
       </div>
@@ -859,20 +830,14 @@
         </span>
         <h1>Play <em class="hl">Minecraft</em> in your browser.</h1>
       </div>
-      <div class="hero-side" role="group" aria-label="Play menu">
-        <div class="mini-title">
-          <img class="mt-word" src="logo/webcraft-title.svg" alt="webcraft" width="136" height="30">
-          <p class="mt-tag">a Minecraft client for the browser</p>
-          <div class="mt-btns">
-            <a class="mt-btn" href="/play/?guest=1">Singleplayer</a>
-            <a class="mt-btn" href="/play/">Multiplayer</a>
-          </div>
-          <div class="mt-ver">
-            <span>webcraft 26.4</span>
-            <span>Not affiliated with Mojang or Microsoft</span>
-          </div>
-        </div>
+      <div class="hero-side" role="group" aria-label="Play">
+        <img class="mt-word" src="logo/webcraft-title.svg" alt="webcraft" width="136" height="30">
+        <p class="mt-tag">a Minecraft client for the browser</p>
+        <p class="mt-status" aria-label="At a glance">
+          <span>26.4</span><span>WebGPU with a WebGL2 fallback</span><span>free and open source</span>
+        </p>
         <p class="small-print">Nothing to install. You bring your own Microsoft account that owns Minecraft.</p>
+        <a class="btn" href="/play/"><span class="dot"></span>Play</a>
       </div>
     </div>
     <div class="shot-wrap">
@@ -1121,7 +1086,7 @@
     // The auth agent's multi-account store lands in parallel: the switch
     // section renders whatever account list the store carries and hides
     // itself when there is nothing to switch between.
-    (() => {
+    (async () => {
       const el = document.getElementById("nav-who");
       if (!el) return;
       const btn = el.querySelector(".who-btn");
@@ -1135,21 +1100,6 @@
       const sectList = el.querySelector(".who-sect-list");
       const STEVE = "assets/head-steve.png";
       const CACHE = "webcraft-face-cache";
-      const DB = "horizon-auth", STORE = "auth";
-
-      const idb = (mode, fn) => new Promise((res, rej) => {
-        const r = indexedDB.open(DB);
-        r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
-        r.onsuccess = () => {
-          try { const tx = r.result.transaction(STORE, mode); fn(tx.objectStore(STORE), res, rej); }
-          catch (e) { rej(e); }
-        };
-        r.onerror = () => rej(r.error);
-      });
-      const storeGet = (k) => idb("readonly", (s, res) => { const q = s.get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
-      const storeAll = () => idb("readonly", (s, res) => { const q = s.getAll ? s.getAll() : null; if (!q) return res([]); q.onsuccess = () => res(q.result ?? []); q.onerror = () => rej(q.error); });
-      const storePut = (v, k) => idb("readwrite", (s, res) => { const q = s.put(v, k); q.onsuccess = () => res(); q.onerror = () => rej(q.error); });
-      const storeDel = (k) => idb("readwrite", (s, res) => { const q = s.delete(k); q.onsuccess = () => res(); q.onerror = () => rej(q.error); });
 
       // crop a skin url to the head tile: the 8x8 face plus the hat layer
       // over it, drawn at 24px (3x, crisp), cached by skin url
@@ -1185,9 +1135,12 @@
         img.src = url;
       });
 
-      const setChip = (rec) => {
-        const n = rec && (rec.profile && rec.profile.name || rec.name) || null;
-        const skinUrl = rec && rec.profile && rec.profile.skin && rec.profile.skin.url || null;
+      const render = async (account) => {
+        // load() returns the raw record (profile.name, profile.skin),
+        // listAccounts() returns flat entries (name, skin): take either
+        const n = account && (account.name || (account.profile && account.profile.name)) || null;
+        const skinUrl = account && ((account.skin && account.skin.url)
+          || (account.profile && account.profile.skin && account.profile.skin.url)) || null;
         el.classList.toggle("signed", !!n);
         if (n) {
           chipName.textContent = n;
@@ -1202,47 +1155,53 @@
           idState.textContent = guest ? "Playing as a guest" : "Not signed in";
           btn.title = guest ? "Playing as a guest" : "Not signed in";
         }
-        faceOf(skinUrl).then((f) => {
-          const src = f ?? STEVE;
-          chipHead.src = src;
-          idHead.src = src;
-        });
-      };
-
-      const renderAccounts = async (currentKey) => {
+        const f = await faceOf(skinUrl);
+        const src = f ?? STEVE;
+        chipHead.src = src;
+        idHead.src = src;
+        // the switch section: every valid account but the current one;
+        // hidden while there is nothing to switch between
         let list = [];
-        try { list = (await storeAll()).filter((a) => a && (a.profile || a.name)); } catch (e) { list = []; }
-        const others = list.filter((a) => {
-          const n = a.profile && a.profile.name || a.name;
-          const cur = currentKey && (currentKey.profile && currentKey.profile.name || currentKey.name);
-          return n && n !== cur;
-        });
+        try { list = await api.listAccounts(); } catch (e) { list = []; }
+        const others = list.filter((a) => !a.current || a.name !== n);
         sect.hidden = others.length === 0;
         sectList.textContent = "";
         for (const a of others) {
           const b = document.createElement("button");
           b.type = "button";
           b.className = "who-act";
-          b.textContent = a.profile && a.profile.name || a.name;
+          const im = document.createElement("img");
+          im.className = "who-head";
+          im.width = 24; im.height = 24; im.alt = "";
+          im.src = await faceOf(a.skin && a.skin.url) ?? STEVE;
+          const nm = document.createElement("span");
+          nm.textContent = a.name;
+          b.append(im, nm);
           b.addEventListener("click", async () => {
-            try { await storePut(a, "current"); } catch (e) { /* the switch is best effort */ }
+            try { await api.switchAccount(a.id); } catch (e) { /* best effort: the store watch re-renders */ }
             el.classList.remove("open");
             btn.setAttribute("aria-expanded", "false");
-            setChip(a);
           });
           sectList.appendChild(b);
         }
+        // the sign-in row's label: add an account when one exists
+        el.querySelector("[data-add]").textContent = n ? "Add account" : "Sign in";
       };
 
-      const refresh = async () => {
-        let rec = null;
-        try { rec = await storeGet("current"); } catch (e) { /* no record */ }
-        await renderAccounts(rec);
-        setChip(rec);
-      };
-      refresh();
+      // the real auth API, live in /play/auth.js: watchStore drives the chip
+      // (first call at its first poll, then on every change: sign-in,
+      // switch, remove, sign-out). No navigation anywhere.
+      let api = null;
+      try {
+        const mod = await import("/play/auth.js");
+        api = await mod.initForPage(() => {});
+        api.watchStore((account) => { render(account); });
+      } catch (e) {
+        // no auth module (offline, blocked): the quiet Guest default stands
+        await render(null);
+      }
 
-      // the menu: click to open, outside click and Escape close
+      // the account menu: click to open, outside click and Escape close
       const setOpen = (open) => {
         el.classList.toggle("open", open);
         btn.setAttribute("aria-expanded", String(open));
@@ -1254,13 +1213,19 @@
         setOpen(false);
         btn.focus();
       });
+      // sign in, in place: the popup runs on this page, the store watch
+      // lands the account on the chip (the fallback is the play card)
+      el.querySelector("[data-add]").addEventListener("click", async () => {
+        try { await api.beginSignIn(); } catch (e) {
+          window.location.href = "/play/?signin=1";
+        }
+      });
       el.querySelector("[data-signout]").addEventListener("click", async () => {
-        try { await storeDel("current"); } catch (e) { /* nothing to clear */ }
+        try { await api.signOut(); } catch (e) { /* nothing to clear */ }
         try { localStorage.removeItem("webcraft-player-name"); } catch (e) {}
         el.classList.remove("open");
         btn.setAttribute("aria-expanded", "false");
-        setChip(null);
-        await renderAccounts(null);
+        await render(null);
       });
     })();
 
