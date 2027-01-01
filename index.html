@@ -16,9 +16,12 @@
   display over Space Grotesk body, rounded UI containers against square
   cubes, the filled play triangle as the one CTA signature, the honest
   counters and copy. Exactly one Play button, the sticky nav one. Sections:
-  nav, asymmetric hero with the real screenshot, four feature cards
-  (multiplayer, hosting with the join code box folded in, sign-in,
-  rendering) in a panel, a three step how panel, the status panel, footer.
+  nav, asymmetric hero with the real screenshot, three features in a panel,
+  each shown as a miniature fake UI in the site's own tokens: a wide
+  multiplayer feature with a server-list window and the working join code
+  box, a hosting feature with the invite chip and its joiners, an account
+  feature with the sign-in row and a GPU meter. A three step how panel, the
+  status panel, footer.
   Copy carries no em or en dashes anywhere. No Mojang or Microsoft assets.
 -->
 <html lang="en">
@@ -342,43 +345,131 @@
   }
   .shot img { display: block; width: 100%; height: auto; }
 
-  /* ---------- feature cards ---------- */
+  /* ---------- features: three dominant features, each shown as a
+     miniature fake UI drawn from the design tokens, the wide one
+     carrying the working join box ---------- */
   .features { padding-block: clamp(1rem, 2.5vh, 2rem); }
   .features .head { max-width: 44rem; margin-bottom: clamp(2rem, 4vh, 3rem); }
   .features .head p { color: var(--ink-2); }
-  .cards {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  .feats {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
-  .card {
-    display: flex; flex-direction: column; gap: 0.7rem;
+  .feat {
+    display: flex; flex-direction: column; gap: 1.1rem;
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 1.6rem 1.5rem 1.7rem;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    padding: 1.7rem 1.6rem;
+    transition: border-color 0.15s ease;
   }
-  .card:hover { border-color: #2a4634; transform: translateY(-2px); }
-  .card .icon {
-    width: 2.6rem; height: 2.6rem;
-    display: grid; place-items: center;
-    background: rgba(76, 212, 100, 0.1);
+  .feat:hover { border-color: #2a4634; }
+  /* the multiplayer feature is dominant: full row, copy beside its window */
+  .feat.wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 2.6rem);
+  }
+  .feat h3 { font-size: 1.2rem; line-height: 1.25; }
+  .feat p { color: var(--ink-2); font-size: 0.9375rem; }
+  .feat-copy { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+
+  /* the mini windows: quiet fake chrome, real text, no icons clip-arty */
+  .win {
+    background: var(--panel-2);
     border: 1px solid var(--line);
     border-radius: var(--radius-s);
-    color: var(--accent);
-    flex: none;
+    overflow: hidden;
   }
-  .card .icon svg { display: block; }
-  .card h3 { font-size: 1.15rem; line-height: 1.25; }
-  .card p { color: var(--ink-2); font-size: 0.9375rem; }
-  .card p b { color: var(--ink); font-weight: 600; }
-  .card code {
-    font-family: ui-monospace, "Cascadia Mono", monospace;
-    font-size: 0.85em; color: var(--accent-2);
+  .win-bar {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.45rem 0.7rem;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line-soft);
+    font-family: "Chakra Petch", sans-serif; font-weight: 700;
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-2);
   }
+  .win-bar .grow { flex: 1; }
+  .win-sq { width: 0.5rem; height: 0.5rem; background: var(--line); flex: none; }
+  .win-dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); flex: none; }
 
-  /* the join box lives in the hosting card */
-  .joinbox { margin-top: auto; padding-top: 0.4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  /* multiplayer: the server list, rows with a signal and a player count */
+  .srv-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; }
+  .srv-row + .srv-row { border-top: 1px solid var(--line-soft); }
+  .srv-ic { width: 0.95rem; height: 0.95rem; flex: none; border: 1px solid; }
+  .srv-ic.a { background: #2e5d43; border-color: #3a7355; }
+  .srv-ic.b { background: #274d3c; border-color: #35604a; }
+  .srv-ic.c { background: #4a5d2e; border-color: #5c7340; }
+  .srv-meta { min-width: 0; flex: 1; display: grid; gap: 0.05rem; }
+  .srv-meta b { font-size: 0.75rem; line-height: 1.2; color: var(--ink); }
+  .srv-meta small {
+    font-family: ui-monospace, "Cascadia Mono", monospace;
+    font-size: 0.7rem; color: var(--ink-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .srv-tag {
+    font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 0.7rem;
+    letter-spacing: 0.06em; color: var(--accent-2);
+    border: 1px solid var(--line); border-radius: 4px;
+    padding: 0 0.3em;
+  }
+  .srv-sig { display: flex; align-items: flex-end; gap: 0.14rem; flex: none; }
+  .srv-sig i { width: 0.22rem; background: var(--accent); }
+  .srv-sig i:nth-child(1) { height: 0.3rem; }
+  .srv-sig i:nth-child(2) { height: 0.45rem; }
+  .srv-sig i:nth-child(3) { height: 0.6rem; }
+  .srv-sig i:nth-child(4) { height: 0.75rem; }
+  .srv-sig.weak i:nth-child(4) { background: var(--line); }
+  .srv-n { flex: none; font-size: 0.7rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+  /* hosting: the invite chip in its click-to-copy state, then who joined */
+  .invite {
+    display: flex; align-items: center; gap: 0.6rem;
+    margin: 0.7rem;
+    padding: 0.55rem 0.7rem;
+    background: var(--bg);
+    border: 1px dashed #2a4634;
+    border-radius: var(--radius-s);
+  }
+  .invite-code {
+    font-family: ui-monospace, "Cascadia Mono", monospace;
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em;
+    color: var(--accent-2);
+  }
+  .invite .grow { flex: 1; }
+  .invite-copy { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.7rem; color: var(--ink-2); }
+  .invite-copy svg { display: block; flex: none; }
+  .joiner { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.7rem; border-top: 1px solid var(--line-soft); }
+  .ava { width: 1.1rem; height: 1.1rem; flex: none; border: 1px solid; }
+  .ava.a1 { background: linear-gradient(135deg, #35704f, #2a5540); border-color: #3a7355; }
+  .ava.a2 { background: linear-gradient(135deg, #5d7a2e, #465c26); border-color: #6a8a3a; }
+  .j-meta, .acct-meta { min-width: 0; flex: 1; display: grid; }
+  .j-meta b, .acct-meta b { font-size: 0.75rem; line-height: 1.2; color: var(--ink); }
+  .j-meta small, .acct-meta small { font-size: 0.7rem; color: var(--ink-2); }
+
+  /* sign-in and rendering, one story: the account row and the GPU meter */
+  .acct { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.7rem; }
+  .gpu { padding: 0.6rem 0.7rem 0.7rem; border-top: 1px solid var(--line-soft); display: grid; gap: 0.4rem; }
+  .gpu-row { display: flex; align-items: center; gap: 0.5rem; }
+  .gpu-row .grow { flex: 1; }
+  .gpu-lbl {
+    font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 0.7rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .gpu-api { font-size: 0.7rem; font-weight: 600; color: var(--accent); }
+  .gpu-api.dim { color: var(--ink-2); }
+  .gpu-meter {
+    height: 0.4rem; border-radius: 999px; overflow: hidden;
+    background: var(--bg); border: 1px solid var(--line-soft);
+  }
+  .gpu-meter i { display: block; height: 100%; background: linear-gradient(90deg, #2f9c4a, var(--accent)); }
+
+  /* the join box lives in the wide multiplayer feature */
+  .joinbox { margin-top: 0.4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .joinbox label {
     font-family: "Chakra Petch", sans-serif; font-weight: 700;
     font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
@@ -484,7 +575,8 @@
     .hero-in { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
     /* stacked: the side panel carries itself, full width under the headline */
     .hero-side { align-self: stretch; }
-    .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .feats { grid-template-columns: minmax(0, 1fr); }
+    .feat.wide { grid-template-columns: minmax(0, 1fr); }
     .how-row { grid-template-columns: minmax(0, 1fr); }
     .how .col { padding: 1.6rem 0 0.4rem; }
     .how .col + .col { border-left: 0; border-top: 1px solid var(--line-soft); }
@@ -499,7 +591,6 @@
     .tabs .tab { max-width: none; }
   }
   @media (max-width: 36rem) {
-    .cards { grid-template-columns: minmax(0, 1fr); }
     .hero .cta-row { width: 100%; }
     .hero .cta-row .btn { width: 100%; }
   }
@@ -558,43 +649,93 @@
           <span>Joins Hypixel</span><span>Invite link hosting</span><span>Microsoft sign-in</span><span>WebGPU</span>
         </div>
       </div>
-      <div class="cards">
-      <div class="card">
-        <span class="icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="18" height="6"/><rect x="2" y="13" width="18" height="6"/><path d="M5.5 7h.01M5.5 16h.01" stroke-linecap="round" stroke-width="2.4"/></svg>
-        </span>
-        <h3>Joins real servers</h3>
-        <p>Real public servers work. <b>Joins Hypixel.</b> Run your own server on your machine and point the client at it just the same.</p>
-      </div>
-      <div class="card">
-        <span class="icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 13a4 4 0 0 0 6 .5l3-3a4 4 0 1 0-5.7-5.7l-1.5 1.5"/><path d="M13 9a4 4 0 0 0-6-.5l-3 3a4 4 0 1 0 5.7 5.7l1.5-1.5"/></svg>
-        </span>
-        <h3>Host with a link</h3>
-        <p>Open your world to friends with an invite link. They join from their own browser, nothing to install.</p>
-        <form class="joinbox" action="/play/index.html" method="get">
-          <label for="join-code">Have a join code?</label>
-          <div class="row">
-            <input id="join-code" name="join" type="text" maxlength="32"
-                   autocomplete="off" spellcheck="false" placeholder="the code" />
-            <button type="submit">Join</button>
+      <div class="feats">
+      <!-- multiplayer, the dominant feature: copy and the working join code
+           box beside a miniature server list window -->
+      <article class="feat wide">
+        <div class="feat-copy">
+          <h3>Joins real servers.</h3>
+          <p>Public servers work, <b>Hypixel included.</b> Run your own server on your machine and point the client at it just the same. Or paste a join code from a friend's world.</p>
+          <form class="joinbox" action="/play/index.html" method="get">
+            <label for="join-code">Have a join code?</label>
+            <div class="row">
+              <input id="join-code" name="join" type="text" maxlength="32"
+                     autocomplete="off" spellcheck="false" placeholder="the code" />
+              <button type="submit">Join</button>
+            </div>
+          </form>
+        </div>
+        <div class="feat-ui win" aria-hidden="true">
+          <div class="win-bar"><span>Server list</span><span class="grow"></span><i class="win-sq"></i><i class="win-sq"></i></div>
+          <div class="srv-row">
+            <span class="srv-ic a"></span>
+            <span class="srv-meta"><b>Hypixel Network</b><small>mc.hypixel.net</small></span>
+            <span class="srv-sig"><i></i><i></i><i></i><i></i></span>
+            <span class="srv-n">18,432</span>
           </div>
-        </form>
-      </div>
-      <div class="card">
-        <span class="icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="8" r="3.4"/><path d="M4.5 18.5a6.5 6.5 0 0 1 13 0"/></svg>
-        </span>
-        <h3>Real sign-in</h3>
-        <p>A genuine Microsoft sign-in. Your credentials go to Microsoft, never to this site, and the account must own Minecraft.</p>
-      </div>
-      <div class="card">
-        <span class="icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="18" height="16" rx="2.5"/><path d="M2 7.5h18"/><path d="M5 5.3h.01" stroke-linecap="round" stroke-width="2.4"/></svg>
-        </span>
-        <h3>Runs in the tab</h3>
-        <p>The world draws through WebGPU on your GPU, with a WebGL2 fallback. The site serves the application files and nothing else.</p>
-      </div>
+          <div class="srv-row">
+            <span class="srv-ic b"></span>
+            <span class="srv-meta"><b>VenityMC</b><small>play.venitymc.com</small></span>
+            <span class="srv-sig weak"><i></i><i></i><i></i><i></i></span>
+            <span class="srv-n">2,041</span>
+          </div>
+          <div class="srv-row">
+            <span class="srv-ic c"></span>
+            <span class="srv-meta"><b>Home rack <span class="srv-tag">SRV</span></b><small>home.example.net</small></span>
+            <span class="srv-sig weak"><i></i><i></i><i></i><i></i></span>
+            <span class="srv-n">7</span>
+          </div>
+        </div>
+      </article>
+      <!-- hosting: the invite chip with its code and click-to-copy hint,
+           then the friends arriving -->
+      <article class="feat">
+        <div class="feat-copy">
+          <h3>Host with a link.</h3>
+          <p>Open your world to friends with an invite code. They join from their own browser, nothing to install.</p>
+        </div>
+        <div class="feat-ui win" aria-hidden="true">
+          <div class="win-bar"><span>Your world</span><span class="grow"></span><span class="win-dot"></span><span>Open</span></div>
+          <div class="invite">
+            <span class="invite-code">B9K2XQ</span>
+            <span class="grow"></span>
+            <span class="invite-copy">
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="3.5" width="6" height="6"/><path d="M7.5 3.5v-2h-6v6h2"/></svg>
+              Click to copy
+            </span>
+          </div>
+          <div class="joiner">
+            <span class="ava a1"></span>
+            <span class="j-meta"><b>Steve_01</b><small>joined just now</small></span>
+            <span class="win-dot"></span>
+          </div>
+          <div class="joiner">
+            <span class="ava a2"></span>
+            <span class="j-meta"><b>Alex_42</b><small>joined 2 min ago</small></span>
+            <span class="win-dot"></span>
+          </div>
+        </div>
+      </article>
+      <!-- sign-in and rendering, one story: your account, your GPU -->
+      <article class="feat">
+        <div class="feat-copy">
+          <h3>Your account, your GPU.</h3>
+          <p>A genuine Microsoft sign-in: your credentials go to Microsoft, never to this site, and the account must own Minecraft. The world draws through <b>WebGPU</b> on your hardware, with a WebGL2 fallback.</p>
+        </div>
+        <div class="feat-ui win" aria-hidden="true">
+          <div class="win-bar"><span>Account</span><span class="grow"></span><i class="win-sq"></i><i class="win-sq"></i></div>
+          <div class="acct">
+            <span class="ava a1"></span>
+            <span class="acct-meta"><b>Steve_01</b><small>Microsoft account</small></span>
+            <span class="win-dot"></span>
+          </div>
+          <div class="gpu">
+            <div class="gpu-row"><span class="gpu-lbl">Draw</span><span class="grow"></span><span class="gpu-api">WebGPU</span></div>
+            <div class="gpu-meter"><i style="width:72%"></i></div>
+            <div class="gpu-row"><span class="gpu-lbl">Fallback</span><span class="grow"></span><span class="gpu-api dim">WebGL2</span></div>
+          </div>
+        </div>
+      </article>
     </div>
     </div>
   </section>
