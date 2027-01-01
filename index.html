@@ -5,12 +5,16 @@
   Revision eight restructures revision seven in dawn.gg's direction (the
   owner's ask). Five traits adopted from dawn, none of their content or
   assets: (1) an asymmetric hero, an oversized left-aligned headline with
-  a launcher-style play menu in the right column (menu rows for guest and
-  Microsoft sign-in, one full-width PLAY at the bottom, the fine print
-  quiet under a hairline; the old lede moved to the status panel),
-  product shot full width below; (2) sections as large rounded panels floating on the near-black
-  page instead of full-bleed strips; (3) short declarative headings ending
-  in a period, at a bigger tighter display scale, no eyebrow labels;
+  a miniature of the game's own title screen in the right column: our
+  blocky wordmark (an original pixel rendering; the game's bitmap font
+  is a Mojang asset, so the look is drawn, not copied), the tagline, the
+  game's two real menu buttons (Singleplayer opens the name row ready to
+  type, Multiplayer opens the play card) and the game's version line;
+  the fine print sits quiet under the screen; the product shot runs full
+  width below; (2) sections as large rounded panels floating on the
+  near-black page instead of full-bleed strips; (3) short declarative
+  headings ending in a period, at a bigger tighter display scale, no
+  eyebrow labels;
   (4) tag chips for the capability keywords, used once in the features
   head; (5) an arrow affordance on the play menu's rows and an all-caps
   non-affiliation line in the footer bottom bar.
@@ -278,10 +282,13 @@
     gap: clamp(2rem, 5vw, 4rem);
   }
   .hero-copy { display: grid; gap: 1.6rem; justify-items: start; }
-  /* the right column is the launcher: a small PLAY label up top, a chooser
-     for the way in (Guest or Microsoft account, last choice remembered),
-     the fine print as the quiet qualifier, and one full-width PLAY button
-     that performs the chosen mode. One chooser, one action. Centered
+  /* the right column shows the product: a miniature of the game's own
+     title screen. The blocky wordmark is our own pixel rendering (the
+     game's bitmap font is a Mojang asset, so the title look is drawn,
+     not copied), the tagline under it, then the game's two real menu
+     buttons (Singleplayer opens the name row ready to type, Multiplayer
+     opens the play card) and the game's version line at the bottom of
+     the screen. The fine print sits quiet under the screen. Centered
      against the headline stack so the panel reads as a deliberate
      counterpart, not something that drifted off the baseline */
   .hero-side {
@@ -292,42 +299,50 @@
     border-radius: var(--radius-l);
     padding: clamp(1.25rem, 2vw, 1.6rem);
   }
-  .menu-tag {
-    font-family: "Chakra Petch", sans-serif;
-    font-weight: 700; font-size: 0.7rem;
-    letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--ink-2);
-    display: flex; align-items: center; gap: 0.7rem;
-  }
-  .seg {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px;
-    background: var(--bg);
+  .mini-title {
+    display: grid; gap: 1.1rem; justify-items: center;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(76, 212, 100, 0.10), transparent 60%),
+      #050806;
     border: 1px solid var(--line);
-    border-radius: var(--radius-s);
-    padding: 3px;
+    border-radius: var(--radius);
+    padding: clamp(1.6rem, 3vw, 2.4rem) clamp(1.2rem, 2.5vw, 2rem) clamp(0.9rem, 2vw, 1.2rem);
   }
-  .seg-btn {
-    padding: 0.6rem 0.5rem;
+  .mt-word { width: min(15rem, 78%); image-rendering: pixelated; }
+  .mt-tag {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.8rem; color: #a8e29b;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+    letter-spacing: 0.02em;
+    margin-top: -0.3rem;
+  }
+  .mt-btns { display: grid; gap: 0.55rem; width: min(14rem, 100%); margin-top: 0.2rem; }
+  .mt-btn {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0.7rem 1rem;
     font-family: "Chakra Petch", sans-serif;
-    font-weight: 700; font-size: 0.75rem;
-    letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--ink-2);
-    background: transparent;
-    border: 0; border-radius: 7px;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
+    font-weight: 700; font-size: 0.82rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: #e8e8e8;
+    text-shadow: 1px 1px 0 #3f3f3f;
+    background: linear-gradient(#7d7d7d, #5f5f5f);
+    border: 1px solid #111;
+    border-radius: 3px;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35), inset -2px -3px 0 rgba(0, 0, 0, 0.35);
+    text-decoration: none;
+    transition: filter 0.12s ease, box-shadow 0.12s ease;
   }
-  .seg-btn[aria-checked="true"] {
-    background: rgba(76, 212, 100, 0.16);
-    color: var(--ink);
-    box-shadow: inset 0 0 0 1px #2a4634;
+  .mt-btn:hover { filter: brightness(1.18); box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.4), inset -2px -3px 0 rgba(0, 0, 0, 0.35), 0 0 0 1px var(--accent); }
+  .mt-ver {
+    display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; justify-content: space-between;
+    width: 100%;
+    font-size: 0.7rem; color: #8a8a8a;
+    margin-top: 0.3rem;
   }
-  .seg-btn:hover { color: var(--ink); }
   .hero-side .small-print {
     width: 100%; box-sizing: border-box;
     margin-top: 0;
   }
-  .hero-side .btn { width: 100%; padding: 1.1rem 1.7rem; font-size: 0.95rem; }
   .hero .pill {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-family: "Chakra Petch", sans-serif;
@@ -779,10 +794,8 @@
     .tabs .tab { max-width: none; }
   }
   @media (max-width: 30rem) {
-    /* the chooser stays two segments but tighter, and the top bar
-       compresses: the wordmark drops to the mark alone, the chip
-       ellipsizes, both buttons stay tap sized */
-    .seg-btn { padding: 0.55rem 0.4rem; }
+    /* the top bar compresses: the wordmark drops to the mark alone, the
+       chip ellipsizes, both buttons stay tap sized */
     .nav-in { gap: 0.8rem; }
     .wordmark { font-size: 0; }
     .wordmark .mark { width: 1.9rem; height: 1.55rem; margin-right: 0; }
@@ -847,13 +860,19 @@
         <h1>Play <em class="hl">Minecraft</em> in your browser.</h1>
       </div>
       <div class="hero-side" role="group" aria-label="Play menu">
-        <span class="menu-tag">Play</span>
-        <div class="seg" role="radiogroup" aria-label="How to play">
-          <button class="seg-btn" type="button" role="radio" aria-checked="true" data-mode="guest">Guest</button>
-          <button class="seg-btn" type="button" role="radio" aria-checked="false" data-mode="msa">Microsoft account</button>
+        <div class="mini-title">
+          <img class="mt-word" src="logo/webcraft-title.svg" alt="webcraft" width="136" height="30">
+          <p class="mt-tag">a Minecraft client for the browser</p>
+          <div class="mt-btns">
+            <a class="mt-btn" href="/play/?guest=1">Singleplayer</a>
+            <a class="mt-btn" href="/play/">Multiplayer</a>
+          </div>
+          <div class="mt-ver">
+            <span>webcraft 26.4</span>
+            <span>Not affiliated with Mojang or Microsoft</span>
+          </div>
         </div>
         <p class="small-print">Nothing to install. You bring your own Microsoft account that owns Minecraft.</p>
-        <a class="btn" href="/play/"><span class="dot"></span>Play</a>
       </div>
     </div>
     <div class="shot-wrap">
@@ -1245,40 +1264,6 @@
       });
     })();
 
-    // the play menu's chooser: one way in, remembered; the PLAY button
-    // below performs the selected mode
-    (() => {
-      const seg = document.querySelector(".hero-side .seg");
-      const play = document.querySelector(".hero-side .btn");
-      if (!seg || !play) return;
-      const HREF = { guest: "/play/?guest=1", msa: "/play/?signin=1" };
-      const apply = (mode) => {
-        for (const b of seg.querySelectorAll(".seg-btn")) {
-          b.setAttribute("aria-checked", String(b.dataset.mode === mode));
-        }
-        play.href = HREF[mode] ?? HREF.guest;
-      };
-      let mode = "guest";
-      try { mode = localStorage.getItem("webcraft-play-mode") ?? "guest"; } catch (e) {}
-      if (!HREF[mode]) mode = "guest";
-      apply(mode);
-      for (const b of seg.querySelectorAll(".seg-btn")) {
-        b.addEventListener("click", () => {
-          mode = b.dataset.mode;
-          apply(mode);
-          try { localStorage.setItem("webcraft-play-mode", mode); } catch (e) {}
-        });
-      }
-      seg.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-        const next = mode === "guest" ? "msa" : "guest";
-        mode = next;
-        apply(mode);
-        try { localStorage.setItem("webcraft-play-mode", mode); } catch (err) {}
-        seg.querySelector(`[data-mode="${next}"]`).focus();
-        e.preventDefault();
-      });
-    })();
   </script>
 
 </body>
