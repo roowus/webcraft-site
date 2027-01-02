@@ -4,14 +4,14 @@
   ============================================================
   Revision eight restructures revision seven in dawn.gg's direction (the
   owner's ask). Five traits adopted from dawn, none of their content or
-  assets: (1) an asymmetric hero, an oversized left-aligned headline with
-  a miniature of the game's own title screen in the right column: our
-  blocky wordmark (an original pixel rendering; the game's bitmap font
-  is a Mojang asset, so the look is drawn, not copied), the tagline, the
-  game's two real menu buttons (Singleplayer opens the name row ready to
-  type, Multiplayer opens the play card) and the game's version line;
-  the fine print sits quiet under the screen; the product shot runs full
-  width below; (2) sections as large rounded panels floating on the
+  assets: (1) the window IS the hero: the fake browser chrome holds a
+  title-screen page, our blocky wordmark (an original pixel rendering;
+  the game's bitmap font is a Mojang asset, so the look is drawn, not
+  copied) over the tagline, the play menu (guest row, sign-in row, the
+  big PLAY) floating on the real gameplay screenshot as the panorama,
+  and the game's version line along the window's bottom edge; the nav
+  bar carries no play or sign-in buttons: the identity chip is its only
+  control (guests get no sign-out row); (2) sections as large rounded panels floating on the
   near-black page instead of full-bleed strips; (3) short declarative
   headings ending in a period, at a bigger tighter display scale, no
   eyebrow labels;
@@ -274,46 +274,62 @@
   }
   .hero-in {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    align-items: center;
-    text-align: left;
-    padding-block: clamp(3.5rem, 8vh, 5.5rem) clamp(2.5rem, 5vh, 3.5rem);
-    gap: clamp(2rem, 5vw, 4rem);
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    justify-items: center; gap: 1.1rem;
+    padding-block: clamp(2rem, 5vh, 3.2rem) clamp(1.5rem, 4vh, 2.5rem);
   }
-  .hero-copy { display: grid; gap: 1.6rem; justify-items: start; }
-  /* the right column is the launcher card: the blocky wordmark prominent
-     (our own pixel rendering: the game's bitmap font is a Mojang asset,
-     so the title look is drawn, not copied), the tagline under it, one
-     quiet status line, the fine print, and the big PLAY button as the
-     panel's last element. Centered against the headline stack so the
-     panel reads as a deliberate counterpart, not something that drifted
-     off the baseline */
-  .hero-side {
-    align-self: center;
-    display: grid; gap: 0.9rem;
-    background: rgba(10, 18, 13, 0.78);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-l);
-    padding: clamp(1.4rem, 2.4vw, 2rem);
-  }
-  .mt-word { width: min(19rem, 88%); image-rendering: pixelated; justify-self: center; }
+  /* the window IS the hero: a title-screen page inside the browser
+     chrome. The wordmark is our own pixel rendering (the game's bitmap
+     font is a Mojang asset, so the title look is drawn, not copied);
+     the panorama behind the menu is the real gameplay screenshot */
+  .ts-h1 { margin: 0; line-height: 0; }
+  .mt-word { width: min(21rem, 72vw); image-rendering: pixelated; }
   .mt-tag {
-    text-align: center;
-    font-size: 0.9rem; color: var(--ink-2);
-    margin-top: -0.5rem;
+    color: #d8e6d2;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.7);
+    font-size: 1rem;
   }
-  .mt-status {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 0.55rem;
-    font-size: 0.75rem; color: var(--ink-2);
+  .title-screen {
+    position: relative; overflow: hidden;
+    display: grid; place-items: center;
+    min-height: clamp(24rem, 52vh, 32rem);
   }
-  .mt-status span + span::before { content: "\b7  "; color: #4a5d4e; }
-  .hero-side .small-print {
-    width: 100%; box-sizing: border-box;
-    margin-top: 0;
-    text-align: center;
+  .title-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .title-screen::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(rgba(4, 8, 5, 0.52), rgba(4, 8, 5, 0.66));
   }
-  .hero-side .btn { width: 100%; padding: 1.15rem 1.7rem; font-size: 0.95rem; }
+  .ts-center {
+    position: relative; z-index: 1;
+    display: grid; gap: 0.85rem; justify-items: center; text-align: center;
+    padding: clamp(2rem, 5vh, 3rem) clamp(1rem, 3vw, 2rem);
+  }
+  .ts-menu { display: grid; gap: 0.5rem; width: min(21rem, 100%); }
+  .menu-row {
+    display: flex; align-items: center; gap: 0.9rem;
+    padding: 0.7rem 0.95rem;
+    background: rgba(5, 9, 6, 0.72);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .menu-row:hover { border-color: #2a4634; background: rgba(5, 9, 6, 0.85); }
+  .menu-copy { flex: 1; min-width: 0; text-align: left; }
+  .menu-copy b { display: block; font-size: 0.92rem; line-height: 1.25; color: var(--ink); }
+  .menu-copy small { display: block; font-size: 0.75rem; line-height: 1.45; color: var(--ink-2); margin-top: 0.1rem; }
+  .menu-row .arr { flex: none; color: var(--ink-2); transition: color 0.15s ease, transform 0.18s ease-out; }
+  .menu-row:hover .arr { color: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-row:hover .arr, .menu-row:focus-visible .arr { transform: translateX(3px); }
+  }
+  .ts-menu .btn { width: 100%; padding: 1.05rem 1.7rem; font-size: 0.95rem; }
+  .mt-ver {
+    position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.55rem; z-index: 1;
+    display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; justify-content: space-between;
+    font-size: 0.7rem; color: rgba(233, 242, 234, 0.78);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.7);
+  }
   .hero .pill {
     display: inline-flex; align-items: center; gap: 0.55rem;
     font-family: "Chakra Petch", sans-serif;
@@ -369,15 +385,7 @@
   @media (max-width: 30.5rem) {
     .pill-tip .pill { padding: 0.85rem 1.25rem; }
   }
-  .hero h1 {
-    font-size: clamp(3rem, 6.6vw, 5.6rem);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-  }
   .hero h1 .hl { color: var(--accent); font-style: normal; }
-  .hero .small-print {
-    font-size: 0.8rem; color: var(--ink-2);
-  }
 
   /* ---------- the real screenshot in our browser chrome ---------- */
   /* same outer geometry as the sections' .frame below: the browser's
@@ -744,35 +752,28 @@
   /* ---------- responsive ---------- */
   @media (max-width: 60rem) {
     .nav a.link { display: none; }
-    .hero-in { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
-    /* stacked: the side panel carries itself, full width under the headline */
-    .hero-side { align-self: stretch; }
     .feats { grid-template-columns: minmax(0, 1fr); }
     .feat.wide { grid-template-columns: minmax(0, 1fr); }
     /* the how diagram stacks: the arrows turn to point down the flow */
     .how-flow { grid-template-columns: minmax(0, 1fr); }
     .flow-arrow { transform: rotate(90deg); justify-self: center; margin: 0.2rem 0; }
     .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
-    /* touch-sized rows and buttons in the stacked layout */
+    /* touch-sized rows in the stacked layout; the chip is the bar's
+       only control and sits flush right */
     .foot-col ul { gap: 0; }
     .foot-col a { display: block; padding: 0.7rem 0; }
-    /* the nav Play and Sign in buttons: keep them tap sized, and tighten
-       the row so wordmark, chip and both buttons fit a 320 screen */
-    .nav-in { gap: 0.9rem; }
-    .btn.small { padding: 0.9rem 1.1rem; }
     .who-name { min-width: 0; }
     .url { max-width: none; }
     .tabs .tab { max-width: none; }
   }
   @media (max-width: 30rem) {
-    /* the top bar compresses: the wordmark drops to the mark alone, the
-       chip ellipsizes, both buttons stay tap sized */
+    /* the top bar compresses: the wordmark drops to the mark alone and
+       the chip ellipsizes; the chip stays the bar's one control */
     .nav-in { gap: 0.8rem; }
     .wordmark { font-size: 0; }
     .wordmark .mark { width: 1.9rem; height: 1.55rem; margin-right: 0; }
     .who-btn { font-size: 0.75rem; gap: 0.35rem; padding: 0.45rem 0.45rem; }
     .who-name { max-width: 5.5rem; }
-    .btn.small { padding: 0.9rem 0.9rem; letter-spacing: 0.04em; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -805,52 +806,59 @@
           <button class="who-act" role="menuitem" type="button" data-signout>Sign out</button>
         </span>
       </div>
-      <a class="btn ghost small" href="/play/?signin=1">Sign in</a>
-      <a class="btn small" href="https://webcraft.roow.us/play/"><span class="dot"></span>Play</a>
     </div>
   </nav>
 
   <section class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-in frame">
-      <div class="hero-copy">
-        <!-- additive wrapper: the pill keeps its own element and classes, the
-             tooltip hangs off the wrapper so hero merges stay clean -->
-        <span class="pill-tip">
-          <button class="pill" type="button" aria-expanded="false" aria-controls="status-tip">
-            <span class="dot"></span>Playable in testing
-          </button>
-          <span class="pill-card" id="status-tip">
-            <ul>
-              <li>The client is playable in testing.</li>
-              <li>Sign-in may show a waiting state.</li>
-              <li>No game files are distributed by this site. You bring your own account.</li>
-            </ul>
-          </span>
+    <div class="hero-in">
+      <!-- additive wrapper: the pill keeps its own element and classes, the
+           tooltip hangs off the wrapper so hero merges stay clean -->
+      <span class="pill-tip">
+        <button class="pill" type="button" aria-expanded="false" aria-controls="status-tip">
+          <span class="dot"></span>Playable in testing
+        </button>
+        <span class="pill-card" id="status-tip">
+          <ul>
+            <li>The client is playable in testing.</li>
+            <li>Sign-in may show a waiting state.</li>
+            <li>No game files are distributed by this site. You bring your own account.</li>
+          </ul>
         </span>
-        <h1>Play <em class="hl">Minecraft</em> in your browser.</h1>
+      </span>
+      <div class="shot-wrap">
+        <figure class="shot">
+          <div class="tabs" aria-hidden="true">
+            <span class="tab"><i class="fav"></i>webcraft, a Minecraft client for the browser</span>
+          </div>
+          <div class="chrome" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url">https://webcraft.roow.us/play/</span>
+          </div>
+          <div class="title-screen">
+            <img class="title-bg" src="assets/hero-inworld.webp" alt="">
+            <div class="ts-center">
+              <h1 class="ts-h1"><img class="mt-word" src="logo/webcraft-title.svg" alt="webcraft, a client for your browser" width="140" height="31"></h1>
+              <p class="mt-tag">a client for your browser</p>
+              <div class="ts-menu">
+                <a class="menu-row" href="/play/?guest=1">
+                  <span class="menu-copy"><b>Play as a guest</b><small>No account needed. Pick a name and play.</small></span>
+                  <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.4 2.6 13.2 8 3.4 13.4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="menu-row" href="/play/?signin=1">
+                  <span class="menu-copy"><b>Sign in with Microsoft</b><small>Your Microsoft account must own Minecraft. Credentials go to Microsoft, never to this site.</small></span>
+                  <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.4 2.6 13.2 8 3.4 13.4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="btn" href="/play/"><span class="dot"></span>Play</a>
+              </div>
+            </div>
+            <div class="mt-ver">
+              <span>webcraft 26.4</span>
+              <span>Not affiliated with Mojang or Microsoft</span>
+            </div>
+          </div>
+        </figure>
       </div>
-      <div class="hero-side" role="group" aria-label="Play">
-        <img class="mt-word" src="logo/webcraft-title.svg" alt="webcraft" width="136" height="30">
-        <p class="mt-tag">a Minecraft client for the browser</p>
-        <p class="mt-status" aria-label="At a glance">
-          <span>26.4</span><span>WebGPU with a WebGL2 fallback</span><span>free and open source</span>
-        </p>
-        <p class="small-print">Nothing to install. You bring your own Microsoft account that owns Minecraft.</p>
-        <a class="btn" href="/play/"><span class="dot"></span>Play</a>
-      </div>
-    </div>
-    <div class="shot-wrap">
-      <figure class="shot">
-        <div class="tabs" aria-hidden="true">
-          <span class="tab"><i class="fav"></i>webcraft, a Minecraft client for the browser</span>
-        </div>
-        <div class="chrome" aria-hidden="true">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="url">https://webcraft.roow.us/play/</span>
-        </div>
-        <img src="assets/hero-inworld.webp" width="1600" height="1000" alt="A real gameplay screenshot of the webcraft client running in a browser tab: a sunny forest with birch trees and a river, the game HUD at the bottom of the screen.">
-      </figure>
     </div>
   </section>
 
@@ -1186,6 +1194,8 @@
         }
         // the sign-in row's label: add an account when one exists
         el.querySelector("[data-add]").textContent = n ? "Add account" : "Sign in";
+        // a guest has nothing to sign out of: the row only shows signed in
+        el.querySelector("[data-signout]").hidden = !n;
       };
 
       // the real auth API, live in /play/auth.js: watchStore drives the chip
